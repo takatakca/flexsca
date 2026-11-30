@@ -60,6 +60,20 @@ Minimum password length is 8 and leaked-password protection is on (both also app
 
 The feature is built and deployed but stays hidden until three Supabase secrets exist: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` (the MIMT line, a Canadian or US number in the form +15145550100). Once they are set, an unlocked request shows **Call through FLEXS**: the service rings the professional first, then connects the customer, who sees the FLEXS number. Only Canadian and US numbers are called, premium numbers are refused, a call lasts 30 minutes at most, nothing is recorded, and each professional is limited to 3 calls per customer per hour and 40 per day. Twilio bills each call to the account that owns the keys.
 
+### Since 2026-11-30: calls are locked to the phone on the account
+
+Built, tested in the database and the browser, **never run with a real phone line** (no Twilio secrets yet):
+
+- **Phone on the account.** In Account settings each person confirms one mobile number with a code sent by text message. The number is held by one account only, can be replaced once every 7 days, and every change is logged.
+- **Call through FLEXS** rings that confirmed phone only. A number can no longer be typed at call time.
+- **The FLEXS line with a connection code.** Each unlocked request has a six-digit code. The professional or the customer calls the FLEXS number, enters the code, and is connected to the other side. The line accepts the call only from the phone on the professional's account or from the number the customer gave on the request. Neither side sees the other's number. Five refusals block a phone for 15 minutes. Nothing is recorded.
+
+To switch it on, after the migration `20261201010000_account_phone_and_call_codes.sql` is applied and the functions `account-phone`, `lead-call` and `lead-call-inbound` are deployed:
+
+1. Enter the three Twilio secrets above. The number must be able to send text messages and receive calls.
+2. In Twilio, open the number and set **A call comes in** to `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/lead-call-inbound` (HTTP POST).
+3. Test with two real phones: confirm a phone in Account settings, press **Call through FLEXS**, then call the FLEXS number from each side and enter the code. Try once from a third phone: it must be refused.
+
 ## 6. Hosting: one setting in Coolify
 
 Since 2026-11-26 flexs.ca is served by Coolify (nginx) and updates by itself a few minutes after each merge to `main`. It currently uses Coolify's default static setup, so the site has **no security headers**, a missing file answers as if it existed, the hidden `.htaccess` is readable, and the sitemap does not list the business pages.

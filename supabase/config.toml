@@ -25,3 +25,9 @@ verify_jwt = false
 
 [functions.send-emails]
 verify_jwt = false
+
+[functions.account-phone]
+verify_jwt = false
+
+[functions.lead-call-inbound]
+verify_jwt = false

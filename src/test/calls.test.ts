@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bridgeTwiml, callState, northAmericanNumber, sameSignature, twilioSignature } from "../../supabase/functions/_shared/calls";
+import { askCodeTwiml, bridgeTwiml, callState, codeHash, connectTwiml, northAmericanNumber, refuseTwiml, sameSignature, sixDigits, twilioSignature } from "../../supabase/functions/_shared/calls";
 
 describe("calls through the phone provider", () => {
   it("accepts ordinary Canadian and US numbers in any common format", () => {
@@ -32,5 +32,29 @@ describe("calls through the phone provider", () => {
     expect(sameSignature(signature, "0/KCTR6DLpKmkAf8muzZqo1nDgQ=")).toBe(true);
     expect(sameSignature(signature, "0/KCTR6DLpKmkAf8muzZqo1nDgQ!")).toBe(false);
     expect(sameSignature(signature, "short")).toBe(false);
+  });
+  it("keeps confirmation codes out of the database in clear", async () => {
+    expect(sixDigits()).toMatch(/^\d{6}$/);
+    const hash = await codeHash("server-secret", "user-1", "123456");
+    expect(hash).toMatch(/^[0-9a-f]{64}$/);
+    expect(hash).not.toContain("123456");
+    expect(await codeHash("server-secret", "user-1", "123456")).toBe(hash);
+    expect(await codeHash("server-secret", "user-2", "123456")).not.toBe(hash);
+    expect(await codeHash("other-secret", "user-1", "123456")).not.toBe(hash);
+  });
+
+  it("answers the FLEXS line: asks for six digits, connects with the FLEXS number shown, refuses without detail", () => {
+    const ask = askCodeTwiml("https://x.supabase.co/functions/v1/lead-call-inbound", 1);
+    expect(ask).toContain('numDigits="6"');
+    expect(ask).toContain("lead-call-inbound?attempt=1");
+    expect(askCodeTwiml("https://x/f", 2)).toContain("attempt=2");
+    const connect = connectTwiml("+14505550142", "+15145550199", "https://x/f?step=ended");
+    expect(connect).toContain('callerId="+15145550199"');
+    expect(connect).toContain("<Number>+14505550142</Number>");
+    expect(connect).toContain('timeLimit="1800"');
+    expect(connect).not.toContain("record");
+    const refuse = refuseTwiml();
+    expect(refuse).toContain("<Hangup/>");
+    expect(refuse).not.toMatch(/\+1\d{10}/);
   });
 });

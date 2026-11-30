@@ -695,4 +695,64 @@ describe('administrator integration operations',()=>{
     expect(await scalar(`SELECT uses FROM ai_assist_usage WHERE user_id='${pro}'`)).toBe(2);
     expect(await scalar(`SELECT consume_ai_assist('${pro}',0)`)).toBe(false);
   });
+  it('ties calls to the confirmed phone on the account and connects by code only the two people of a request',async()=>{
+    await db.exec('RESET ROLE');
+    const callLead = String(await scalar(`INSERT INTO leads(category,location_text,customer_name,customer_email,customer_phone,details,customer_user_id) VALUES('Plumbing','Laval','Call Test','calltest@example.com','(450) 555-0142','Leak under the sink',NULL) RETURNING id`));
+    await db.exec(`ALTER TABLE lead_purchases DISABLE TRIGGER USER; INSERT INTO lead_purchases(user_id,lead_id,cost) VALUES('${pro}','${callLead}',1) ON CONFLICT DO NOTHING; ALTER TABLE lead_purchases ENABLE TRIGGER USER;`);
+
+    // Without a confirmed phone the call is refused, whatever number the app might send.
+    await asRole('service_role');
+    await expect(db.query(`SELECT * FROM authorize_lead_call('${pro}','${callLead}')`)).rejects.toThrow('Confirm the phone on your account');
+
+    // A wrong code does not confirm; the right one does; the number is then held by one account only.
+    await db.exec(`SELECT start_account_phone('${pro}','+15145550100','${'a'.repeat(64)}')`);
+    expect(await scalar(`SELECT confirm_account_phone('${pro}','${'b'.repeat(64)}')`)).toBe('wrong');
+    expect(await scalar(`SELECT confirm_account_phone('${pro}','${'a'.repeat(64)}')`)).toBe('confirmed');
+    await expect(db.exec(`SELECT start_account_phone('${other}','+15145550100','${'c'.repeat(64)}')`)).rejects.toThrow('already used');
+    const granted = await db.query<{customer_phone:string;pro_phone:string}>(`SELECT * FROM authorize_lead_call('${pro}','${callLead}')`);
+    expect(granted.rows[0].pro_phone).toBe('+15145550100');
+
+    // Five wrong codes lock the pending confirmation.
+    await db.exec(`SELECT start_account_phone('${other}','+15145550111','${'d'.repeat(64)}')`);
+    for (let i = 0; i < 5; i += 1) expect(await scalar(`SELECT confirm_account_phone('${other}','${'e'.repeat(64)}')`)).toBe('wrong');
+    expect(await scalar(`SELECT confirm_account_phone('${other}','${'d'.repeat(64)}')`)).toBe('expired');
+
+    // After a change, the number cannot change again for 7 days, and every change is logged.
+    await db.exec(`UPDATE account_phones SET requested_at=now()-interval '5 minutes' WHERE user_id='${pro}'`);
+    await db.exec(`SELECT start_account_phone('${pro}','+15145550133','${'f'.repeat(64)}')`);
+    expect(await scalar(`SELECT confirm_account_phone('${pro}','${'f'.repeat(64)}')`)).toBe('confirmed');
+    await db.exec(`UPDATE account_phones SET requested_at=now()-interval '5 minutes' WHERE user_id='${pro}'`);
+    await expect(db.exec(`SELECT start_account_phone('${pro}','+15145550144','${'f'.repeat(64)}')`)).rejects.toThrow('once every 7 days');
+    expect(await scalar(`SELECT count(*) FROM account_phone_changes WHERE user_id='${pro}'`)).toBe(2);
+
+    // The professional reads their connection code; a stranger cannot; nobody reads another account's phone.
+    await asRole('authenticated', pro);
+    const code = String(await scalar(`SELECT my_call_code('${callLead}')`));
+    expect(code).toMatch(/^\d{6}$/);
+    expect(await scalar(`SELECT my_call_code('${callLead}')`)).toBe(code);
+    expect(await scalar(`SELECT phone FROM account_phones WHERE user_id='${pro}'`)).toBe('+15145550133');
+    await expect(db.query(`SELECT code_hash FROM account_phones`)).rejects.toThrow();
+    await asRole('authenticated', other);
+    await expect(db.query(`SELECT my_call_code('${callLead}')`)).rejects.toThrow('Unlock this request first');
+    expect(await scalar(`SELECT count(*) FROM account_phones WHERE user_id='${pro}'`)).toBe(0);
+    await expect(db.query(`SELECT * FROM lead_call_codes`)).rejects.toThrow();
+    await expect(db.query(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA1')`)).rejects.toThrow();
+
+    // On the FLEXS line: the professional's phone reaches the customer, the customer's phone reaches the professional.
+    await asRole('service_role');
+    const fromPro = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-pro')`);
+    expect(fromPro.rows[0]).toMatchObject({ dial_phone: '+14505550142', direction: 'pro_dialled' });
+    const fromCustomer = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+14505550142','${code}','CA-customer')`);
+    expect(fromCustomer.rows[0]).toMatchObject({ dial_phone: '+15145550133', direction: 'customer_dialled' });
+    // Any other phone, the old number, or a wrong code is refused; five refusals block that phone for a while.
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145550100','${code}','CA-old')`)).rows).toHaveLength(0);
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','${code}','CA-x')`)).rows).toHaveLength(0);
+    for (let i = 0; i < 4; i += 1) await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','000000','CA-y')`);
+    expect(await scalar(`SELECT count(*) FROM lead_call_refusals WHERE from_phone='+15145559999'`)).toBe(5);
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','${code}','CA-z')`)).rows).toHaveLength(0);
+    // A closed request no longer connects anyone.
+    await db.exec(`RESET ROLE; UPDATE leads SET archived=true WHERE id='${callLead}'`);
+    await asRole('service_role');
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-late')`)).rows).toHaveLength(0);
+  });
 });
