@@ -41,7 +41,7 @@ Supabase › Edge Functions › Secrets:
 
 The DNS records of `docs/auth-emails/README.md` (SPF, DKIM, DMARC) serve both kinds of email.
 
-What is sent, each in French then English: confirmation to the customer when a request is posted; an alert to professionals whose listed service matches; a note to the customer when a quote arrives; a copy of each in-app notice. No customer contact detail or message text is ever in an email. Each person can turn the emails off in Settings.
+What is sent, each in French then English: confirmation to the customer when a request is posted; an alert to professionals whose listed service matches; a note to the customer when a quote arrives; a copy of each in-app notice, including a follow-up reminder when it comes due. No customer contact detail or message text is ever in an email. Each person can turn the emails off in Settings.
 
 ## 3. First administrator — prepared
 

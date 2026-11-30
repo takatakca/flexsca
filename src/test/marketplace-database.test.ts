@@ -543,6 +543,25 @@ describe('saved in-app notification preferences', () => {
     expect(await scalar('SELECT collect_due_follow_ups()')).toBe(1);
     expect(await scalar('SELECT collect_due_follow_ups()')).toBe(0);
   });
+  it('delivers due reminders in the background, once, for people who never open the app', async () => {
+    await asRole('authenticated',pro);
+    await expect(db.query('SELECT deliver_due_follow_ups()')).rejects.toThrow();
+    await asRole('anon');
+    await expect(db.query('SELECT deliver_due_follow_ups()')).rejects.toThrow();
+    await asRole('service_role');
+    await db.exec(`UPDATE reminders SET notified_at=now() WHERE notified_at IS NULL AND remind_at<=now() AND status='open'`);
+    const notices=Number(await scalar('SELECT count(*) FROM notifications'));
+    await db.exec(`INSERT INTO reminders(user_id,lead_id,remind_at) VALUES('${pro}','${lead}',now()-interval '1 minute'),('${other}','${lead}',now()-interval '1 minute'),('${pro}','${lead}',now()+interval '1 day');
+      INSERT INTO reminders(user_id,lead_id,remind_at,status) VALUES('${pro}','${lead}',now()-interval '1 minute','done');
+      INSERT INTO notification_preferences(user_id,messages,reminders) VALUES('${other}',true,false) ON CONFLICT(user_id) DO UPDATE SET reminders=false;`);
+    expect(await scalar('SELECT deliver_due_follow_ups()')).toBe(1);
+    expect(await scalar('SELECT deliver_due_follow_ups()')).toBe(0);
+    expect(Number(await scalar('SELECT count(*) FROM notifications'))).toBe(notices+1);
+    await db.exec(`UPDATE notification_preferences SET reminders=true WHERE user_id='${other}'`);
+    expect(await scalar('SELECT deliver_due_follow_ups()')).toBe(1);
+    await asRole('authenticated',pro);
+    expect(await scalar('SELECT collect_due_follow_ups()')).toBe(0);
+  });
 });
 
 describe('private support tickets', () => {
