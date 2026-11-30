@@ -6,6 +6,7 @@ import { MapPin, Search } from "lucide-react";
 import SiteHeader from "@/components/fx/SiteHeader";
 import SiteFooter from "@/components/fx/SiteFooter";
 import { Button } from "@/components/ui/button";
+import SaveBusinessButton from "@/components/SaveBusinessButton";
 import { PAGE_SIZE, TRADES, quotable, searchListings } from "@/lib/directory";
 
 /** Public directory of Quebec businesses, including those that have not joined FLEXS yet. */
@@ -50,7 +51,7 @@ export default function Directory() {
             : isLoading ? <p role="status" className="text-fx-muted">Loading businesses…</p>
             : !data?.rows.length ? <p className="rounded-fx-md bg-fx-soft p-6 text-fx-secondary">No business matches this search. Try a shorter name or another city.</p>
             : <>
-              <p className="mb-3 text-sm text-fx-muted">{`About ${data.total.toLocaleString("en-CA")} businesses`}</p>
+              <div className="mb-3 flex items-center justify-between gap-3"><p className="text-sm text-fx-muted">{`About ${data.total.toLocaleString("en-CA")} businesses`}</p><Link to="/saved" className="text-sm text-primary hover:underline">Saved businesses</Link></div>
               <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {data.rows.map(row => (
                   <li key={row.id} className="min-w-0 rounded-fx-xs border border-fx-line bg-white p-5 shadow-fx-card">
@@ -61,7 +62,7 @@ export default function Directory() {
                     <p className="mt-3 flex items-center gap-2 text-fx-ink"><MapPin className="size-4 shrink-0" aria-hidden="true" />{row.city}, QC{row.region && row.region !== row.city ? ` · ${row.region}` : ""}</p>
                     <p className="mt-3 text-fx-ink"><span className="font-bold">Category: </span>{row.trade}</p>
                     <div className="mt-5 flex items-center justify-between gap-3">
-                      <Link to={`/business/${row.slug}`} className="text-lg text-primary hover:underline">View profile ›</Link>
+                      <span className="flex items-center gap-3"><SaveBusinessButton business={{ slug: row.slug, name: row.other_name || row.name, city: row.city, trade: row.trade }} /><Link to={`/business/${row.slug}`} className="text-lg text-primary hover:underline">View profile ›</Link></span>
                       {quotable(row.trade) && <Button asChild className="h-11 rounded-fx-xs px-6 shadow-fx-button"><Link to={row.category_slug ? `/post-job/${row.category_slug}` : "/post-job"}>Request quote</Link></Button>}
                     </div>
                   </li>

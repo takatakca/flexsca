@@ -6,6 +6,8 @@ import { BadgeCheck, MapPin, ShieldCheck, Wrench } from "lucide-react";
 import SiteHeader from "@/components/fx/SiteHeader";
 import SiteFooter from "@/components/fx/SiteFooter";
 import { Button } from "@/components/ui/button";
+import SaveBusinessButton from "@/components/SaveBusinessButton";
+import ShareButton from "@/components/ShareButton";
 import { sourceInfo, getListing, getTrialTerms, quotable } from "@/lib/directory";
 
 /** One business from the directory. Shows what the public register shows; never a phone, email or address. */
@@ -38,6 +40,11 @@ export default function BusinessListing() {
                 <div className="flex items-center gap-3"><MapPin className="size-5 text-fx-muted" aria-hidden="true" /><dt className="sr-only">Location</dt><dd>{listing.city}, QC{listing.region && listing.region !== listing.city ? ` · ${listing.region}` : ""}</dd></div>
                 {listing.source === "rbq" && <div className="flex items-center gap-3"><ShieldCheck className="size-5 text-fx-muted" aria-hidden="true" /><dt className="sr-only">Licence</dt><dd>RBQ licence {listing.source_ref}</dd></div>}
               </dl>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <SaveBusinessButton withLabel business={{ slug: listing.slug, name: title, city: listing.city, trade: listing.trade }} />
+                <ShareButton title={`${title}, ${listing.city}`} url={`https://flexs.ca/business/${listing.slug}`} />
+                <Link to="/saved" className="text-sm text-primary hover:underline">Saved businesses</Link>
+              </div>
             </header>
 
             {quotable(listing.trade) && <section className="mt-8 rounded-fx-md border border-fx-line bg-white p-5">

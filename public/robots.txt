@@ -5,6 +5,7 @@ Disallow: /merchant/
 Disallow: /auth/
 Disallow: /my-requests
 Disallow: /support
+Disallow: /saved
 Disallow: /onboarding
 
 Sitemap: https://flexs.ca/sitemap.xml

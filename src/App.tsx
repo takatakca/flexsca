@@ -38,6 +38,7 @@ const AboutPage = lazy(() => import("@/pages/AboutPage"));
 const ServicesIndex = lazy(() => import("@/pages/ServicesIndex"));
 const PressPage = lazy(() => import("@/pages/legal/PressPage"));
 const Directory = lazy(() => import("./pages/Directory"));
+const SavedBusinesses = lazy(() => import("./pages/SavedBusinesses"));
 const BusinessListing = lazy(() => import("./pages/BusinessListing"));
 const ClaimBusiness = lazy(() => import("./pages/ClaimBusiness"));
 const AffiliatePage = lazy(() => import("@/pages/AffiliatePage"));
@@ -89,6 +90,7 @@ const App = () => (
             <Route path="/services" element={<ServicesIndex />} />
             <Route path="/services/:slug" element={<ServiceCategoryPage />} />
             <Route path="/directory" element={<Directory />} />
+            <Route path="/saved" element={<SavedBusinesses />} />
             <Route path="/business/:slug" element={<BusinessListing />} />
             <Route path="/business/:slug/claim" element={<ProtectedRoute><ClaimBusiness /></ProtectedRoute>} />
             <Route path="/about" element={<AboutPage />} />
