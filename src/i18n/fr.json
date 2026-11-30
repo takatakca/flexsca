@@ -1995,7 +1995,19 @@
   "Sherbrooke's public directory of businesses": "le répertoire public des entreprises de Sherbrooke",
   "Entreprendre Sherbrooke, \"Répertoire des locaux et entreprises du territoire de Sherbrooke\", public domain (CC0 1.0)": "Entreprendre Sherbrooke, « Répertoire des locaux et entreprises du territoire de Sherbrooke », domaine public (CC0 1.0)",
   "a public open-data source": "une source publique de données ouvertes",
-  "public open data": "données ouvertes publiques"
+  "public open data": "données ouvertes publiques",
+  "Saved businesses": "Entreprises enregistrées",
+  "Saved businesses | FLEXS": "Entreprises enregistrées | FLEXS",
+  "Businesses you saved from the directory. The list is kept on this device only.": "Les entreprises que vous avez enregistrées dans le répertoire. La liste reste sur cet appareil seulement.",
+  "You have not saved any business yet. Open the directory and use the bookmark on a business.": "Vous n'avez encore enregistré aucune entreprise. Ouvrez le répertoire et utilisez le signet d'une entreprise.",
+  "Open the directory": "Ouvrir le répertoire",
+  "Clear the list": "Vider la liste",
+  "Remove from saved businesses": "Retirer des entreprises enregistrées",
+  "Save this business": "Enregistrer cette entreprise",
+  "Share": "Partager",
+  "Link copied": "Lien copié",
+  "Remove every saved business from this device?": "Retirer toutes les entreprises enregistrées de cet appareil ?",
+  "Install the FLEXS app": "Installer l'application FLEXS"
  },
  "patterns": [
   [

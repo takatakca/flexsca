@@ -6,6 +6,9 @@ import { enforceSessionChoice } from "./lib/session-choice";
 import { initLanguage } from "./lib/i18n";
 import { watchErrors } from "./lib/error-report";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { watchInstallPrompt } from "./lib/install-prompt";
+
+watchInstallPrompt();
 
 // Clickjacking guard for hosts that send no X-Frame-Options header: FLEXS never runs inside another site's frame.
 if (import.meta.env.PROD && window.self !== window.top) {
