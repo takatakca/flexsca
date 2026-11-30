@@ -9,4 +9,6 @@ supabase
 scripts/*
 !scripts/build-sitemaps.mjs
 !scripts/csp-meta.mjs
+!scripts/build-page-heads.mjs
+!scripts/page-heads.mjs
 *.md
