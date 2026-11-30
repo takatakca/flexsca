@@ -24,7 +24,7 @@ export default function BusinessListing() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-gutter py-8">
+      <main className="mx-auto min-h-screen max-w-3xl px-gutter py-8">
         <Link to="/directory" className="text-sm text-primary">← Business directory</Link>
         {isLoading ? <p role="status" className="mt-6 text-fx-muted">Loading…</p>
           : error ? <p role="alert" className="mt-6 text-destructive">{(error as Error).message}</p>
