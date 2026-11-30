@@ -53,3 +53,18 @@ export function matchCities(all: string[], typed: string, limit = 6): string[] {
   }
   return [...starts, ...contains].slice(0, limit);
 }
+
+/** Every spelling the directory holds for the town typed ("montreal" gives "Montréal" and "Montreal"); the text as typed when no town matches. */
+export function cityVariants(all: string[], typed: string): string[] {
+  const term = fold(typed);
+  const found = term ? all.filter(name => fold(name) === term) : [];
+  return found.length ? found : [typed];
+}
+
+/** One name per town for suggestions: the accented, capitalised spelling wins over its plain duplicates. */
+export function uniqueTowns(names: string[]): string[] {
+  const best = new Map<string, string>();
+  const score = (name: string) => (/[^\x00-\x7f]/.test(name) ? 2 : 0) + (/^\p{Lu}/u.test(name) ? 1 : 0);
+  for (const name of names) { const key = fold(name); const held = best.get(key); if (!held || score(name) > score(held)) best.set(key, name); }
+  return [...best.values()];
+}
