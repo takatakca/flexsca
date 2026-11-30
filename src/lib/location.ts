@@ -64,7 +64,7 @@ export function cityVariants(all: string[], typed: string): string[] {
 /** One name per town for suggestions: the accented, capitalised spelling wins over its plain duplicates. */
 export function uniqueTowns(names: string[]): string[] {
   const best = new Map<string, string>();
-  const score = (name: string) => (/[^\x00-\x7f]/.test(name) ? 2 : 0) + (/^\p{Lu}/u.test(name) ? 1 : 0);
+  const score = (name: string) => (name.normalize("NFD") !== name ? 2 : 0) + (/^\p{Lu}/u.test(name) ? 1 : 0);
   for (const name of names) { const key = fold(name); const held = best.get(key); if (!held || score(name) > score(held)) best.set(key, name); }
   return [...best.values()];
 }
