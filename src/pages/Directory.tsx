@@ -7,6 +7,7 @@ import SiteHeader from "@/components/fx/SiteHeader";
 import SiteFooter from "@/components/fx/SiteFooter";
 import { Button } from "@/components/ui/button";
 import SaveBusinessButton from "@/components/SaveBusinessButton";
+import { cityVariants, loadCities, matchCities, uniqueTowns } from "@/lib/location";
 import { PAGE_SIZE, TRADES, quotable, searchListings } from "@/lib/directory";
 
 /** Public directory of Quebec businesses, including those that have not joined FLEXS yet. */
@@ -18,7 +19,13 @@ export default function Directory() {
   const [city, setCity] = useState(applied.city);
   const [trade, setTrade] = useState(applied.trade);
   useEffect(() => { document.title = "Quebec business directory | FLEXS"; }, []);
-  const { data, isLoading, error } = useQuery({ queryKey: ["directory", applied], queryFn: () => searchListings(applied), placeholderData: previous => previous });
+  // Town names are suggested as the visitor types; the list is loaded once and the field works without it.
+  const { data: cities = [] } = useQuery({ queryKey: ["qc-cities"], queryFn: loadCities, staleTime: Infinity });
+  const suggestions = city.trim().length >= 2 ? uniqueTowns(matchCities(cities, city, 12)).slice(0, 8) : [];
+  // "montreal" is searched as "Montréal": the directory stores towns with their accents.
+  const search = { ...applied, cities: applied.city ? cityVariants(cities, applied.city) : [] };
+  const { data, isLoading, error } = useQuery({ queryKey: ["directory", search], queryFn: () => searchListings(search), placeholderData: previous => previous });
+
   const go = (next: Partial<typeof applied>) => {
     const merged = { ...applied, ...next }; const out = new URLSearchParams();
     if (merged.name) out.set("q", merged.name); if (merged.city) out.set("city", merged.city);
@@ -37,7 +44,8 @@ export default function Directory() {
           <label className="sr-only" htmlFor="dir-name">Business name</label>
           <input id="dir-name" className={field} placeholder="Business name" value={name} maxLength={60} onChange={e => setName(e.target.value)} />
           <label className="sr-only" htmlFor="dir-city">City</label>
-          <input id="dir-city" className={field} placeholder="City, for example Montréal" value={city} maxLength={60} onChange={e => setCity(e.target.value)} />
+          <input id="dir-city" className={field} placeholder="City, for example Montréal" value={city} maxLength={60} list="dir-city-list" autoComplete="off" onChange={e => setCity(e.target.value)} />
+          <datalist id="dir-city-list">{suggestions.map(option => <option key={option} value={option} />)}</datalist>
           <label className="sr-only" htmlFor="dir-trade">Trade</label>
           <select id="dir-trade" className={field} value={trade} onChange={e => setTrade(e.target.value)}>
             <option value="">All trades</option>

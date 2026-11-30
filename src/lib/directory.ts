@@ -32,11 +32,14 @@ const COLUMNS = "id,source,activity,source_ref,name,other_name,city,region,trade
 /** Characters that have a meaning in a PostgREST filter or a LIKE pattern are dropped from what people type. */
 export const cleanTerm = (value: string) => value.replace(/[%_,()*\\"']/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 
-export async function searchListings(params: { name: string; city: string; trade: string; page: number }) {
+/** `cities` lists every stored spelling of the town searched, so "Montreal" also finds "Montréal". */
+export async function searchListings(params: { name: string; city: string; trade: string; page: number; cities?: string[] }) {
   let query = db.from("business_listings").select(COLUMNS, { count: "estimated" });
   const name = cleanTerm(params.name), city = cleanTerm(params.city);
   if (name.length >= 2) query = query.ilike("name", `%${name}%`);
-  if (city.length >= 2) query = query.ilike("city", `${city}%`);
+  const spellings = [...new Set((params.cities ?? []).map(cleanTerm).filter(value => value.length >= 2))];
+  if (spellings.length > 1) query = query.or(spellings.map(value => `city.ilike."${value}%"`).join(","));
+  else if (city.length >= 2) query = query.ilike("city", `${spellings[0] ?? city}%`);
   if ((TRADES as readonly string[]).includes(params.trade)) query = query.eq("trade", params.trade);
   const from = Math.max(0, params.page) * PAGE_SIZE;
   // Businesses already on FLEXS first, then by name ignoring leading punctuation.
