@@ -1,4 +1,5 @@
 import CallCustomer from "@/components/lead-detail/CallCustomer";
+import ReportButton from "@/components/ReportButton";
 import {
   ChevronsLeft,
   Bell,
@@ -161,6 +162,7 @@ export function ContactDetailsSection({
         )}
       </div>
       {isContacted && phone && leadId && <CallCustomer leadId={leadId} />}
+      {isContacted && leadId && <ReportButton leadId={leadId} label="Report this customer" />}
     </div>
   );
 }

@@ -702,6 +702,8 @@ describe('administrator integration operations',()=>{
 
     // Without a confirmed phone the call is refused, whatever number the app might send.
     await asRole('service_role');
+    // Someone who did not unlock the request cannot call its customer, even when no professional is assigned.
+    await expect(db.query(`SELECT * FROM authorize_lead_call('${other}','${callLead}')`)).rejects.toThrow('Unlock this request before calling');
     await expect(db.query(`SELECT * FROM authorize_lead_call('${pro}','${callLead}')`)).rejects.toThrow('Confirm the phone on your account');
 
     // A wrong code does not confirm; the right one does; the number is then held by one account only.
@@ -754,5 +756,40 @@ describe('administrator integration operations',()=>{
     await db.exec(`RESET ROLE; UPDATE leads SET archived=true WHERE id='${callLead}'`);
     await asRole('service_role');
     expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-late')`)).rows).toHaveLength(0);
+  });
+  it('lets only the two sides of a request report each other and only an administrator decide',async()=>{
+    await db.exec('RESET ROLE');
+    const reportLead = String(await scalar(`INSERT INTO leads(category,location_text,customer_name,customer_email,customer_phone,details,customer_user_id) VALUES('Painting','Laval','Report Test','reporttest@example.com','450 555 0143','Two rooms','${buyer}') RETURNING id`));
+    await db.exec(`ALTER TABLE lead_purchases DISABLE TRIGGER USER; INSERT INTO lead_purchases(user_id,lead_id,cost) VALUES('${pro}','${reportLead}',1) ON CONFLICT DO NOTHING; ALTER TABLE lead_purchases ENABLE TRIGGER USER;`);
+
+    await asRole('authenticated', other);
+    await expect(db.query(`SELECT report_counterpart('${reportLead}',NULL,'fraud','')`)).rejects.toThrow('only report someone you dealt with');
+    await asRole('authenticated', buyer);
+    await expect(db.query(`SELECT report_counterpart('${reportLead}','${other}','no_show','')`)).rejects.toThrow('not connected to your request');
+    await expect(db.query(`SELECT report_counterpart('${reportLead}','${pro}','other','short')`)).rejects.toThrow('Describe what happened');
+    const fromCustomer = String(await scalar(`SELECT report_counterpart('${reportLead}','${pro}','no_show','Did not come on Tuesday')`));
+    await expect(db.query(`SELECT report_counterpart('${reportLead}','${pro}','abusive','')`)).rejects.toThrow('already reported');
+    expect(await scalar(`SELECT count(*) FROM user_reports`)).toBe(1);
+    await expect(db.query(`SELECT details FROM user_reports`)).rejects.toThrow();
+    await expect(db.query(`SELECT * FROM admin_reports()`)).rejects.toThrow('Administrator access required');
+
+    // The professional reports the customer; neither side sees the other's report.
+    await asRole('authenticated', pro);
+    await db.query(`SELECT report_counterpart('${reportLead}',NULL,'off_platform','Asked to pay outside')`);
+    expect(await scalar(`SELECT count(*) FROM user_reports`)).toBe(1);
+    expect(await scalar(`SELECT reported_side FROM user_reports`)).toBe('customer');
+    await expect(db.query(`SELECT admin_resolve_report('${fromCustomer}',true,'')`)).rejects.toThrow('Administrator access required');
+
+    await db.exec(`RESET ROLE; INSERT INTO platform_admins(user_id) VALUES('${other}') ON CONFLICT DO NOTHING`);
+    await asRole('authenticated', other);
+    const queue = await db.query<{report_id:string;reported_side:string;upheld_before:number}>(`SELECT * FROM admin_reports()`);
+    expect(queue.rows.map(row => row.reported_side).sort()).toEqual(['customer','professional']);
+    await db.query(`SELECT admin_resolve_report('${fromCustomer}',true,'Confirmed by messages')`);
+    await expect(db.query(`SELECT admin_resolve_report('${fromCustomer}',false,'')`)).rejects.toThrow('already decided');
+    expect((await db.query(`SELECT * FROM admin_reports()`)).rows).toHaveLength(1);
+    await db.exec('RESET ROLE');
+    expect(await scalar(`SELECT count(*) FROM operation_audit WHERE action='uphold_report' AND target_id='${fromCustomer}'`)).toBe(1);
+    expect(await scalar(`SELECT status FROM user_reports WHERE id='${fromCustomer}'`)).toBe('upheld');
+    await db.exec(`DELETE FROM platform_admins WHERE user_id='${other}'`);
   });
 });

@@ -117,7 +117,8 @@ DECLARE
 BEGIN
   SELECT * INTO target FROM public.leads WHERE id = p_lead_id;
   IF NOT FOUND OR target.archived THEN RAISE EXCEPTION 'Request not available' USING ERRCODE = 'P0002'; END IF;
-  IF NOT (target.assigned_to = p_pro_id OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = p_lead_id AND lp.user_id = p_pro_id)) THEN
+  -- IS NOT DISTINCT FROM, not '=': with no assigned professional, '=' gives NULL and the check used to let anyone through.
+  IF NOT (target.assigned_to IS NOT DISTINCT FROM p_pro_id OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = p_lead_id AND lp.user_id = p_pro_id)) THEN
     RAISE EXCEPTION 'Unlock this request before calling' USING ERRCODE = '42501';
   END IF;
   SELECT phone INTO own_phone FROM public.account_phones WHERE user_id = p_pro_id AND verified_at IS NOT NULL;
@@ -197,7 +198,7 @@ AS $$
 BEGIN
   IF auth.uid() IS NULL OR NOT EXISTS (
     SELECT 1 FROM public.leads l WHERE l.id = p_lead_id AND NOT l.archived
-      AND (l.assigned_to = auth.uid() OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = l.id AND lp.user_id = auth.uid()))
+      AND (l.assigned_to IS NOT DISTINCT FROM auth.uid() OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = l.id AND lp.user_id = auth.uid()))
   ) THEN RAISE EXCEPTION 'Unlock this request first' USING ERRCODE = '42501'; END IF;
   RETURN public.lead_call_code_for(p_lead_id, auth.uid());
 END;
@@ -248,7 +249,7 @@ BEGIN
     SELECT a.phone INTO pro_phone FROM public.account_phones a WHERE a.user_id = link.pro_id AND a.verified_at IS NOT NULL;
     customer_digits := right(regexp_replace(COALESCE(target.customer_phone, ''), '[^0-9]', '', 'g'), 10);
     IF target.id IS NOT NULL AND pro_phone IS NOT NULL AND length(customer_digits) = 10
-       AND (target.assigned_to = link.pro_id OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = link.lead_id AND lp.user_id = link.pro_id)) THEN
+       AND (target.assigned_to IS NOT DISTINCT FROM link.pro_id OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = link.lead_id AND lp.user_id = link.pro_id)) THEN
       IF p_from = pro_phone THEN way := 'pro_dialled'; dial := '+1' || customer_digits;
       ELSIF p_from = '+1' || customer_digits THEN way := 'customer_dialled'; dial := pro_phone;
       END IF;
