@@ -55,6 +55,18 @@ try {
   if (!failures.some(line => line.startsWith('host'))) console.log('OK   host sends security headers, answers 404 for missing files, hides hidden files');
 } catch (error) { fail('host', String(error.message).split('\n')[0].slice(0, 160)); }
 
+// 3b. First HTML of the pages (what link previews and crawlers that run no script read): a public page has its own
+// title in both languages, and a page without a copy of its own does not borrow the home page's canonical address.
+try {
+  const service = await (await context.request.get(base + '/services/plumbing')).text();
+  const serviceFr = await (await context.request.get(base + '/services/plumbing?lang=fr')).text();
+  const other = await (await context.request.get(base + '/business/a-page-without-its-own-copy')).text();
+  if (!/<title>Plumbing[^<]*FLEXS<\/title>/.test(service) || !service.includes('rel="canonical" href="https://flexs.ca/services/plumbing"')) fail('first html', 'the service page is sent with the home page title');
+  else if (!/<html lang="fr">/.test(serviceFr) || !serviceFr.includes('rel="canonical" href="https://flexs.ca/services/plumbing?lang=fr"')) fail('first html', 'the French service page is not sent in French');
+  else if (other.includes('rel="canonical"')) fail('first html', 'a page without its own copy carries a canonical address');
+  else console.log('OK   public pages are sent with their own title, in English and in French');
+} catch (error) { fail('first html', String(error.message).split('\n')[0].slice(0, 160)); }
+
 // 4. The directory finds businesses, and the request wizard opens.
 const page = await context.newPage();
 try {

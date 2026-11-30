@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useSeo } from "@/lib/seo";
 
 const HOME = "FLEXS — Find local professionals in Quebec";
 
@@ -37,6 +38,19 @@ const TITLES: [RegExp, string][] = [
   [/^\/app/, "Workspace"],
 ];
 
+/** Descriptions and canonical addresses for public pages that do not set their own (src/lib/seo.ts). French: src/i18n/fr.json. */
+const DESCRIPTIONS: Record<string, string> = {
+  "/services": "Browse all the services available on FLEXS. Choose one, describe your project and receive quotes from local professionals in Quebec.",
+  "/pro": "Join FLEXS as a professional: receive requests from customers in your trade and your area in Quebec, and reply with your quotes.",
+  "/about": "FLEXS connects people in Quebec with local professionals. Learn who we are and how the service works.",
+  "/press": "Press information about FLEXS, the Quebec marketplace for local professionals, and how to reach the team.",
+  "/affiliates": "FLEXS does not run an affiliate programme at the moment. This page explains where things stand.",
+  "/cookies": "How FLEXS uses cookies and similar technologies, and the choices you have.",
+  "/terms": "The terms that apply when you use FLEXS as a customer or as a professional.",
+  "/privacy": "How FLEXS collects, uses and protects personal information, and the rights you have.",
+  "/post-job": "Describe your project in a few steps and receive quotes from local professionals in Quebec. Posting a request is free.",
+};
+
 export default function RouteTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -44,5 +58,7 @@ export default function RouteTitle() {
     if (!match) return;
     document.title = match[1] === HOME ? HOME : `${match[1]} | FLEXS`;
   }, [pathname]);
+  const described = Object.prototype.hasOwnProperty.call(DESCRIPTIONS, pathname) ? pathname : undefined;
+  useSeo({ path: described, description: described ? DESCRIPTIONS[described] : undefined });
   return null;
 }

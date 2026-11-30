@@ -90,3 +90,9 @@ That is what `flexs.ca` answers today. It means Apache finds no `index.html` in 
 `npm run check:live` (or `node scripts/live-check.mjs https://flexs.ca`) opens 17 public pages in a real browser, confirms that private pages ask for sign-in, that the directory lists businesses and that the request wizard opens. It is read-only. `.github/workflows/live-check.yml` runs it every morning and after each website deployment.
 
 **Live result on 2026-11-21:** all checks passed on `https://flexs.ca`. In addition, one marked test request was sent through the live wizard (stored, success page shown) and then deleted. Still missing on the host until this pull request's `.htaccess` is deployed: a missing build file answers 200 with the app page instead of 404, `www.flexs.ca` is not redirected, and no security headers are sent.
+
+## First HTML of the public pages (2026-11-30)
+
+The app is a single page, so without help every address was sent with the home page's title and description. `deploy/page-heads.json` records the title and description of each page of `public/sitemap.xml` in English and French; after `vite build`, `scripts/build-page-heads.mjs` (run by the Dockerfile) writes a copy of the app's HTML for each (`dist/<page>/index.html`, `dist/<page>/index.fr.html`, and `dist/_home/` for the home page) and `deploy/nginx.conf` serves it, in French for `?lang=fr`. Pages without a copy (business pages, the signed-in app) still receive `dist/index.html`, which carries no canonical address; the app sets theirs when it runs.
+
+When pages, services or their wording change: build, serve `dist` (`npx vite preview --host 127.0.0.1 --port 4173`), then `CHROMIUM_PATH=… node scripts/capture-page-heads.mjs http://127.0.0.1:4173` and commit `deploy/page-heads.json`. `npm test` fails if a sitemap page has no entry.

@@ -9,6 +9,13 @@ function setMeta(selector: string, create: () => HTMLElement, attribute: string,
   element.setAttribute(attribute, value);
 }
 
+/** A description of at most 200 characters, ended at a sentence when there is one, otherwise with an ellipsis. */
+export function shortDescription(text: string): string {
+  if (text.length <= 200) return text;
+  const sentences = /^.*[.!?](?=\s)/s.exec(text.slice(0, 201))?.[0];
+  return sentences && sentences.length >= 60 ? sentences : `${text.slice(0, 197).trimEnd()}…`;
+}
+
 /**
  * Page description, canonical address and optional structured data for search engines.
  * `data` is schema.org JSON-LD; it is removed again when the page is left.
@@ -18,7 +25,7 @@ export function useSeo({ description, path, data }: { description?: string; path
   useEffect(() => {
     if (description) {
       // In French the description is translated like the rest of the page.
-      const text = translate(description.replace(/\s+/g, " ").trim()).slice(0, 300);
+      const text = shortDescription(translate(description.replace(/\s+/g, " ").trim()));
       setMeta('meta[name="description"]', () => Object.assign(document.createElement("meta"), { name: "description" }), "content", text);
       setMeta('meta[property="og:description"]', () => { const m = document.createElement("meta"); m.setAttribute("property", "og:description"); return m; }, "content", text);
     }

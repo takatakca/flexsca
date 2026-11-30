@@ -10,6 +10,9 @@ ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_PUBLISHABLE_KEY
 ARG VITE_SUPABASE_PROJECT_ID
 RUN npm run build
+# Gives each public page its own title and description in its first HTML (for link previews and
+# crawlers that do not run scripts). Skipped without failing the build if anything is missing.
+RUN node scripts/build-page-heads.mjs
 # Lists every business page in the sitemap. If the directory cannot be read during the build,
 # the script keeps the page sitemap and the build still succeeds.
 RUN node scripts/build-sitemaps.mjs
