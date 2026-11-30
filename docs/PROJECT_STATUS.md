@@ -1,8 +1,28 @@
 # FLEXS project status
 
-Last reviewed: 2026-10-16. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`.
+Last reviewed: 2026-11-30. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
 
-## Current reality
+## Where things stand — 2026-11-30
+
+**Live and verified**
+
+- https://flexs.ca is served by Coolify from the repository's Dockerfile and updates a few minutes after each merge to `main`. Security headers, real 404s and the sitemaps (156 pages, 155,634 business pages) are checked by `npm run check:live`, which passes.
+- Backend: Supabase project ALKAO (`ysghtkallwuoodwqgkjm`), shared with the ticketing product. Nine Edge Functions deployed.
+- Site in French and English; request wizard, quotes side by side, professional and customer areas, owner dashboard, directory.
+- Email: custom SMTP (`mail.flexs.ca`, port 465) is set for sign-in emails and for notification emails since 2026-11-30. One notification email was accepted by the mail server the same day. The six FLEXS sign-in templates are set. SPF and DKIM exist; **DMARC is missing**.
+- Stripe: the secret key and the webhook signing secret are entered since 2026-11-30; the webhook refuses unsigned calls.
+
+**Not proven yet**
+
+- That an email reaches the inbox (the owner has to look).
+- One real credit purchase (needs a signed-in professional and a card).
+- Calls: Twilio keys not entered; the feature stays hidden.
+- Android app on a real phone; iOS has never been compiled (needs a Mac). Store accounts do not exist yet.
+- French text and legal pages have not been read by a native editor or a lawyer.
+
+**Open work**: see [TASK_QUEUE](TASK_QUEUE.md). Live log: `00-FLEXS-START-HERE.md` and `WORKLOG.md`.
+
+## History: state on 2026-10-16
 
 **Not 100% complete; not verified as deployed to production.** Existing React/TypeScript/Vite marketplace and Supabase backend are preserved. PR #1 delivered the marketplace release and was merged. PR #3 delivered the signed TAKATAK/R2F lead-projection adapter and was merged on 2026-10-14 (merge SHA `33bec04a3ef3e249ba5e0fa6ccb82ee0906993ee`). Intake hardening commit `be61369802b770ca7f89a89d5b7d1374b141d73e` bounds streamed requests to 18,000 bytes, and subsequent commit `2a6747052b8b427cd7a7f1642fd97191088a3ca6` extracts the HMAC verifier and adds real cryptographic tampering, expiry, and identity-binding tests.
 
