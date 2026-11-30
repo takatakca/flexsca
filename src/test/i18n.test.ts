@@ -36,6 +36,7 @@ describe("French version", () => {
       expect(translate("Step 4 of 9")).toBe("Étape 4 sur 9");
       expect(translate("About 157,508 businesses")).toBe("Environ 157\u00a0508 entreprises");
       expect(translate("8,482")).toBe("8\u00a0482");
+      expect(translate("5,376 businesses")).toBe("5\u00a0376 entreprises");
       expect(translate("Page 1 of 8,482")).toBe("Page 1 sur 8\u00a0482");
       expect(translate("Find Plumbing professionals near you")).toBe("Trouvez des professionnels en plomberie près de chez vous");
     });
