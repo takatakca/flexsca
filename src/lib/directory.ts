@@ -34,13 +34,17 @@ export const cleanTerm = (value: string) => value.replace(/[%_,()*\\"']/g, " ").
 
 /** `cities` lists every stored spelling of the town searched, so "Montreal" also finds "Montréal". */
 export async function searchListings(params: { name: string; city: string; trade: string; page: number; cities?: string[] }) {
-  let query = db.from("business_listings").select(COLUMNS, { count: "estimated" });
   const name = cleanTerm(params.name), city = cleanTerm(params.city);
+  const trade = (TRADES as readonly string[]).includes(params.trade);
+  // A filtered search is counted exactly: the database's estimate for a town or a name is far off (it said 1,001 for
+  // Montréal, which has over 40,000) and cut the page list short. The unfiltered list keeps the fast estimate.
+  const filtered = name.length >= 2 || city.length >= 2 || trade;
+  let query = db.from("business_listings").select(COLUMNS, { count: filtered ? "exact" : "estimated" });
   if (name.length >= 2) query = query.ilike("name", `%${name}%`);
   const spellings = [...new Set((params.cities ?? []).map(cleanTerm).filter(value => value.length >= 2))];
   if (spellings.length > 1) query = query.or(spellings.map(value => `city.ilike."${value}%"`).join(","));
   else if (city.length >= 2) query = query.ilike("city", `${spellings[0] ?? city}%`);
-  if ((TRADES as readonly string[]).includes(params.trade)) query = query.eq("trade", params.trade);
+  if (trade) query = query.eq("trade", params.trade);
   const from = Math.max(0, params.page) * PAGE_SIZE;
   // Businesses already on FLEXS first, then by name ignoring leading punctuation.
   const { data, error, count } = await query.order("status").order("sort_name").range(from, from + PAGE_SIZE - 1);
