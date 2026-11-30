@@ -7,7 +7,7 @@ Updated 2026-11-30. One line per item, in order. **Owner** items need the owner'
 | # | Item | Done when |
 | --- | --- | --- |
 | O2 | Stripe: `STRIPE_SECRET_KEY`, webhook, `STRIPE_WEBHOOK_SECRET` (steps in `docs/GO_LIVE_CHECKLIST.md`) | A professional buys the smallest pack and the balance goes up. **2026-11-30: both secrets entered; the webhook refuses a false signature. One real purchase still to make** |
-| O3 | SMTP for sign-in emails; raise the email rate limit | A new address receives its sign-in link from a FLEXS sender. **2026-11-30: custom SMTP on, 30 emails per hour; one sign-up sent without a mail error. Owner to confirm it arrived** |
+| O3 | SMTP for sign-in emails; raise the email rate limit | A new address receives its sign-in link from a FLEXS sender. **2026-11-30: custom SMTP on, 30 emails per hour; one sign-up sent without a mail error. Owner to confirm it arrived. FLEXS templates applied 2026-11-30. Still to add by the owner: the DMARC DNS record (`_dmarc.flexs.ca`)** |
 | O4 | Notification emails by SMTP (owner's rule: no Resend): function secrets `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` (port 465, not 587) | The queued confirmation for the first live request is delivered. **2026-11-30: secrets entered; that confirmation was accepted by the mail server (sent 1, failed 0). Owner to confirm it arrived** |
 | O5 | Twilio / MIMT: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | One real call connects a professional and a customer |
 | O6 | Read the French text once; lawyer review of the legal pages (English and French); final wording of the professionals' terms | Owner's written OK |
