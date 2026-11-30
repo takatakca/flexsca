@@ -12,7 +12,7 @@ FLEXS operates independently at flexs.ca, with its own marketplace data and acco
 | Customer decisions | Private replies, CAD quotes, single accepted quote, request closure | Real multi-account staging checks pending |
 | Reputation | Verified customer relationship reviews, protected verified feedback, public privacy | Verification does not certify completed work or professional licensing |
 | Credits | Wallet, ledger, Stripe checkout, signature validation, exactly-once fulfillment/refunds | Test-mode end-to-end Stripe check and webhook configuration pending |
-| Workflow | Reminders, due notices, preferences, unread updates, quote estimates | Due reminders currently collect while the app is open; external delivery not built |
+| Workflow | Reminders, due notices, preferences, unread updates, quote estimates | Since 2026-11-30 due reminders are delivered by the database every five minutes (notice and email), whether or not the app is open; text message and push delivery not built |
 | Support and operations | Private tickets, authorized staff replies, audited moderation/refunds | Administrator bootstrap and real support ownership pending |
 | TakaTak attribution | Opaque click attribution, durable leased outbox, bounded worker retries, administrator health/replay console | Live credentials, scheduler, endpoint acceptance/deduplication pending |
 

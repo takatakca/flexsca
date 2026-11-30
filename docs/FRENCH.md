@@ -14,6 +14,6 @@ FLEXS is written in English in the code and shown in French through a translatio
 
 ## Known limits
 
-- Sign-in emails come from Supabase templates and are in English.
-- Dates and amounts use Canadian English formats.
+- Sign-in emails: the six FLEXS templates (French then English) are set in Supabase since 2026-11-30.
+- Dates follow the language (`src/lib/dates.ts`); amounts use Canadian English formats.
 - The French text has not been reviewed by a native editor or, for the legal pages, by a lawyer.

@@ -1,3 +1,4 @@
+import { dateLocale } from "@/lib/dates";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -275,7 +276,7 @@ export default function PublicProfile() {
                           ))}
                         </div>
                         <span className="text-xs text-muted-foreground">
-                          {new Date(r.created_at).toLocaleDateString()}
+                          {new Date(r.created_at).toLocaleDateString(dateLocale())}
                         </span>
                       </div>
                       {r.verified && <p className="text-xs text-primary mb-2">{r.source === "flexs" ? "Verified FLEXS customer" : "Verified review"}</p>}

@@ -1,3 +1,4 @@
+import { dateLocale } from "@/lib/dates";
 import { publicOrigin } from "@/lib/platform";
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -35,7 +36,7 @@ export default function ReviewsSection() {
     <div className="flex flex-wrap gap-3"><Button variant="outline" onClick={()=>void copy()} disabled={!user}><Copy className="h-4 w-4 mr-2" />Copy profile link</Button><Button asChild variant="outline"><Link to={`/profile/${user?.id}`}>View public profile</Link></Button></div>
     {isLoading ? <p role="status">Loading reviews…</p> : error ? <div role="alert" className="space-y-3"><p>{error.message}</p><Button onClick={()=>void refetch()}>Retry reviews</Button></div> : !data?.length ? <p className="text-muted-foreground">No customer reviews yet.</p> : <>
       <p className="flex items-center gap-2 font-semibold"><Star className="h-5 w-5 text-amber-500" />{average} / 5 · {data.length} most recent reviews</p>
-      <div className="space-y-3">{data.map(review=><article key={review.id} className="border rounded-xl p-4 space-y-2"><div className="flex flex-wrap justify-between gap-3"><p className="font-medium">{review.reviewer_name || 'Customer'} · {review.rating} / 5</p><time className="text-xs text-muted-foreground" dateTime={review.created_at}>{new Date(review.created_at).toLocaleDateString()}</time></div>
+      <div className="space-y-3">{data.map(review=><article key={review.id} className="border rounded-xl p-4 space-y-2"><div className="flex flex-wrap justify-between gap-3"><p className="font-medium">{review.reviewer_name || 'Customer'} · {review.rating} / 5</p><time className="text-xs text-muted-foreground" dateTime={review.created_at}>{new Date(review.created_at).toLocaleDateString(dateLocale())}</time></div>
         <p className="text-xs text-primary">{review.verified ? review.source==='flexs' ? 'Verified FLEXS customer' : 'Verified review' : 'Imported · Unverified'}</p>
         {review.review_text && <p className="text-sm whitespace-pre-wrap">{review.review_text}</p>}
         {!review.verified && <AlertDialog><AlertDialogTrigger asChild><Button variant="ghost" size="sm" disabled={!!deleting}>Delete imported review</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Delete this imported review?</AlertDialogTitle><AlertDialogDescription>This removes this unverified imported review from your public profile.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep review</AlertDialogCancel><AlertDialogAction onClick={()=>void remove(review.id)}>Delete review</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>}

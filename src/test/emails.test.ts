@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderEmail } from "../../supabase/functions/_shared/emails";
 import { smtpSettings } from "../../supabase/functions/_shared/smtp";
@@ -30,6 +31,28 @@ describe("notification emails", () => {
     expect(mail.subject).not.toMatch(/[\r\n]/);
     const hostile = renderEmail({ kind: "request_received", lead_id: lead, payload: { service: "Plumbing\r\nBcc: x@example.com" } })!;
     expect(hostile.subject).not.toMatch(/[\r\n]/);
+  });
+  it("writes a known notice in French in the French half and in English in the English half", () => {
+    const mail = renderEmail({ kind: "notification", lead_id: null, payload: { title: "A follow-up reminder is due" } })!;
+    expect(mail.text).toContain("Un rappel de suivi arrive à échéance");
+    expect(mail.text).toContain("A follow-up reminder is due");
+    expect(mail.text.indexOf("Un rappel de suivi")).toBeLessThan(mail.text.indexOf("A follow-up reminder is due"));
+  });
+  it("has French for every notice the database writes, in the app and in the emails", () => {
+    const titles = new Set<string>();
+    for (const file of readdirSync("supabase/migrations")) {
+      const sql = readFileSync(`supabase/migrations/${file}`, "utf8");
+      for (const statement of sql.matchAll(/INSERT INTO (?:public\.)?notifications\s*\([^)]*title[^)]*\)\s*VALUES\s*\(([^;]*)/gi))
+        for (const literal of statement[1].matchAll(/'((?:[^']|'')+)'/g)) if (/^[A-Z].{8,}/.test(literal[1])) titles.add(literal[1].replace(/''/g, "'"));
+      for (const assigned of sql.matchAll(/title\s*:=\s*(?:CASE[^;]*?THEN\s*)?'([^']+)'(?:\s*ELSE\s*'([^']+)')?/gi)) { titles.add(assigned[1]); if (assigned[2]) titles.add(assigned[2]); }
+    }
+    expect(titles.size).toBeGreaterThanOrEqual(7);
+    const dictionary = JSON.parse(readFileSync("src/i18n/fr.json", "utf8")).strings as Record<string, string>;
+    for (const title of titles) {
+      expect(dictionary[title], `fr.json: ${title}`).toBeTruthy();
+      const mail = renderEmail({ kind: "notification", lead_id: null, payload: { title } })!;
+      expect(mail.text, `email: ${title}`).toContain(dictionary[title].slice(0, 160));
+    }
   });
   it("ignores unknown events, empty notices and malformed request ids", () => {
     expect(renderEmail({ kind: "something", lead_id: null, payload: {} })).toBeNull();

@@ -10,6 +10,18 @@ const escapeHtml = (value: string) => value.replace(/[<>&"']/g, c => ({ "<": "&l
 /** Text that came from a person is cut and stripped of line breaks before it goes into a subject or a sentence. */
 const clean = (value: unknown, max = 80) => (typeof value === "string" ? value : "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
 
+/** The notices the database writes, in French. A title that is not listed is shown as written. Keep in step with src/i18n/fr.json. */
+const NOTICE_TITLES_FR: Record<string, string> = {
+  "A follow-up reminder is due": "Un rappel de suivi arrive à échéance",
+  "A professional sent you a message": "Un professionnel vous a envoyé un message",
+  "A customer sent you a message": "Un client vous a envoyé un message",
+  "A customer updated a quote": "Un client a mis à jour une soumission",
+  "A verified customer published a review": "Un client vérifié a publié un avis",
+  "Support replied to your ticket": "Le soutien a répondu à votre billet",
+  "Your business is confirmed on FLEXS. Complete your profile to receive requests.": "Votre entreprise est confirmée sur FLEXS. Complétez votre profil pour recevoir des demandes.",
+  "Business claim not approved. Contact support to send proof that you represent this business.": "Revendication d'entreprise non approuvée. Écrivez au soutien pour envoyer une preuve que vous représentez cette entreprise.",
+};
+
 interface Part { subject: string; lines: string[]; button: string }
 
 function parts(email: OutboxEmail): { fr: Part; en: Part; link: string } | null {
@@ -33,8 +45,9 @@ function parts(email: OutboxEmail): { fr: Part; en: Part; link: string } | null 
     case "notification": {
       const title = clean(email.payload.title, 160);
       if (!title) return null;
+      const titleFr = NOTICE_TITLES_FR[title] ?? title;
       return { link: `${SITE}/app/notifications`,
-        fr: { subject: "Du nouveau dans votre compte FLEXS", button: "Ouvrir FLEXS", lines: ["Vous avez une nouvelle notification dans votre compte FLEXS :", title] },
+        fr: { subject: "Du nouveau dans votre compte FLEXS", button: "Ouvrir FLEXS", lines: ["Vous avez une nouvelle notification dans votre compte FLEXS :", titleFr] },
         en: { subject: "Something new in your FLEXS account", button: "Open FLEXS", lines: ["You have a new notification in your FLEXS account:", title] } };
     }
     default: return null;

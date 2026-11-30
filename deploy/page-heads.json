@@ -1,0 +1,782 @@
+{
+ "/": {
+  "en": {
+   "title": "FLEXS — Find local professionals in Quebec",
+   "description": "Describe your project and get quotes from local professionals across Quebec. Browse the business directory, or join FLEXS as a professional."
+  },
+  "fr": {
+   "title": "FLEXS — Trouvez des professionnels locaux au Québec",
+   "description": "Décrivez votre projet et recevez des soumissions de professionnels locaux partout au Québec. Parcourez le répertoire d'entreprises ou joignez-vous à FLEXS comme professionnel."
+  }
+ },
+ "/about": {
+  "en": {
+   "title": "About FLEXS | FLEXS",
+   "description": "FLEXS connects people in Quebec with local professionals. Learn who we are and how the service works."
+  },
+  "fr": {
+   "title": "À propos de FLEXS | FLEXS",
+   "description": "FLEXS met en relation les gens du Québec avec des professionnels locaux. Découvrez qui nous sommes et comment le service fonctionne."
+  }
+ },
+ "/affiliates": {
+  "en": {
+   "title": "Affiliates | FLEXS",
+   "description": "FLEXS does not run an affiliate programme at the moment. This page explains where things stand."
+  },
+  "fr": {
+   "title": "Affiliés | FLEXS",
+   "description": "FLEXS n'a pas de programme d'affiliation pour le moment. Cette page explique où en sont les choses."
+  }
+ },
+ "/cookies": {
+  "en": {
+   "title": "Cookie policy | FLEXS",
+   "description": "How FLEXS uses cookies and similar technologies, and the choices you have."
+  },
+  "fr": {
+   "title": "Politique relative aux témoins | FLEXS",
+   "description": "Comment FLEXS utilise les témoins et les technologies semblables, et les choix que vous avez."
+  }
+ },
+ "/directory": {
+  "en": {
+   "title": "Quebec business directory | FLEXS",
+   "description": "Directory of Quebec businesses: restaurants, shops, hotels, garages, services and licensed contractors across the province. Find one near you or claim your own business for free."
+  },
+  "fr": {
+   "title": "Répertoire d'entreprises du Québec | FLEXS",
+   "description": "Répertoire des entreprises du Québec : restaurants, commerces, hôtels, garages, services et entrepreneurs titulaires d'une licence partout dans la province."
+  }
+ },
+ "/help": {
+  "en": {
+   "title": "Help centre | FLEXS",
+   "description": "Answers about requests, quotes, credits, reviews and your account on FLEXS, and how to reach support."
+  },
+  "fr": {
+   "title": "Centre d'aide | FLEXS",
+   "description": "Réponses sur les demandes, les soumissions, les crédits, les avis et votre compte FLEXS, et comment joindre le soutien."
+  }
+ },
+ "/help/account-access": {
+  "en": {
+   "title": "How do I reset my password or change my email? | FLEXS",
+   "description": "Use Forgot your password on the login page to request an email reset link. Choose a new password using that link; your sessions are signed out after the change."
+  },
+  "fr": {
+   "title": "Comment réinitialiser mon mot de passe ou changer mon courriel? | FLEXS",
+   "description": "Utilisez Mot de passe oublié sur la page de connexion pour demander un lien de réinitialisation par courriel."
+  }
+ },
+ "/help/contact-support": {
+  "en": {
+   "title": "How do I contact FLEXS support? | FLEXS",
+   "description": "Sign in and create a private support ticket. You can follow the conversation, reply, and close or reopen your ticket. Only your account and authorized FLEXS administrators can read it."
+  },
+  "fr": {
+   "title": "Comment joindre l'assistance FLEXS? | FLEXS",
+   "description": "Connectez-vous et créez un billet d'assistance privé. Vous pouvez suivre la conversation, répondre, et fermer ou rouvrir votre billet."
+  }
+ },
+ "/help/conversation-rules": {
+  "en": {
+   "title": "Keeping conversations safe and professional | FLEXS",
+   "description": "Messages on FLEXS exist so that a customer and a professional can agree on a job. These rules apply to everyone."
+  },
+  "fr": {
+   "title": "Des conversations sécuritaires et professionnelles | FLEXS",
+   "description": "Les messages sur FLEXS existent pour qu'un client et un professionnel puissent s'entendre sur un travail. Ces règles s'appliquent à tous."
+  }
+ },
+ "/help/credit-refunds": {
+  "en": {
+   "title": "How do I request a credit refund? | FLEXS",
+   "description": "Open a request you unlocked and use the credit refund form to explain the issue. The team reviews requests individually."
+  },
+  "fr": {
+   "title": "Comment demander un remboursement de crédits? | FLEXS",
+   "description": "Ouvrez une demande que vous avez débloquée et utilisez le formulaire de remboursement de crédits pour expliquer le problème. L'équipe examine les demandes de remboursement une à une."
+  }
+ },
+ "/help/credits": {
+  "en": {
+   "title": "How do professional credits work? | FLEXS",
+   "description": "Credits let professionals unlock a customer’s contact details. You can browse a privacy-protected preview first. The cost is shown on the request, and repeating the same unlock does not charge twice."
+  },
+  "fr": {
+   "title": "Comment fonctionnent les crédits des professionnels? | FLEXS",
+   "description": "Les crédits permettent aux professionnels de débloquer les coordonnées d'un client. Vous pouvez d'abord consulter un aperçu qui protège la vie privée."
+  }
+ },
+ "/help/customer-responses": {
+  "en": {
+   "title": "How do I manage my request? | FLEXS",
+   "description": "Open My requests to view an existing request. You can reply to professionals who unlocked your contact, compare their quotes, accept one quote, or close the request."
+  },
+  "fr": {
+   "title": "Comment gérer ma demande? | FLEXS",
+   "description": "Ouvrez Mes demandes pour consulter une demande existante. Vous pouvez répondre aux professionnels qui ont débloqué vos coordonnées, comparer leurs soumissions, accepter une soumission ou fermer la…"
+  }
+ },
+ "/help/customers": {
+  "en": {
+   "title": "Customers | FLEXS",
+   "description": "Answers about requests, quotes, credits, reviews and your account on FLEXS, and how to reach support."
+  },
+  "fr": {
+   "title": "Clients | FLEXS",
+   "description": "Réponses sur les demandes, les soumissions, les crédits, les avis et votre compte FLEXS, et comment joindre le soutien."
+  }
+ },
+ "/help/new": {
+  "en": {
+   "title": "New to FLEXS | FLEXS",
+   "description": "Answers about requests, quotes, credits, reviews and your account on FLEXS, and how to reach support."
+  },
+  "fr": {
+   "title": "Nouveau sur FLEXS | FLEXS",
+   "description": "Réponses sur les demandes, les soumissions, les crédits, les avis et votre compte FLEXS, et comment joindre le soutien."
+  }
+ },
+ "/help/notifications": {
+  "en": {
+   "title": "How do reminders and notifications work? | FLEXS",
+   "description": "Create a follow-up reminder from a request or the Reminders screen. A reminder that comes due becomes a notice and an email within a few minutes, even when the app is closed."
+  },
+  "fr": {
+   "title": "Comment fonctionnent les rappels et les notifications? | FLEXS",
+   "description": "Créez un rappel de suivi à partir d'une demande ou de l'écran Rappels. Un rappel arrivé à échéance devient un avis et un courriel en quelques minutes, même si l'application est fermée."
+  }
+ },
+ "/help/post-request": {
+  "en": {
+   "title": "How do I request quotes? | FLEXS",
+   "description": "Choose a service, answer the questions, and submit your contact details and location. Posting a request is free."
+  },
+  "fr": {
+   "title": "Comment demander des soumissions? | FLEXS",
+   "description": "Choisissez un service, répondez aux questions, puis envoyez vos coordonnées et votre emplacement. Publier une demande est gratuit."
+  }
+ },
+ "/help/privacy": {
+  "en": {
+   "title": "How do I delete my account or request my data? | FLEXS",
+   "description": "To delete your account, sign in and open Settings, Account details, then Delete my account."
+  },
+  "fr": {
+   "title": "Comment supprimer mon compte ou demander mes données? | FLEXS",
+   "description": "Pour supprimer votre compte, connectez-vous et ouvrez Paramètres, Détails du compte, puis Supprimer mon compte."
+  }
+ },
+ "/help/professionals": {
+  "en": {
+   "title": "Professionals | FLEXS",
+   "description": "Answers about requests, quotes, credits, reviews and your account on FLEXS, and how to reach support."
+  },
+  "fr": {
+   "title": "Professionnels | FLEXS",
+   "description": "Réponses sur les demandes, les soumissions, les crédits, les avis et votre compte FLEXS, et comment joindre le soutien."
+  }
+ },
+ "/help/review-rules": {
+  "en": {
+   "title": "Which reviews are allowed on FLEXS? | FLEXS",
+   "description": "A review on FLEXS comes from a customer who accepted a professional's quote. That is what \"verified\" means on a profile."
+  },
+  "fr": {
+   "title": "Quels avis sont permis sur FLEXS? | FLEXS",
+   "description": "Un avis sur FLEXS provient d'un client qui a accepté la soumission d'un professionnel. C'est ce que signifie « vérifié » sur un profil."
+  }
+ },
+ "/help/takatak": {
+  "en": {
+   "title": "How does FLEXS connect with TakaTak? | FLEXS",
+   "description": "FLEXS is an independent marketplace. Its server integration queues opaque attribution events for requests with a confirmed-email owner and a TakaTak click reference."
+  },
+  "fr": {
+   "title": "Comment FLEXS est-il relié à TakaTak? | FLEXS",
+   "description": "FLEXS est une place de marché indépendante. Son intégration serveur met en file d'attente des événements d'attribution opaques pour les demandes dont le propriétaire a un courriel confirmé et une r…"
+  }
+ },
+ "/help/verified": {
+  "en": {
+   "title": "What is a verified customer review? | FLEXS",
+   "description": "A verified FLEXS customer review comes from the confirmed-email owner of a request who accepted that professional’s quote. The customer can publish one review from their request."
+  },
+  "fr": {
+   "title": "Qu'est-ce qu'un avis de client vérifié? | FLEXS",
+   "description": "Un avis de client FLEXS vérifié provient du titulaire, au courriel confirmé, d'une demande qui a accepté la soumission de ce professionnel. Le client peut publier un seul avis à partir de sa demande."
+  }
+ },
+ "/post-job": {
+  "en": {
+   "title": "Request quotes | FLEXS",
+   "description": "Describe your project in a few steps and receive quotes from local professionals in Quebec. Posting a request is free."
+  },
+  "fr": {
+   "title": "Demander des soumissions | FLEXS",
+   "description": "Décrivez votre projet en quelques étapes et recevez des soumissions de professionnels locaux au Québec. Publier une demande est gratuit."
+  }
+ },
+ "/press": {
+  "en": {
+   "title": "Press | FLEXS",
+   "description": "Press information about FLEXS, the Quebec marketplace for local professionals, and how to reach the team."
+  },
+  "fr": {
+   "title": "Presse | FLEXS",
+   "description": "Renseignements pour la presse sur FLEXS, la plateforme québécoise de professionnels locaux, et comment joindre l'équipe."
+  }
+ },
+ "/privacy": {
+  "en": {
+   "title": "Privacy policy | FLEXS",
+   "description": "How FLEXS collects, uses and protects personal information, and the rights you have."
+  },
+  "fr": {
+   "title": "Politique de confidentialité | FLEXS",
+   "description": "Comment FLEXS recueille, utilise et protège les renseignements personnels, et les droits que vous avez."
+  }
+ },
+ "/pro": {
+  "en": {
+   "title": "For professionals | FLEXS",
+   "description": "Join FLEXS as a professional: receive requests from customers in your trade and your area in Quebec, and reply with your quotes."
+  },
+  "fr": {
+   "title": "Pour les professionnels | FLEXS",
+   "description": "Joignez-vous à FLEXS comme professionnel : recevez des demandes de clients dans votre métier et votre secteur au Québec, et répondez avec vos soumissions."
+  }
+ },
+ "/services": {
+  "en": {
+   "title": "All services | FLEXS",
+   "description": "Browse all the services available on FLEXS. Choose one, describe your project and receive quotes from local professionals in Quebec."
+  },
+  "fr": {
+   "title": "Tous les services | FLEXS",
+   "description": "Parcourez tous les services offerts sur FLEXS. Choisissez-en un, décrivez votre projet et recevez des soumissions de professionnels locaux au Québec."
+  }
+ },
+ "/services/accounting-software": {
+  "en": {
+   "title": "Accounting Software professionals near you | FLEXS",
+   "description": "Get quotes from Accounting Software professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en logiciels comptables près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en logiciels comptables près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/advertising-agency": {
+  "en": {
+   "title": "Advertising Agency professionals near you | FLEXS",
+   "description": "Get quotes from Advertising Agency professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en agence de publicité près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en agence de publicité près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/advertising-and-media-buying": {
+  "en": {
+   "title": "Advertising and Media Buying professionals near you | FLEXS",
+   "description": "Get quotes from Advertising and Media Buying professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en publicité et achat média près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en publicité et achat média près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/advertising-copywriting": {
+  "en": {
+   "title": "Advertising Copywriting professionals near you | FLEXS",
+   "description": "Get quotes from Advertising Copywriting professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en rédaction publicitaire près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en rédaction publicitaire près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/branding": {
+  "en": {
+   "title": "Branding professionals near you | FLEXS",
+   "description": "Get quotes from Branding professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en image de marque près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en image de marque près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/broadlines-and-slogans": {
+  "en": {
+   "title": "Tagline and Slogan Writer professionals near you | FLEXS",
+   "description": "Get quotes from Tagline and Slogan Writer professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en rédaction de slogans près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en rédaction de slogans près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/budgeting-forecasting-services": {
+  "en": {
+   "title": "Budgeting and Forecasting Services professionals near you | FLEXS",
+   "description": "Get quotes from Budgeting and Forecasting Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services de budgétisation et de prévisions près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services de budgétisation et de prévisions près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/business": {
+  "en": {
+   "title": "Business professionals near you | FLEXS",
+   "description": "Get quotes from Business professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services aux entreprises près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en entreprise près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/business-accounting-services": {
+  "en": {
+   "title": "Business Accounting Services professionals near you | FLEXS",
+   "description": "Get quotes from Business Accounting Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services de comptabilité d'entreprise près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services de comptabilité d'entreprise près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/business-financial-planning": {
+  "en": {
+   "title": "Business Financial Planning professionals near you | FLEXS",
+   "description": "Get quotes from Business Financial Planning professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en planification financière d'entreprise près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en planification financière d'entreprise près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/business-modelling-services": {
+  "en": {
+   "title": "Business Modelling Services professionals near you | FLEXS",
+   "description": "Get quotes from Business Modelling Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services de modélisation d'entreprise près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services de modélisation d'entreprise près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/card-processing": {
+  "en": {
+   "title": "Card Processing professionals near you | FLEXS",
+   "description": "Get quotes from Card Processing professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en traitement des cartes près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en traitement des cartes près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/commercial-catering": {
+  "en": {
+   "title": "Commercial Catering professionals near you | FLEXS",
+   "description": "Get quotes from Commercial Catering professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services de traiteur commerciaux près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services de traiteur commerciaux près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/commercial-event-planning": {
+  "en": {
+   "title": "Commercial Event Planning professionals near you | FLEXS",
+   "description": "Get quotes from Commercial Event Planning professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en planification d'événements commerciaux près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en planification d'événements commerciaux près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/corporate-coach-minibus-hire": {
+  "en": {
+   "title": "Corporate Bus and Minibus Rental professionals near you | FLEXS",
+   "description": "Get quotes from Corporate Bus and Minibus Rental professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en location d'autocars et de minibus pour entreprises près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en location d'autocars et de minibus pour entreprises près de chez vous au Québec."
+  }
+ },
+ "/services/corporate-event-entertainment": {
+  "en": {
+   "title": "Corporate Event Entertainment professionals near you | FLEXS",
+   "description": "Get quotes from Corporate Event Entertainment professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en animation d'événements d'entreprise près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en animation d'événements d'entreprise près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/corporate-event-photography": {
+  "en": {
+   "title": "Corporate Event Photography professionals near you | FLEXS",
+   "description": "Get quotes from Corporate Event Photography professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en photographie d'événements d'entreprise près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en photographie d'événements d'entreprise près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/corporate-event-venue-hire": {
+  "en": {
+   "title": "Corporate Event Venue Rental professionals near you | FLEXS",
+   "description": "Get quotes from Corporate Event Venue Rental professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en location de salles pour événements d'entreprise près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en location de salles pour événements d'entreprise près de chez vous au Québec."
+  }
+ },
+ "/services/design-and-media": {
+  "en": {
+   "title": "Design and Media professionals near you | FLEXS",
+   "description": "Get quotes from Design and Media professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en design et médias près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en design et médias près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/dog-walking": {
+  "en": {
+   "title": "Dog Walking professionals near you | FLEXS",
+   "description": "Get quotes from Dog Walking professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en promenade de chiens près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en promenade de chiens près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/electrical-work": {
+  "en": {
+   "title": "Electrical Work professionals near you | FLEXS",
+   "description": "Get quotes from Electrical Work professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en électricité près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en électricité près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/email-template-design": {
+  "en": {
+   "title": "Email Template Design professionals near you | FLEXS",
+   "description": "Get quotes from Email Template Design professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en conception de modèles de courriel près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en conception de modèles de courriel près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/employment-lawyer": {
+  "en": {
+   "title": "Employment Lawyer professionals near you | FLEXS",
+   "description": "Get quotes from Employment Lawyer professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en avocat en droit du travail près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en avocat en droit du travail près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/event-and-travel-services": {
+  "en": {
+   "title": "Event and Travel Services professionals near you | FLEXS",
+   "description": "Get quotes from Event and Travel Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services d'événements et de voyages près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services d'événements et de voyages près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/financial-and-accounting": {
+  "en": {
+   "title": "Financial and Accounting professionals near you | FLEXS",
+   "description": "Get quotes from Financial and Accounting professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en finances et comptabilité près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en finances et comptabilité près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/financial-and-tax": {
+  "en": {
+   "title": "Financial and Tax professionals near you | FLEXS",
+   "description": "Get quotes from Financial and Tax professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en finances et fiscalité près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en finances et fiscalité près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/financial-planning": {
+  "en": {
+   "title": "Financial Planning professionals near you | FLEXS",
+   "description": "Get quotes from Financial Planning professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en planification financière près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en planification financière près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/garden-maintenance": {
+  "en": {
+   "title": "Landscaping and Yard Care professionals near you | FLEXS",
+   "description": "Get quotes from Landscaping and Yard Care professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en aménagement paysager et entretien de terrain près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en aménagement paysager et entretien de terrain près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/general-accounting": {
+  "en": {
+   "title": "General Accounting professionals near you | FLEXS",
+   "description": "Get quotes from General Accounting professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en comptabilité générale près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en comptabilité générale près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/house-cleaning": {
+  "en": {
+   "title": "House Cleaning professionals near you | FLEXS",
+   "description": "Get quotes from House Cleaning professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en entretien ménager près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en entretien ménager près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/invoice-finance": {
+  "en": {
+   "title": "Invoice Finance professionals near you | FLEXS",
+   "description": "Get quotes from Invoice Finance professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en affacturage près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en affacturage près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/legal-services": {
+  "en": {
+   "title": "Legal Services professionals near you | FLEXS",
+   "description": "Get quotes from Legal Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services juridiques près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services juridiques près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/online-media-buying": {
+  "en": {
+   "title": "Online Media Buying professionals near you | FLEXS",
+   "description": "Get quotes from Online Media Buying professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en achat média en ligne près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en achat média en ligne près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/painting-decorating": {
+  "en": {
+   "title": "Painting professionals near you | FLEXS",
+   "description": "Get quotes from Painting professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en peinture près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en peinture près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/pensions-and-incentives": {
+  "en": {
+   "title": "Pensions and Incentives professionals near you | FLEXS",
+   "description": "Get quotes from Pensions and Incentives professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en régimes de retraite et incitatifs près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en régimes de retraite et incitatifs près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/personal-training": {
+  "en": {
+   "title": "Personal Training professionals near you | FLEXS",
+   "description": "Get quotes from Personal Training professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en entraînement personnel près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en entraînement personnel près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/photography": {
+  "en": {
+   "title": "Photography professionals near you | FLEXS",
+   "description": "Get quotes from Photography professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en photographie près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en photographie près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/plumbing": {
+  "en": {
+   "title": "Plumbing professionals near you | FLEXS",
+   "description": "Get quotes from Plumbing professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en plomberie près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en plomberie près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/pos": {
+  "en": {
+   "title": "POS professionals near you | FLEXS",
+   "description": "Get quotes from POS professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en pDV près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en pDV près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/print-media-purchasing": {
+  "en": {
+   "title": "Print Media Purchasing professionals near you | FLEXS",
+   "description": "Get quotes from Print Media Purchasing professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en achat de médias imprimés près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en achat de médias imprimés près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/private-chef-services": {
+  "en": {
+   "title": "Private Chef Services professionals near you | FLEXS",
+   "description": "Get quotes from Private Chef Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services de chef privé près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services de chef privé près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/radio-airtime-purchasing": {
+  "en": {
+   "title": "Radio Airtime Purchasing professionals near you | FLEXS",
+   "description": "Get quotes from Radio Airtime Purchasing professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en achat de temps d'antenne radio près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en achat de temps d'antenne radio près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/removals": {
+  "en": {
+   "title": "Moving professionals near you | FLEXS",
+   "description": "Get quotes from Moving professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en déménagement près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en déménagement près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/security-guard-services": {
+  "en": {
+   "title": "Security Guard Services professionals near you | FLEXS",
+   "description": "Get quotes from Security Guard Services professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en services d'agent de sécurité près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en services d'agent de sécurité près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/small-business-loans": {
+  "en": {
+   "title": "Small Business Loans professionals near you | FLEXS",
+   "description": "Get quotes from Small Business Loans professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en prêts aux petites entreprises près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en prêts aux petites entreprises près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/tax-lawyer": {
+  "en": {
+   "title": "Tax Lawyer professionals near you | FLEXS",
+   "description": "Get quotes from Tax Lawyer professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en avocat fiscaliste près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en avocat fiscaliste près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/tv-media-buying": {
+  "en": {
+   "title": "TV Media Buying professionals near you | FLEXS",
+   "description": "Get quotes from TV Media Buying professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en achat média télé près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en achat média télé près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/valuations": {
+  "en": {
+   "title": "Valuations professionals near you | FLEXS",
+   "description": "Get quotes from Valuations professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en évaluations près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en évaluations près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/venture-capital": {
+  "en": {
+   "title": "Venture Capital professionals near you | FLEXS",
+   "description": "Get quotes from Venture Capital professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en capital de risque près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en capital de risque près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/web-design": {
+  "en": {
+   "title": "Web Design professionals near you | FLEXS",
+   "description": "Get quotes from Web Design professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en conception Web près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en conception Web près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/services/wedding-catering": {
+  "en": {
+   "title": "Wedding Catering professionals near you | FLEXS",
+   "description": "Get quotes from Wedding Catering professionals near you in Quebec. Describe your project once on FLEXS; posting a request is free."
+  },
+  "fr": {
+   "title": "Professionnels en traiteur de mariage près de chez vous | FLEXS",
+   "description": "Obtenez des soumissions de professionnels en traiteur de mariage près de chez vous au Québec. Décrivez votre projet une seule fois sur FLEXS; publier une demande est gratuit."
+  }
+ },
+ "/terms": {
+  "en": {
+   "title": "Terms of use | FLEXS",
+   "description": "The terms that apply when you use FLEXS as a customer or as a professional."
+  },
+  "fr": {
+   "title": "Conditions d'utilisation | FLEXS",
+   "description": "Les conditions qui s'appliquent lorsque vous utilisez FLEXS comme client ou comme professionnel."
+  }
+ }
+}

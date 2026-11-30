@@ -38,7 +38,7 @@ export default function NotificationPreferences() {
     } catch {toast.error('Unable to save your preferences. Please try again.');}
     finally {setSaving(false);}
   };
-  return <section className="px-4 py-4 space-y-4"><h2 className="text-sm font-semibold">In-app notifications</h2><p className="text-sm text-muted-foreground">Choose which new updates appear in FLEXS, and whether they are also sent to you by email. Existing notifications remain available. Due reminders are collected while the app is open; SMS and device push are not enabled.</p>
+  return <section className="px-4 py-4 space-y-4"><h2 className="text-sm font-semibold">In-app notifications</h2><p className="text-sm text-muted-foreground">Choose which new updates appear in FLEXS, and whether they are also sent to you by email. Existing notifications remain available. Due reminders are delivered within a few minutes, even when the app is closed; SMS and device push are not enabled.</p>
     {isLoading ? <p role="status">Loading preferences…</p> : error ? <div role="alert"><p>{error.message}</p><Button variant="outline" onClick={()=>void refetch()}>Retry preferences</Button></div> : data && <>
       <label className="flex justify-between gap-4 items-center text-sm">Messages and quote decisions<Switch aria-label="Message notifications" disabled={saving} checked={data.messages} onCheckedChange={value=>void save('messages',value)} /></label>
       <label className="flex justify-between gap-4 items-center text-sm">Due follow-up reminders<Switch aria-label="Reminder notifications" disabled={saving} checked={data.reminders} onCheckedChange={value=>void save('reminders',value)} /></label>

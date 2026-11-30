@@ -1,3 +1,4 @@
+import { dateLocale } from "@/lib/dates";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -29,7 +30,7 @@ export default function AdminOverview() {
     <section aria-labelledby="admin-overview-title" className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="admin-overview-title" className="text-xl font-semibold">Overview</h3>
-        <p className="text-xs text-muted-foreground">Updated {new Date(dataUpdatedAt).toLocaleTimeString("en-CA", { hour: "2-digit", minute: "2-digit" })} · <button type="button" className="text-primary" onClick={() => void refetch()}>Refresh</button></p>
+        <p className="text-xs text-muted-foreground">Updated {new Date(dataUpdatedAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })} · <button type="button" className="text-primary" onClick={() => void refetch()}>Refresh</button></p>
       </div>
       {groups.map(([title, cards]) => (
         <div key={title}>
