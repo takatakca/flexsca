@@ -1,3 +1,4 @@
+import AgreementCard from '@/components/AgreementCard';
 import ReportButton from '@/components/ReportButton';
 import CallProfessional from '@/components/customer/CallProfessional';
 import SiteHeader from "@/components/fx/SiteHeader";
@@ -68,7 +69,7 @@ export default function CustomerRequest() {
         {!data.request.archived && <AlertDialog><AlertDialogTrigger asChild><Button variant="outline">Close request</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Close this request?</AlertDialogTitle><AlertDialogDescription>New professionals will no longer be able to unlock this request. Your existing conversations will remain available.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep open</AlertDialogCancel><AlertDialogAction onClick={() => void closeRequest()}>Close request</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>}
       </div>
       {data.request.details && <div className="p-5 border rounded-xl mb-6"><h2 className="font-semibold mb-2">Your request details</h2><p className="whitespace-pre-wrap text-sm">{data.request.details}</p></div>}
-      <div className="mb-6"><QuoteList leadId={id!} customer proNames={Object.fromEntries(data.providers.map(pro => [pro.user_id, pro.company_name]))} onMessage={proId => { setSelectedPro(proId); document.getElementById("conversation")?.scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("customer-message")?.focus({ preventScroll: true }); }} onDecision={() => { void refetch(); void queryClient.invalidateQueries({ queryKey: ["customer-review", id] }); }} /></div>
+      <AgreementCard leadId={id!} /><div className="mb-6"><QuoteList leadId={id!} customer proNames={Object.fromEntries(data.providers.map(pro => [pro.user_id, pro.company_name]))} onMessage={proId => { setSelectedPro(proId); document.getElementById("conversation")?.scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("customer-message")?.focus({ preventScroll: true }); }} onDecision={() => { void refetch(); void queryClient.invalidateQueries({ queryKey: ["customer-review", id] }); }} /></div>
       <CustomerReview leadId={id!} />
       <div className="my-6"><RequestAttachments leadId={id!} canUpload={!data.request.archived} /></div>
       <div className="grid md:grid-cols-[280px_1fr] border rounded-xl overflow-hidden bg-card">

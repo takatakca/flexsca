@@ -116,7 +116,8 @@ DECLARE
   new_id uuid;
 BEGIN
   SELECT * INTO target FROM public.leads WHERE id = p_lead_id;
-  IF NOT FOUND OR target.archived THEN RAISE EXCEPTION 'Request not available' USING ERRCODE = 'P0002'; END IF;
+  -- A request is closed when a quote is accepted (status 'won'); the two sides must still be able to call each other then.
+  IF NOT FOUND OR (target.archived AND target.status IS DISTINCT FROM 'won') THEN RAISE EXCEPTION 'Request not available' USING ERRCODE = 'P0002'; END IF;
   -- IS NOT DISTINCT FROM, not '=': with no assigned professional, '=' gives NULL and the check used to let anyone through.
   IF NOT (target.assigned_to IS NOT DISTINCT FROM p_pro_id OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = p_lead_id AND lp.user_id = p_pro_id)) THEN
     RAISE EXCEPTION 'Unlock this request before calling' USING ERRCODE = '42501';
@@ -197,7 +198,7 @@ SET search_path = public
 AS $$
 BEGIN
   IF auth.uid() IS NULL OR NOT EXISTS (
-    SELECT 1 FROM public.leads l WHERE l.id = p_lead_id AND NOT l.archived
+    SELECT 1 FROM public.leads l WHERE l.id = p_lead_id AND (NOT l.archived OR l.status = 'won')
       AND (l.assigned_to IS NOT DISTINCT FROM auth.uid() OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = l.id AND lp.user_id = auth.uid()))
   ) THEN RAISE EXCEPTION 'Unlock this request first' USING ERRCODE = '42501'; END IF;
   RETURN public.lead_call_code_for(p_lead_id, auth.uid());
@@ -214,7 +215,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF auth.uid() IS NULL OR NOT EXISTS (SELECT 1 FROM public.leads l WHERE l.id = p_lead_id AND l.customer_user_id = auth.uid() AND NOT l.archived) THEN
+  IF auth.uid() IS NULL OR NOT EXISTS (SELECT 1 FROM public.leads l WHERE l.id = p_lead_id AND l.customer_user_id = auth.uid() AND (NOT l.archived OR l.status = 'won')) THEN
     RAISE EXCEPTION 'Request not available' USING ERRCODE = '42501';
   END IF;
   RETURN QUERY SELECT lp.user_id, public.lead_call_code_for(p_lead_id, lp.user_id) FROM public.lead_purchases lp WHERE lp.lead_id = p_lead_id;
@@ -245,7 +246,7 @@ BEGIN
   END IF;
   SELECT * INTO link FROM public.lead_call_codes c WHERE c.code = p_code;
   IF FOUND THEN
-    SELECT * INTO target FROM public.leads l WHERE l.id = link.lead_id AND NOT l.archived;
+    SELECT * INTO target FROM public.leads l WHERE l.id = link.lead_id AND (NOT l.archived OR l.status = 'won');
     SELECT a.phone INTO pro_phone FROM public.account_phones a WHERE a.user_id = link.pro_id AND a.verified_at IS NOT NULL;
     customer_digits := right(regexp_replace(COALESCE(target.customer_phone, ''), '[^0-9]', '', 'g'), 10);
     IF target.id IS NOT NULL AND pro_phone IS NOT NULL AND length(customer_digits) = 10

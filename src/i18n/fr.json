@@ -2069,7 +2069,20 @@
   "Note for the file": "Note au dossier",
   "Uphold": "Retenir",
   "The reports could not be loaded.": "Les signalements n'ont pas pu être chargés.",
-  "The decision could not be saved.": "La décision n'a pas pu être enregistrée."
+  "The decision could not be saved.": "La décision n'a pas pu être enregistrée.",
+  "Agreement": "Entente",
+  "Print": "Imprimer",
+  "Service": "Service",
+  "Accepted on": "Acceptée le",
+  "Price agreed": "Prix convenu",
+  "Start": "Début",
+  "What the professional offered": "Ce que le professionnel a offert",
+  "This agreement is between the customer and the professional. FLEXS records it and is not a party to it; payment for the work is made between them.": "Cette entente lie le client et le professionnel. FLEXS la consigne et n'en est pas partie ; le paiement des travaux se fait entre eux.",
+  "Both sides confirmed the work is completed.": "Les deux parties ont confirmé que les travaux sont terminés.",
+  "You confirmed the work is completed. Waiting for the other side.": "Vous avez confirmé que les travaux sont terminés. En attente de l'autre partie.",
+  "The work is completed": "Les travaux sont terminés",
+  "This could not be saved. Try again shortly.": "L'enregistrement a échoué. Réessayez dans un instant.",
+  "Noted. Thank you.": "C'est noté. Merci."
  },
  "patterns": [
   [

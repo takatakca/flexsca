@@ -792,4 +792,38 @@ describe('administrator integration operations',()=>{
     expect(await scalar(`SELECT status FROM user_reports WHERE id='${fromCustomer}'`)).toBe('upheld');
     await db.exec(`DELETE FROM platform_admins WHERE user_id='${other}'`);
   });
+  it('writes one frozen agreement when a quote is accepted and lets each side mark the work completed',async()=>{
+    await db.exec('RESET ROLE');
+    const dealLead = String(await scalar(`INSERT INTO leads(category,location_text,city,customer_name,customer_email,customer_phone,details,customer_user_id) VALUES('Roofing','Laval','Laval','Deal Test','dealtest@example.com','450 555 0144','Repair','${buyer}') RETURNING id`));
+    await db.exec(`ALTER TABLE lead_purchases DISABLE TRIGGER USER; INSERT INTO lead_purchases(user_id,lead_id,cost) VALUES('${pro}','${dealLead}',1) ON CONFLICT DO NOTHING; ALTER TABLE lead_purchases ENABLE TRIGGER USER;`);
+    const quote = String(await scalar(`INSERT INTO responses(lead_id,pro_id,message,price_min,price_max,availability) VALUES('${dealLead}','${pro}','Roof repair, two days',1200,1500,'this_week') RETURNING id`));
+    expect(await scalar(`SELECT count(*) FROM agreements WHERE lead_id='${dealLead}'`)).toBe(0);
+
+    await asRole('authenticated', buyer);
+    await db.query(`SELECT decide_quote('${quote}','accepted')`);
+    const made = await db.query<{id:string;number:string;terms:string;price_min:string;pro_id:string}>(`SELECT * FROM agreements WHERE lead_id='${dealLead}'`);
+    expect(made.rows).toHaveLength(1);
+    expect(made.rows[0].number).toMatch(/^FX-\d{4}-\d{6}$/);
+    expect(made.rows[0].terms).toBe('Roof repair, two days');
+    expect(Number(made.rows[0].price_min)).toBe(1200);
+    const agreement = made.rows[0].id;
+
+    // Editing the quote afterwards does not change what was agreed.
+    await db.exec(`RESET ROLE; UPDATE responses SET message='Changed later', price_min=1 WHERE id='${quote}'`);
+    expect(await scalar(`SELECT terms FROM agreements WHERE id='${agreement}'`)).toBe('Roof repair, two days');
+
+    // A stranger sees nothing and cannot mark it; neither side can write to it directly.
+    await asRole('authenticated', other);
+    expect(await scalar(`SELECT count(*) FROM agreements WHERE id='${agreement}'`)).toBe(0);
+    await expect(db.query(`SELECT mark_agreement_done('${agreement}')`)).rejects.toThrow('Agreement not found');
+    await asRole('authenticated', pro);
+    await expect(db.exec(`UPDATE agreements SET price_min=9999 WHERE id='${agreement}'`)).rejects.toThrow();
+    expect(await scalar(`SELECT mark_agreement_done('${agreement}')`)).toBe(false);
+    await asRole('authenticated', buyer);
+    expect(await scalar(`SELECT mark_agreement_done('${agreement}')`)).toBe(true);
+
+    // After acceptance the request is closed, yet the two sides can still reach each other through the FLEXS line.
+    await asRole('authenticated', pro);
+    expect(String(await scalar(`SELECT my_call_code('${dealLead}')`))).toMatch(/^\d{6}$/);
+  });
 });
