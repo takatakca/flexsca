@@ -59,7 +59,7 @@ export default function Directory() {
             : isLoading ? <p role="status" className="text-fx-muted">Loading businesses…</p>
             : !data?.rows.length ? <p className="rounded-fx-md bg-fx-soft p-6 text-fx-secondary">No business matches this search. Try a shorter name or another city.</p>
             : <>
-              <div className="mb-3 flex items-center justify-between gap-3"><p className="text-sm text-fx-muted">{`About ${data.total.toLocaleString("en-CA")} businesses`}</p><Link to="/saved" className="text-sm text-primary hover:underline">Saved businesses</Link></div>
+              <div className="mb-3 flex items-center justify-between gap-3"><p className="text-sm text-fx-muted">{`${data.exact ? "" : "About "}${data.total.toLocaleString("en-CA")} businesses`}</p><Link to="/saved" className="text-sm text-primary hover:underline">Saved businesses</Link></div>
               <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {data.rows.map(row => (
                   <li key={row.id} className="min-w-0 rounded-fx-xs border border-fx-line bg-white p-5 shadow-fx-card">
