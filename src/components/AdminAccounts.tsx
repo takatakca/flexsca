@@ -1,3 +1,4 @@
+import { dateLocale } from "@/lib/dates";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -36,7 +37,7 @@ export default function AdminAccounts() {
             <tr key={account.user_id} className="border-t align-top">
               <td className="p-3"><span className="block break-all font-medium">{account.email ?? "—"}</span><span className="text-muted-foreground">{account.display_name}</span></td>
               <td className="p-3">{account.company ?? "—"}</td>
-              <td className="p-3 whitespace-nowrap">{new Date(account.created_at).toLocaleDateString("en-CA")}</td>
+              <td className="p-3 whitespace-nowrap">{new Date(account.created_at).toLocaleDateString(dateLocale())}</td>
               <td className="p-3 tabular-nums">{account.credits}{account.frozen && <span className="ml-2 rounded bg-destructive px-1.5 py-0.5 text-xs text-destructive-foreground" translate="yes">Frozen</span>}</td>
               <td className="p-3 tabular-nums">{account.requests}</td>
               <td className="p-3 tabular-nums">{account.unlocks}</td>

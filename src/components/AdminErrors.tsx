@@ -1,3 +1,4 @@
+import { dateLocale } from "@/lib/dates";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -23,7 +24,7 @@ export default function AdminErrors() {
         : <ul className="space-y-3">{data.map(row => (
           <li key={`${row.message}|${row.path}`} className="rounded-xl border bg-card p-4">
             <p translate="no" className="break-words font-medium text-foreground">{row.message}</p>
-            <p className="mt-1 text-sm text-muted-foreground"><span translate="no">{row.path ?? "—"}</span> · {row.occurrences} times · last {new Date(row.last_seen).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" })}</p>
+            <p className="mt-1 text-sm text-muted-foreground"><span translate="no">{row.path ?? "—"}</span> · {row.occurrences} times · last {new Date(row.last_seen).toLocaleString(dateLocale(), { dateStyle: "medium", timeStyle: "short" })}</p>
             {row.stack && <details className="mt-2 text-xs text-muted-foreground"><summary className="cursor-pointer">Technical details</summary><pre translate="no" className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words">{row.stack}</pre></details>}
           </li>
         ))}</ul>}

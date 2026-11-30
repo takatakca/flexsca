@@ -1,3 +1,4 @@
+import { dateFnsLocale } from "@/lib/dates";
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -396,7 +397,7 @@ function ReminderCard({
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <Clock className="h-3 w-3" />
-              {format(new Date(reminder.remind_at), "PPp")}
+              {format(new Date(reminder.remind_at), "PPp", { locale: dateFnsLocale() })}
             </span>
             {dueInfo && (
               <span
