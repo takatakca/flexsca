@@ -9,7 +9,7 @@ Last reviewed: 2026-11-30. Repository: [takatakca/flexsca](https://github.com/ta
 - https://flexs.ca is served by Coolify from the repository's Dockerfile and updates a few minutes after each merge to `main`. Security headers, real 404s and the sitemaps (156 pages, 155,634 business pages) are checked by `npm run check:live`, which passes.
 - Backend: Supabase project ALKAO (`ysghtkallwuoodwqgkjm`), shared with the ticketing product. Nine Edge Functions deployed.
 - Site in French and English; request wizard, quotes side by side, professional and customer areas, owner dashboard, directory.
-- Email: custom SMTP (`mail.flexs.ca`, port 465) is set for sign-in emails and for notification emails since 2026-11-30. One notification email was accepted by the mail server the same day. The six FLEXS sign-in templates are set. SPF and DKIM exist; **DMARC is missing**.
+- Email: custom SMTP (`mail.flexs.ca`, port 465) is set for sign-in emails and for notification emails since 2026-11-30. One notification email was accepted by the mail server the same day. The six FLEXS sign-in templates are set. SPF, DKIM and DMARC exist (DMARC added by the owner on 2026-11-30).
 - Stripe: the secret key and the webhook signing secret are entered since 2026-11-30; the webhook refuses unsigned calls.
 
 **Not proven yet**
