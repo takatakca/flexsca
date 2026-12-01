@@ -26,15 +26,21 @@ def api(token, path, query=None):
     if not token or '\n' in token or '\r' in token:
         raise ReadinessError('Supabase management token is missing or invalid. Use secure environment settings.')
     config = 'header = ' + json.dumps('Authorization: Bearer ' + token) + '\nheader = "Content-Type: application/json"\n'
-    command = ['curl', '--silent', '--show-error', '--fail', '--max-time', '30', '--config', '-']
+    # The HTTP status is appended on its own last line: it says why a request failed without showing any body.
+    command = ['curl', '--silent', '--show-error', '--max-time', '30', '--write-out', '\n%{http_code}', '--config', '-']
     if query is not None:
         command += ['--request', 'POST', '--data-binary', json.dumps({'query': query})]
     command += [f'https://api.supabase.com/v1/projects/{PROJECT}/{path}']
     result = subprocess.run(command, input=config, text=True, capture_output=True)
-    if result.returncode:
-        raise ReadinessError('Management request failed. Credentials and remote response bodies were withheld.')
+    body, _, status = (result.stdout or '').rpartition('\n')
+    if result.returncode or not status.isdigit() or not status.startswith('2'):
+        reason = {'401': 'Supabase does not accept the access token (HTTP 401): it is wrong, incomplete, expired or revoked.',
+                  '403': 'Supabase accepts the access token but refuses this project to it (HTTP 403): the token belongs to an account without access to the project, or lacks the permission.',
+                  '404': 'Supabase does not find this project for the access token (HTTP 404).',
+                  '429': 'Supabase is rate-limiting the requests (HTTP 429); try again in a few minutes.'}.get(status, f'HTTP status {status}.' if status.isdigit() and status != '000' else 'No answer from Supabase.')
+        raise ReadinessError('Management request failed. ' + reason + ' Credentials and remote response bodies were withheld.')
     try:
-        return json.loads(result.stdout)
+        return json.loads(body)
     except ValueError:
         raise ReadinessError('Unexpected management response; readiness is unverified.') from None
 
