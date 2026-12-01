@@ -2093,7 +2093,8 @@
   "Scan it with the camera of the phone on your account. It dials the number and enters the code.": "Balayez-le avec l'appareil photo du téléphone inscrit à votre compte. Il compose le numéro et entre le code.",
   "Confirm my phone so that only it can make this call": "Confirmer mon téléphone pour que lui seul puisse faire cet appel",
   "from your confirmed phone,": "depuis votre téléphone confirmé,",
-  "from the phone number on your request": "depuis le numéro de téléphone de votre demande"
+  "from the phone number on your request": "depuis le numéro de téléphone de votre demande",
+  "Reports are not switched on yet. Please write to us through Support.": "Les signalements ne sont pas encore activés. Écrivez-nous par l'Assistance."
  },
  "patterns": [
   [

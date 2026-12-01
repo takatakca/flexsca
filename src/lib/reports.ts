@@ -19,6 +19,8 @@ const KNOWN = new Set(["42501", "22023", "P0001", "P0002"]);
 /** Reports the other side of a request. `proId` is given by a customer, left empty by a professional. */
 export async function reportCounterpart(leadId: string, proId: string | null, reason: ReportReason, details: string): Promise<void> {
   const { error } = await rpc("report_counterpart", { p_lead_id: leadId, p_pro_id: proId, p_reason: reason, p_details: details });
+  // PGRST202: the backend does not have the reporting function yet (web code deployed before its database part).
+  if (error?.code === "PGRST202") throw new Error("Reports are not switched on yet. Please write to us through Support.");
   if (error) throw new Error(KNOWN.has(error.code ?? "") ? error.message : "The report could not be sent. Try again shortly.");
 }
 
