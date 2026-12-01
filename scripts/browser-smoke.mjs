@@ -507,8 +507,10 @@ try {
   assert.ok(await page.getByRole('button',{name:'Send report',exact:true}).isDisabled(),'a report needs a reason');
   await page.getByLabel('Reason',{exact:true}).selectOption('off_platform');
   await page.getByLabel('Details',{exact:true}).fill('Asked me to pay by transfer before any visit.');
+  const reportSent=page.waitForResponse(r=>r.url().endsWith('/rpc/report_counterpart'));
   await page.getByRole('button',{name:'Send report',exact:true}).click();
-  await page.getByRole('button',{name:'Send report',exact:true}).waitFor({state:'hidden'});
+  await reportSent;
+  await page.getByRole('button',{name:'Report this professional',exact:true}).waitFor();
   assert.deepEqual(sentReport,{p_lead_id:leadId,p_pro_id:proA,p_reason:'off_platform',p_details:'Asked me to pay by transfer before any visit.'});
   console.log('PASS customer reports a professional: reason required, report sent with the request and the professional');
   phoneOn=false; compareQuotes=false; phoneHeld=null; agreementOn=false;
