@@ -71,6 +71,7 @@ Built, tested in the database and the browser, **never run with a real phone lin
 To switch it on, after the migration `20261201010000_account_phone_and_call_codes.sql` is applied and the functions `account-phone`, `lead-call` and `lead-call-inbound` are deployed:
 
 1. Enter the three Twilio secrets above. The number must be able to send text messages and receive calls.
+1b. In the Twilio console, set a monthly spending limit on the account. The site already caps confirmation texts (5 a day per account, 5 a day per number, 300 a day in total); the Twilio limit is the second lock.
 2. In Twilio, open the number and set **A call comes in** to `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/lead-call-inbound` (HTTP POST).
 3. Test with two real phones: confirm a phone in Account settings, press **Call through FLEXS**, then call the FLEXS number from each side and enter the code. Try once from a third phone: it must be refused.
 

@@ -727,6 +727,15 @@ describe('administrator integration operations',()=>{
     await expect(db.exec(`SELECT start_account_phone('${pro}','+15145550144','${'f'.repeat(64)}')`)).rejects.toThrow('once every 7 days');
     expect(await scalar(`SELECT count(*) FROM account_phone_changes WHERE user_id='${pro}'`)).toBe(2);
 
+    // Text-message cost cap: a sixth code in a day is refused for the account, and for a number whoever asks.
+    await db.exec(`UPDATE account_phones SET requested_at=now()-interval '5 minutes' WHERE user_id='${other}'`);
+    await db.exec(`INSERT INTO account_phone_code_sends(user_id,phone) SELECT '${other}','+15145550111' FROM generate_series(1,4)`);
+    await expect(db.exec(`SELECT start_account_phone('${other}','+15145550155','${'d'.repeat(64)}')`)).rejects.toThrow('Too many codes asked today');
+    await db.exec(`UPDATE account_phone_code_sends SET sent_at=now()-interval '25 hours' WHERE user_id='${other}'`);
+    await db.exec(`INSERT INTO account_phone_code_sends(user_id,phone) SELECT '${pro}','+15145550166' FROM generate_series(1,5)`);
+    await expect(db.exec(`SELECT start_account_phone('${other}','+15145550166','${'d'.repeat(64)}')`)).rejects.toThrow('Too many codes sent to this number today');
+    await db.exec(`SELECT start_account_phone('${other}','+15145550155','${'d'.repeat(64)}')`);
+
     // The professional reads their connection code; a stranger cannot; nobody reads another account's phone.
     await asRole('authenticated', pro);
     const code = String(await scalar(`SELECT my_call_code('${callLead}')`));

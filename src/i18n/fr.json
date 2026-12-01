@@ -2082,7 +2082,10 @@
   "You confirmed the work is completed. Waiting for the other side.": "Vous avez confirmé que les travaux sont terminés. En attente de l'autre partie.",
   "The work is completed": "Les travaux sont terminés",
   "This could not be saved. Try again shortly.": "L'enregistrement a échoué. Réessayez dans un instant.",
-  "Noted. Thank you.": "C'est noté. Merci."
+  "Noted. Thank you.": "C'est noté. Merci.",
+  "Too many codes asked today. Try again tomorrow": "Trop de codes demandés aujourd'hui. Réessayez demain",
+  "Too many codes sent to this number today. Try again tomorrow": "Trop de codes envoyés à ce numéro aujourd'hui. Réessayez demain",
+  "Phone confirmation is paused for today. Try again tomorrow": "La confirmation du téléphone est en pause pour aujourd'hui. Réessayez demain"
  },
  "patterns": [
   [

@@ -36,6 +36,19 @@ CREATE TABLE IF NOT EXISTS public.account_phone_changes (
 ALTER TABLE public.account_phone_changes ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.account_phone_changes FROM PUBLIC, anon, authenticated;
 
+-- Every code sent by text message, kept to cap the cost: free accounts must not be able to make FLEXS send thousands of texts.
+CREATE TABLE IF NOT EXISTS public.account_phone_code_sends (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  phone text NOT NULL,
+  sent_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS account_phone_code_sends_user_idx ON public.account_phone_code_sends (user_id, sent_at);
+CREATE INDEX IF NOT EXISTS account_phone_code_sends_phone_idx ON public.account_phone_code_sends (phone, sent_at);
+CREATE INDEX IF NOT EXISTS account_phone_code_sends_sent_idx ON public.account_phone_code_sends (sent_at);
+ALTER TABLE public.account_phone_code_sends ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.account_phone_code_sends FROM PUBLIC, anon, authenticated;
+
 -- Step 1: remember the number to confirm and the hash of the code that was texted to it.
 CREATE OR REPLACE FUNCTION public.start_account_phone(p_user_id uuid, p_phone text, p_code_hash text)
 RETURNS void
@@ -60,6 +73,17 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.account_phones WHERE phone = p_phone AND user_id <> p_user_id) THEN
     RAISE EXCEPTION 'This number is already used by another account' USING ERRCODE = 'P0001';
   END IF;
+  -- Cost caps on text messages: 5 a day per account, 5 a day per number, 300 a day for the whole site.
+  IF (SELECT count(*) FROM public.account_phone_code_sends s WHERE s.user_id = p_user_id AND s.sent_at > now() - interval '24 hours') >= 5 THEN
+    RAISE EXCEPTION 'Too many codes asked today. Try again tomorrow' USING ERRCODE = 'P0001';
+  END IF;
+  IF (SELECT count(*) FROM public.account_phone_code_sends s WHERE s.phone = p_phone AND s.sent_at > now() - interval '24 hours') >= 5 THEN
+    RAISE EXCEPTION 'Too many codes sent to this number today. Try again tomorrow' USING ERRCODE = 'P0001';
+  END IF;
+  IF (SELECT count(*) FROM public.account_phone_code_sends s WHERE s.sent_at > now() - interval '24 hours') >= 300 THEN
+    RAISE EXCEPTION 'Phone confirmation is paused for today. Try again tomorrow' USING ERRCODE = 'P0001';
+  END IF;
+  INSERT INTO public.account_phone_code_sends (user_id, phone) VALUES (p_user_id, p_phone);
   INSERT INTO public.account_phones (user_id, pending_phone, code_hash, code_expires_at, attempts, requested_at)
   VALUES (p_user_id, p_phone, p_code_hash, now() + interval '10 minutes', 0, now())
   ON CONFLICT (user_id) DO UPDATE SET pending_phone = EXCLUDED.pending_phone, code_hash = EXCLUDED.code_hash,
