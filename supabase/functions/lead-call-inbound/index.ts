@@ -3,7 +3,8 @@ import { askCodeTwiml, callState, connectTwiml, northAmericanNumber, refuseTwiml
 
 // The FLEXS line. A professional or a customer calls it, enters the six-digit connection code of a request,
 // and is connected to the other side. The call is accepted only from the phone on the professional's account
-// or from the number the customer gave on the request; neither side sees the other's number.
+// or from the customer's phone (the one confirmed on their account, otherwise the number given on the request);
+// neither side sees the other's number.
 // Set this function's address as the voice webhook (POST) of the Twilio number.
 // Every request must carry a valid Twilio signature; anything else is refused.
 const twiml = (body: string) => new Response(body, { status: 200, headers: { "Content-Type": "text/xml; charset=utf-8" } });
