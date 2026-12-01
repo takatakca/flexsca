@@ -2085,7 +2085,12 @@
   "Noted. Thank you.": "C'est noté. Merci.",
   "Too many codes asked today. Try again tomorrow": "Trop de codes demandés aujourd'hui. Réessayez demain",
   "Too many codes sent to this number today. Try again tomorrow": "Trop de codes envoyés à ce numéro aujourd'hui. Réessayez demain",
-  "Phone confirmation is paused for today. Try again tomorrow": "La confirmation du téléphone est en pause pour aujourd'hui. Réessayez demain"
+  "Phone confirmation is paused for today. Try again tomorrow": "La confirmation du téléphone est en pause pour aujourd'hui. Réessayez demain",
+  "Dial with the code included": "Composer avec le code inclus",
+  "Show a QR code to scan with your phone": "Afficher un code QR à balayer avec votre téléphone",
+  "Hide the QR code": "Masquer le code QR",
+  "QR code that dials the FLEXS number with your code": "Code QR qui compose le numéro FLEXS avec votre code",
+  "Scan it with the camera of the phone on your account. It dials the number and enters the code.": "Balayez-le avec l'appareil photo du téléphone inscrit à votre compte. Il compose le numéro et entre le code."
  },
  "patterns": [
   [

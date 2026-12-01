@@ -47,6 +47,11 @@ export function showPhone(value: string | null | undefined): string {
 /** 123456 shown as 123 456, easier to read aloud and to key in. */
 export const showCode = (code: string) => (/^\d{6}$/.test(code) ? `${code.slice(0, 3)} ${code.slice(3)}` : code);
 
+/** A phone link that dials the FLEXS number, waits, then keys in the code: tel:+15145550100,,123456. Null when either part is not valid. */
+export function dialUri(line: string | null | undefined, code: string | null | undefined): string | null {
+  return line && code && /^\+1[2-9]\d{9}$/.test(line) && /^\d{6}$/.test(code) ? `tel:${line},,${code}` : null;
+}
+
 export async function myCallCode(leadId: string): Promise<string | null> {
   const { data, error } = await (supabase.rpc as unknown as (name: string, args: Record<string, string>) => Promise<{ data: string | null; error: unknown }>)("my_call_code", { p_lead_id: leadId });
   return error ? null : data;

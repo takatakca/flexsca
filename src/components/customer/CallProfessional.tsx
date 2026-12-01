@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { PhoneCall } from "lucide-react";
+import CallCodeDial from "@/components/CallCodeDial";
 import { myRequestCallCodes, phoneService, showCode, showPhone } from "@/lib/account-phone";
 
 /**
@@ -17,9 +18,9 @@ export default function CallProfessional({ leadId, proId }: { leadId: string; pr
   const code = codes[proId];
   if (!line || !code) return null;
   return (
-    <p className="mt-3 flex items-start gap-2 rounded-fx-xs bg-fx-soft p-3 text-sm leading-6 text-fx-ink">
+    <div className="mt-3 flex items-start gap-2 rounded-fx-xs bg-fx-soft p-3 text-sm leading-6 text-fx-ink">
       <PhoneCall className="mt-1 size-4 shrink-0" aria-hidden="true" />
-      <span>To phone this professional, call <a href={`tel:${line}`} translate="no" className="text-primary underline">{showPhone(line)}</a> from the phone number on your request and enter the code <strong translate="no">{showCode(code)}</strong>. Your number stays private.</span>
-    </p>
+      <span>To phone this professional, call <a href={`tel:${line}`} translate="no" className="text-primary underline">{showPhone(line)}</a> from the phone number on your request and enter the code <strong translate="no">{showCode(code)}</strong>. Your number stays private.<CallCodeDial line={line} code={code} /></span>
+    </div>
   );
 }

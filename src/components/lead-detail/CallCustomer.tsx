@@ -4,6 +4,7 @@ import { PhoneCall } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import CallCodeDial from "@/components/CallCodeDial";
 import { getAccountPhone, myCallCode, phoneService, showCode, showPhone } from "@/lib/account-phone";
 
 /**
@@ -70,6 +71,7 @@ export default function CallCustomer({ leadId }: { leadId: string }) {
             <Button type="button" variant="outline" onClick={() => setOpen(false)} className="h-11 rounded-fx-xs">Cancel</Button>
           </div>
           {line && code && <p className="border-t border-fx-line pt-3 text-sm leading-6 text-fx-secondary">Or call <a href={`tel:${line}`} translate="no" className="text-primary underline">{showPhone(line)}</a> from that phone and enter the code <strong translate="no" className="text-fx-ink">{showCode(code)}</strong>.</p>}
+          {line && code && <CallCodeDial line={line} code={code} />}
         </div>
       )}
     </div>
