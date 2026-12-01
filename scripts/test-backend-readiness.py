@@ -16,6 +16,8 @@ class DeploymentGates(unittest.TestCase):
         self.assertEqual(r.check_history([{'version':'old'}],['old','20261014194000']),['20261014194000'])
         self.assertEqual(r.check_history([{'version':'old'}],['old','20261015093000']),['20261015093000'])
         self.assertEqual(r.check_history([{'version':'old'}],['old','20261016190000']),['20261016190000'])
+        self.assertEqual(r.check_history([{'version':'old'}],['old','20261201010000','20261201020000','20261201030000']),['20261201010000','20261201020000','20261201030000'])
+        with self.assertRaises(r.ReadinessError):r.check_history([{'version':'old'}],['old','20261201040000'])
         with self.assertRaises(r.ReadinessError):r.check_history([{'version':'old'}],['old','20261010090001'])
         with self.assertRaises(r.ReadinessError):r.check_history([],['20261007040000'],True)
     def test_backups_must_be_completed_recent_and_timezone_aware(self):
@@ -30,6 +32,9 @@ class DeploymentGates(unittest.TestCase):
     def test_secret_check_uses_names_without_exposing_values(self):
         rows=[{'name':name,'value':'must-never-be-printed'} for name in r.SECRETS]
         self.assertNotIn('must-never',r.check_secrets(rows))
+        self.assertNotIn('optional',r.check_secrets(rows+[{'name':name} for name in r.OPTIONAL_SECRETS]))
+        self.assertIn('optional names not set',r.check_secrets(rows))
+        self.assertIn('STRIPE_SECRET_KEY',r.SECRETS)
         with self.assertRaises(r.ReadinessError):r.check_secrets(rows[:-1])
     def test_deployed_functions_require_active_and_explicit_auth_settings(self):
         rows=[{'slug':name,'status':'ACTIVE','verify_jwt':False} for name in r.FUNCTIONS]

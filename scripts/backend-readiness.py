@@ -11,7 +11,13 @@ import sys
 PROJECT = 'ysghtkallwuoodwqgkjm'
 ROOT = Path(__file__).resolve().parents[1]
 FUNCTIONS = {'create-checkout-session', 'stripe-webhook', 'takatak-attribution-worker', 'takatak-opportunity-intake', 'delete-account', 'ai-assist'}
-SECRETS = {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET'}
+SECRETS = {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'}
+# The TAKATAK link is optional for launch (owner item O8): its absence is reported, it does not stop a deployment.
+OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET'}
+# Migrations the owner approved for release, by version. Anything else pending stops the deployment.
+APPROVED_MIGRATIONS = {'20261010090000', '20261014194000', '20261015093000', '20261016190000', '20261113080000', '20261113090000', '20261113100000',
+                       # 2026-12-01, pull request 51: account phone and call codes, reports, agreements. Dry-run on the live database the same day.
+                       '20261201010000', '20261201020000', '20261201030000'}
 
 class ReadinessError(Exception):
     pass
@@ -40,7 +46,7 @@ def check_history(rows, versions, deployed=False):
     if unknown:
         raise ReadinessError('Remote migration versions are absent from this checkout. Reconcile remote changes before deployment.')
     pending = [version for version in versions if version not in applied]
-    if any(not (version.startswith('20261007') or version in {'20261010090000', '20261014194000', '20261015093000', '20261016190000', '20261113080000', '20261113090000', '20261113100000'}) for version in pending):
+    if any(not (version.startswith('20261007') or version in APPROVED_MIGRATIONS) for version in pending):
         raise ReadinessError('Historical or unapproved migrations are missing. Reconcile history before applying release migrations.')
     if deployed and pending:
         raise ReadinessError('Release migrations remain unapplied after deployment.')
@@ -81,7 +87,9 @@ def check_secrets(rows):
     if missing:
         raise ReadinessError('Missing server-secret names: ' + ', '.join(sorted(missing)))
     # Presence cannot establish correctness, length, expiry, or remote acceptance.
-    return 'Required server-secret names exist; values and live validity were not inspected'
+    absent = sorted(OPTIONAL_SECRETS - names)
+    note = '; optional names not set: ' + ', '.join(absent) if absent else ''
+    return 'Required server-secret names exist; values and live validity were not inspected' + note
 
 def check_functions(rows):
     if not isinstance(rows, list):
