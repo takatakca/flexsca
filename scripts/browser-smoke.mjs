@@ -58,6 +58,16 @@ await page.route('**/functions/v1/create-checkout-session',route=>{
   if(route.request().method()==='POST') checkoutRequest=route.request().postDataJSON();
   return route.fulfill({status:200,json:{url:'https://checkout.stripe.com/fixture-checkout'},headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}});
 });
+let phoneOn=false, phoneHeld=null; const phoneTasks=[];
+await page.route('**/functions/v1/account-phone',route=>{
+  const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+  if(route.request().method()!=='POST') return route.fulfill({status:200,body:'',headers:cors});
+  const input=route.request().postDataJSON(); phoneTasks.push(input);
+  if(input.task==='status') return route.fulfill({status:200,json:phoneOn?{enabled:true,line:'+15145550100'}:{enabled:false,line:null},headers:cors});
+  if(input.task==='start') return route.fulfill({status:200,json:{sent:true},headers:cors});
+  if(input.task==='confirm'){ if(input.code!=='246810') return route.fulfill({status:409,json:{error:'That code is not right'},headers:cors}); phoneHeld='+15145550177'; return route.fulfill({status:200,json:{confirmed:true},headers:cors}); }
+  return route.fulfill({status:400,json:{error:'Unknown task'},headers:cors});
+});
 await page.route('https://checkout.stripe.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Fixture checkout</h1>'}));
 await page.route('**/storage/v1/**', async route => {
   const req=route.request();
@@ -177,6 +187,8 @@ await page.route('**/rest/v1/**', async route => {
       total=records.length;const offset=Number(url.searchParams.get('offset') ?? 0),limit=Number(url.searchParams.get('limit') ?? total);body=records.slice(offset,offset+limit);
     }
   }
+  if (path === 'account_phones') body = phoneHeld ? {phone:phoneHeld,verified_at:new Date().toISOString(),changed_at:null} : null;
+  if (path === 'my_request_call_codes') body = phoneOn ? [{pro_id:proA,code:'493027'}] : [];
   if (path === 'customer_request_providers') body = compareQuotes ? [{user_id:proA,company_name:'Alpha Cleaning',profile_photo_url:null,contacted_at:new Date().toISOString()},{user_id:proB,company_name:'Budget Cleaners',profile_photo_url:null,contacted_at:new Date().toISOString()}] : [];
   await route.fulfill({ status:200, json:body, headers:{'access-control-allow-origin':'*', 'access-control-expose-headers':'content-range', ...(total !== undefined ? {'content-range':`0-0/${total}`} : {})} });
 });
@@ -442,6 +454,39 @@ try {
   assert.equal(publishedReview.p_lead_id,leadId);
   await page.getByText('4 / 5 · Verified FLEXS customer',{exact:true}).waitFor();
   console.log('PASS accepted quote enables a verified customer review and refreshes published feedback');
+  // Phone line on: the customer sees the FLEXS number and the code of the selected professional, never the professional's number.
+  phoneOn=true; compareQuotes=true;
+  await page.reload();
+  const callNote=page.getByText('To phone this professional, call',{exact:false});
+  await callNote.waitFor();
+  const noteText=await callNote.innerText();
+  assert.match(noteText,/514 555-0100[\s\S]*from the phone number on your request[\s\S]*493 027/);
+  assert.equal(await page.getByRole('link',{name:'Dial with the code included',exact:true}).getAttribute('href'),'tel:+15145550100,,493027');
+  await page.getByRole('button',{name:'Show a QR code to scan with your phone',exact:true}).click();
+  const qr=page.getByRole('img',{name:'QR code that dials the FLEXS number with your code',exact:true});
+  await qr.waitFor();
+  const box=await qr.boundingBox();
+  assert.ok(box && box.width>=150 && Math.abs(box.width-box.height)<2,'QR code must be a visible square');
+  assert.ok(await qr.locator('rect').count()>200,'QR code must be drawn');
+  if (process.env.COMPARE_SHOTS) await qr.screenshot({path:`${process.env.COMPARE_SHOTS}/call-qr.png`});
+  await page.getByRole('button',{name:'Hide the QR code',exact:true}).click();
+  // The customer confirms a phone on the account: a wrong code is refused, the right one switches the wording to that phone.
+  await page.getByRole('button',{name:'Confirm my phone so that only it can make this call',exact:true}).click();
+  await page.getByLabel('Mobile number',{exact:true}).fill('514 555 0177');
+  await page.getByRole('button',{name:'Send me a code',exact:true}).click();
+  await page.getByLabel('Code received by text message',{exact:true}).fill('111 111');
+  await page.getByRole('button',{name:'Confirm my phone',exact:true}).click();
+  await page.getByText('That code is not right',{exact:true}).first().waitFor();
+  await page.getByLabel('Code received by text message',{exact:true}).fill('246 810');
+  await page.getByRole('button',{name:'Confirm my phone',exact:true}).click();
+  await page.getByText('from your confirmed phone,',{exact:false}).waitFor();
+  assert.match(await callNote.innerText(),/from your confirmed phone, 514 555-0177/);
+  assert.equal(await page.getByRole('button',{name:'Confirm my phone so that only it can make this call',exact:true}).count(),0);
+  assert.deepEqual(phoneTasks.filter(t=>t.task!=='status').map(t=>t.task),['start','confirm','confirm']);
+  assert.equal(phoneTasks.find(t=>t.task==='start').phone.replace(/\D/g,''),'5145550177');
+  assert.ok(!(await page.locator('body').innerText()).includes('5550142'),'No private number may appear on the page');
+  console.log('PASS customer call code: FLEXS number and code shown, dial link, QR code drawn, phone confirmed on the account (wrong code refused)');
+  phoneOn=false; compareQuotes=false; phoneHeld=null;
   console.log('PASS customer dashboard opens the existing request instead of creating a new one');
   await page.goto('http://127.0.0.1:4173/support');
   await page.getByLabel('Subject',{exact:true}).fill('Credit purchase question');
