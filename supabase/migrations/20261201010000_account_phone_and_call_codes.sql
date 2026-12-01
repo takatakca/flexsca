@@ -126,6 +126,23 @@ $$;
 REVOKE ALL ON FUNCTION public.confirm_account_phone(uuid, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.confirm_account_phone(uuid, text) TO service_role;
 
+-- The phone a customer is reached on, and may call from: the phone confirmed on their account when there is one,
+-- otherwise the number typed on the request. Returned as +1 and ten digits, or NULL.
+CREATE OR REPLACE FUNCTION public.lead_customer_call_phone(p_customer_user_id uuid, p_request_phone text)
+RETURNS text
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT COALESCE(
+    (SELECT a.phone FROM public.account_phones a WHERE a.user_id = p_customer_user_id AND a.verified_at IS NOT NULL AND a.phone IS NOT NULL),
+    CASE WHEN length(regexp_replace(COALESCE(p_request_phone, ''), '[^0-9]', '', 'g')) >= 10
+      THEN '+1' || right(regexp_replace(p_request_phone, '[^0-9]', '', 'g'), 10) END);
+$$;
+REVOKE ALL ON FUNCTION public.lead_customer_call_phone(uuid, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.lead_customer_call_phone(uuid, text) TO service_role;
+
 -- "Call through FLEXS" now rings the phone on the account, never a number typed at call time.
 DROP FUNCTION IF EXISTS public.authorize_lead_call(uuid, uuid);
 CREATE FUNCTION public.authorize_lead_call(p_pro_id uuid, p_lead_id uuid)
@@ -156,7 +173,7 @@ BEGIN
     RAISE EXCEPTION 'Daily call limit reached' USING ERRCODE = 'P0001';
   END IF;
   INSERT INTO public.lead_calls (lead_id, pro_id) VALUES (p_lead_id, p_pro_id) RETURNING id INTO new_id;
-  RETURN QUERY SELECT new_id, target.customer_phone, own_phone;
+  RETURN QUERY SELECT new_id, COALESCE((SELECT a.phone FROM public.account_phones a WHERE a.user_id = target.customer_user_id AND a.verified_at IS NOT NULL), target.customer_phone), own_phone;
 END;
 $$;
 REVOKE ALL ON FUNCTION public.authorize_lead_call(uuid, uuid) FROM PUBLIC, anon, authenticated;
@@ -272,7 +289,8 @@ BEGIN
   IF FOUND THEN
     SELECT * INTO target FROM public.leads l WHERE l.id = link.lead_id AND (NOT l.archived OR l.status = 'won');
     SELECT a.phone INTO pro_phone FROM public.account_phones a WHERE a.user_id = link.pro_id AND a.verified_at IS NOT NULL;
-    customer_digits := right(regexp_replace(COALESCE(target.customer_phone, ''), '[^0-9]', '', 'g'), 10);
+    -- A customer who confirmed a phone on their account is reached on it, and may call from it only.
+    customer_digits := right(COALESCE(public.lead_customer_call_phone(target.customer_user_id, target.customer_phone), ''), 10);
     IF target.id IS NOT NULL AND pro_phone IS NOT NULL AND length(customer_digits) = 10
        AND (target.assigned_to IS NOT DISTINCT FROM link.pro_id OR EXISTS (SELECT 1 FROM public.lead_purchases lp WHERE lp.lead_id = link.lead_id AND lp.user_id = link.pro_id)) THEN
       IF p_from = pro_phone THEN way := 'pro_dialled'; dial := '+1' || customer_digits;

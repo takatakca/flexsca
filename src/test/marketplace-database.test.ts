@@ -755,6 +755,15 @@ describe('administrator integration operations',()=>{
     expect(fromPro.rows[0]).toMatchObject({ dial_phone: '+14505550142', direction: 'pro_dialled' });
     const fromCustomer = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+14505550142','${code}','CA-customer')`);
     expect(fromCustomer.rows[0]).toMatchObject({ dial_phone: '+15145550133', direction: 'customer_dialled' });
+
+    // A customer with an account and a confirmed phone is reached on it and may call from it only: the number typed on the request stops working.
+    expect(await scalar(`SELECT confirm_account_phone('${other}','${'d'.repeat(64)}')`)).toBe('confirmed');
+    await db.exec(`UPDATE leads SET customer_user_id='${other}' WHERE id='${callLead}'`);
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+14505550142','${code}','CA-typed')`)).rows).toHaveLength(0);
+    const fromConfirmed = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+15145550155','${code}','CA-confirmed')`);
+    expect(fromConfirmed.rows[0]).toMatchObject({ dial_phone: '+15145550133', direction: 'customer_dialled' });
+    expect((await db.query<{dial_phone:string}>(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-pro2')`)).rows[0].dial_phone).toBe('+15145550155');
+    await db.exec(`UPDATE leads SET customer_user_id=NULL WHERE id='${callLead}'`);
     // Any other phone, the old number, or a wrong code is refused; five refusals block that phone for a while.
     expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145550100','${code}','CA-old')`)).rows).toHaveLength(0);
     expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','${code}','CA-x')`)).rows).toHaveLength(0);

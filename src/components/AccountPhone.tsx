@@ -9,7 +9,7 @@ import { confirmPhoneCode, getAccountPhone, phoneService, sendPhoneCode, showPho
  * The phone on the account. FLEXS texts a code to the number; once confirmed, calls through FLEXS ring this
  * phone only and the FLEXS line accepts calls from this phone only. Hidden while the phone service is off.
  */
-export default function AccountPhone() {
+export default function AccountPhone({ onConfirmed }: { onConfirmed?: () => void } = {}) {
   const [enabled, setEnabled] = useState(false);
   const [held, setHeld] = useState<Held | null>(null);
   const [editing, setEditing] = useState(false);
@@ -36,6 +36,7 @@ export default function AccountPhone() {
     await confirmPhoneCode(code.replace(/\D/g, ""));
     setHeld(await getAccountPhone()); setEditing(false); setSent(false); setCode(""); setNumber("");
     toast.success("Your phone is confirmed.");
+    onConfirmed?.();
   }); };
 
   return (
