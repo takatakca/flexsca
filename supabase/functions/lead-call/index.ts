@@ -2,7 +2,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.95.3";
 import { bridgeTwiml, northAmericanNumber } from "../_shared/calls.ts";
 
 // Calls between a professional and the customer of a request they unlocked.
-// FLEXS rings the professional first, then connects the customer; the customer sees the FLEXS number.
+// FLEXS rings the professional first, on the phone confirmed on their account, then connects the customer;
+// the customer sees the FLEXS number.
 // Needs three function secrets: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER (the MIMT / Twilio line).
 // Without them the feature reports "not enabled" and the app hides its button.
 const corsHeaders = {
@@ -34,18 +35,18 @@ Deno.serve(async (req) => {
   if (body?.task !== "call" || typeof body.leadId !== "string" || !UUID.test(body.leadId)) return json({ error: "Invalid request" }, 400);
   if (!enabled) return json({ error: "Calls are not enabled", code: "not_enabled" }, 503);
 
-  const proNumber = northAmericanNumber(body.phone);
-  if (!proNumber) return json({ error: "Enter a valid Canadian or US phone number", code: "bad_number" }, 400);
-
   const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const { data: granted, error: grantError } = await admin.rpc("authorize_lead_call", { p_pro_id: userData.user.id, p_lead_id: body.leadId });
   if (grantError) {
+    // P0003: no confirmed phone on the account. The call only ever rings that phone, never a number typed at call time.
+    if (grantError.code === "P0003") return json({ error: grantError.message, code: "phone_not_confirmed" }, 409);
     const status = grantError.code === "42501" ? 403 : grantError.code === "P0001" ? 429 : grantError.code === "P0002" ? 404 : 500;
     return json({ error: status === 500 ? "Unable to start the call" : grantError.message }, status);
   }
   const call = Array.isArray(granted) ? granted[0] : granted;
   const customerNumber = northAmericanNumber(call?.customer_phone);
-  if (!call?.call_id || !customerNumber) {
+  const proNumber = northAmericanNumber(call?.pro_phone);
+  if (!call?.call_id || !customerNumber || !proNumber) {
     if (call?.call_id) await admin.rpc("record_lead_call", { p_call_id: call.call_id, p_provider_sid: null, p_status: "failed" });
     return json({ error: "The customer's number cannot be called from FLEXS", code: "bad_customer_number" }, 422);
   }

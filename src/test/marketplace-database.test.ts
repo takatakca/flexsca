@@ -695,4 +695,153 @@ describe('administrator integration operations',()=>{
     expect(await scalar(`SELECT uses FROM ai_assist_usage WHERE user_id='${pro}'`)).toBe(2);
     expect(await scalar(`SELECT consume_ai_assist('${pro}',0)`)).toBe(false);
   });
+  it('ties calls to the confirmed phone on the account and connects by code only the two people of a request',async()=>{
+    await db.exec('RESET ROLE');
+    const callLead = String(await scalar(`INSERT INTO leads(category,location_text,customer_name,customer_email,customer_phone,details,customer_user_id) VALUES('Plumbing','Laval','Call Test','calltest@example.com','(450) 555-0142','Leak under the sink',NULL) RETURNING id`));
+    await db.exec(`ALTER TABLE lead_purchases DISABLE TRIGGER USER; INSERT INTO lead_purchases(user_id,lead_id,cost) VALUES('${pro}','${callLead}',1) ON CONFLICT DO NOTHING; ALTER TABLE lead_purchases ENABLE TRIGGER USER;`);
+
+    // Without a confirmed phone the call is refused, whatever number the app might send.
+    await asRole('service_role');
+    // Someone who did not unlock the request cannot call its customer, even when no professional is assigned.
+    await expect(db.query(`SELECT * FROM authorize_lead_call('${other}','${callLead}')`)).rejects.toThrow('Unlock this request before calling');
+    await expect(db.query(`SELECT * FROM authorize_lead_call('${pro}','${callLead}')`)).rejects.toThrow('Confirm the phone on your account');
+
+    // A wrong code does not confirm; the right one does; the number is then held by one account only.
+    await db.exec(`SELECT start_account_phone('${pro}','+15145550100','${'a'.repeat(64)}')`);
+    expect(await scalar(`SELECT confirm_account_phone('${pro}','${'b'.repeat(64)}')`)).toBe('wrong');
+    expect(await scalar(`SELECT confirm_account_phone('${pro}','${'a'.repeat(64)}')`)).toBe('confirmed');
+    await expect(db.exec(`SELECT start_account_phone('${other}','+15145550100','${'c'.repeat(64)}')`)).rejects.toThrow('already used');
+    const granted = await db.query<{customer_phone:string;pro_phone:string}>(`SELECT * FROM authorize_lead_call('${pro}','${callLead}')`);
+    expect(granted.rows[0].pro_phone).toBe('+15145550100');
+
+    // Five wrong codes lock the pending confirmation.
+    await db.exec(`SELECT start_account_phone('${other}','+15145550111','${'d'.repeat(64)}')`);
+    for (let i = 0; i < 5; i += 1) expect(await scalar(`SELECT confirm_account_phone('${other}','${'e'.repeat(64)}')`)).toBe('wrong');
+    expect(await scalar(`SELECT confirm_account_phone('${other}','${'d'.repeat(64)}')`)).toBe('expired');
+
+    // After a change, the number cannot change again for 7 days, and every change is logged.
+    await db.exec(`UPDATE account_phones SET requested_at=now()-interval '5 minutes' WHERE user_id='${pro}'`);
+    await db.exec(`SELECT start_account_phone('${pro}','+15145550133','${'f'.repeat(64)}')`);
+    expect(await scalar(`SELECT confirm_account_phone('${pro}','${'f'.repeat(64)}')`)).toBe('confirmed');
+    await db.exec(`UPDATE account_phones SET requested_at=now()-interval '5 minutes' WHERE user_id='${pro}'`);
+    await expect(db.exec(`SELECT start_account_phone('${pro}','+15145550144','${'f'.repeat(64)}')`)).rejects.toThrow('once every 7 days');
+    expect(await scalar(`SELECT count(*) FROM account_phone_changes WHERE user_id='${pro}'`)).toBe(2);
+
+    // Text-message cost cap: a sixth code in a day is refused for the account, and for a number whoever asks.
+    await db.exec(`UPDATE account_phones SET requested_at=now()-interval '5 minutes' WHERE user_id='${other}'`);
+    await db.exec(`INSERT INTO account_phone_code_sends(user_id,phone) SELECT '${other}','+15145550111' FROM generate_series(1,4)`);
+    await expect(db.exec(`SELECT start_account_phone('${other}','+15145550155','${'d'.repeat(64)}')`)).rejects.toThrow('Too many codes asked today');
+    await db.exec(`UPDATE account_phone_code_sends SET sent_at=now()-interval '25 hours' WHERE user_id='${other}'`);
+    await db.exec(`INSERT INTO account_phone_code_sends(user_id,phone) SELECT '${pro}','+15145550166' FROM generate_series(1,5)`);
+    await expect(db.exec(`SELECT start_account_phone('${other}','+15145550166','${'d'.repeat(64)}')`)).rejects.toThrow('Too many codes sent to this number today');
+    await db.exec(`SELECT start_account_phone('${other}','+15145550155','${'d'.repeat(64)}')`);
+
+    // The professional reads their connection code; a stranger cannot; nobody reads another account's phone.
+    await asRole('authenticated', pro);
+    const code = String(await scalar(`SELECT my_call_code('${callLead}')`));
+    expect(code).toMatch(/^\d{6}$/);
+    expect(await scalar(`SELECT my_call_code('${callLead}')`)).toBe(code);
+    expect(await scalar(`SELECT phone FROM account_phones WHERE user_id='${pro}'`)).toBe('+15145550133');
+    await expect(db.query(`SELECT code_hash FROM account_phones`)).rejects.toThrow();
+    await asRole('authenticated', other);
+    await expect(db.query(`SELECT my_call_code('${callLead}')`)).rejects.toThrow('Unlock this request first');
+    expect(await scalar(`SELECT count(*) FROM account_phones WHERE user_id='${pro}'`)).toBe(0);
+    await expect(db.query(`SELECT * FROM lead_call_codes`)).rejects.toThrow();
+    await expect(db.query(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA1')`)).rejects.toThrow();
+
+    // On the FLEXS line: the professional's phone reaches the customer, the customer's phone reaches the professional.
+    await asRole('service_role');
+    const fromPro = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-pro')`);
+    expect(fromPro.rows[0]).toMatchObject({ dial_phone: '+14505550142', direction: 'pro_dialled' });
+    const fromCustomer = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+14505550142','${code}','CA-customer')`);
+    expect(fromCustomer.rows[0]).toMatchObject({ dial_phone: '+15145550133', direction: 'customer_dialled' });
+
+    // A customer with an account and a confirmed phone is reached on it and may call from it only: the number typed on the request stops working.
+    expect(await scalar(`SELECT confirm_account_phone('${other}','${'d'.repeat(64)}')`)).toBe('confirmed');
+    await db.exec(`UPDATE leads SET customer_user_id='${other}' WHERE id='${callLead}'`);
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+14505550142','${code}','CA-typed')`)).rows).toHaveLength(0);
+    const fromConfirmed = await db.query<{dial_phone:string;direction:string}>(`SELECT * FROM resolve_inbound_call('+15145550155','${code}','CA-confirmed')`);
+    expect(fromConfirmed.rows[0]).toMatchObject({ dial_phone: '+15145550133', direction: 'customer_dialled' });
+    expect((await db.query<{dial_phone:string}>(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-pro2')`)).rows[0].dial_phone).toBe('+15145550155');
+    await db.exec(`UPDATE leads SET customer_user_id=NULL WHERE id='${callLead}'`);
+    // Any other phone, the old number, or a wrong code is refused; five refusals block that phone for a while.
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145550100','${code}','CA-old')`)).rows).toHaveLength(0);
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','${code}','CA-x')`)).rows).toHaveLength(0);
+    for (let i = 0; i < 4; i += 1) await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','000000','CA-y')`);
+    expect(await scalar(`SELECT count(*) FROM lead_call_refusals WHERE from_phone='+15145559999'`)).toBe(5);
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145559999','${code}','CA-z')`)).rows).toHaveLength(0);
+    // A closed request no longer connects anyone.
+    await db.exec(`RESET ROLE; UPDATE leads SET archived=true WHERE id='${callLead}'`);
+    await asRole('service_role');
+    expect((await db.query(`SELECT * FROM resolve_inbound_call('+15145550133','${code}','CA-late')`)).rows).toHaveLength(0);
+  });
+  it('lets only the two sides of a request report each other and only an administrator decide',async()=>{
+    await db.exec('RESET ROLE');
+    const reportLead = String(await scalar(`INSERT INTO leads(category,location_text,customer_name,customer_email,customer_phone,details,customer_user_id) VALUES('Painting','Laval','Report Test','reporttest@example.com','450 555 0143','Two rooms','${buyer}') RETURNING id`));
+    await db.exec(`ALTER TABLE lead_purchases DISABLE TRIGGER USER; INSERT INTO lead_purchases(user_id,lead_id,cost) VALUES('${pro}','${reportLead}',1) ON CONFLICT DO NOTHING; ALTER TABLE lead_purchases ENABLE TRIGGER USER;`);
+
+    await asRole('authenticated', other);
+    await expect(db.query(`SELECT report_counterpart('${reportLead}',NULL,'fraud','')`)).rejects.toThrow('only report someone you dealt with');
+    await asRole('authenticated', buyer);
+    await expect(db.query(`SELECT report_counterpart('${reportLead}','${other}','no_show','')`)).rejects.toThrow('not connected to your request');
+    await expect(db.query(`SELECT report_counterpart('${reportLead}','${pro}','other','short')`)).rejects.toThrow('Describe what happened');
+    const fromCustomer = String(await scalar(`SELECT report_counterpart('${reportLead}','${pro}','no_show','Did not come on Tuesday')`));
+    await expect(db.query(`SELECT report_counterpart('${reportLead}','${pro}','abusive','')`)).rejects.toThrow('already reported');
+    expect(await scalar(`SELECT count(*) FROM user_reports`)).toBe(1);
+    await expect(db.query(`SELECT details FROM user_reports`)).rejects.toThrow();
+    await expect(db.query(`SELECT * FROM admin_reports()`)).rejects.toThrow('Administrator access required');
+
+    // The professional reports the customer; neither side sees the other's report.
+    await asRole('authenticated', pro);
+    await db.query(`SELECT report_counterpart('${reportLead}',NULL,'off_platform','Asked to pay outside')`);
+    expect(await scalar(`SELECT count(*) FROM user_reports`)).toBe(1);
+    expect(await scalar(`SELECT reported_side FROM user_reports`)).toBe('customer');
+    await expect(db.query(`SELECT admin_resolve_report('${fromCustomer}',true,'')`)).rejects.toThrow('Administrator access required');
+
+    await db.exec(`RESET ROLE; INSERT INTO platform_admins(user_id) VALUES('${other}') ON CONFLICT DO NOTHING`);
+    await asRole('authenticated', other);
+    const queue = await db.query<{report_id:string;reported_side:string;upheld_before:number}>(`SELECT * FROM admin_reports()`);
+    expect(queue.rows.map(row => row.reported_side).sort()).toEqual(['customer','professional']);
+    await db.query(`SELECT admin_resolve_report('${fromCustomer}',true,'Confirmed by messages')`);
+    await expect(db.query(`SELECT admin_resolve_report('${fromCustomer}',false,'')`)).rejects.toThrow('already decided');
+    expect((await db.query(`SELECT * FROM admin_reports()`)).rows).toHaveLength(1);
+    await db.exec('RESET ROLE');
+    expect(await scalar(`SELECT count(*) FROM operation_audit WHERE action='uphold_report' AND target_id='${fromCustomer}'`)).toBe(1);
+    expect(await scalar(`SELECT status FROM user_reports WHERE id='${fromCustomer}'`)).toBe('upheld');
+    await db.exec(`DELETE FROM platform_admins WHERE user_id='${other}'`);
+  });
+  it('writes one frozen agreement when a quote is accepted and lets each side mark the work completed',async()=>{
+    await db.exec('RESET ROLE');
+    const dealLead = String(await scalar(`INSERT INTO leads(category,location_text,city,customer_name,customer_email,customer_phone,details,customer_user_id) VALUES('Roofing','Laval','Laval','Deal Test','dealtest@example.com','450 555 0144','Repair','${buyer}') RETURNING id`));
+    await db.exec(`ALTER TABLE lead_purchases DISABLE TRIGGER USER; INSERT INTO lead_purchases(user_id,lead_id,cost) VALUES('${pro}','${dealLead}',1) ON CONFLICT DO NOTHING; ALTER TABLE lead_purchases ENABLE TRIGGER USER;`);
+    const quote = String(await scalar(`INSERT INTO responses(lead_id,pro_id,message,price_min,price_max,availability) VALUES('${dealLead}','${pro}','Roof repair, two days',1200,1500,'this_week') RETURNING id`));
+    expect(await scalar(`SELECT count(*) FROM agreements WHERE lead_id='${dealLead}'`)).toBe(0);
+
+    await asRole('authenticated', buyer);
+    await db.query(`SELECT decide_quote('${quote}','accepted')`);
+    const made = await db.query<{id:string;number:string;terms:string;price_min:string;pro_id:string}>(`SELECT * FROM agreements WHERE lead_id='${dealLead}'`);
+    expect(made.rows).toHaveLength(1);
+    expect(made.rows[0].number).toMatch(/^FX-\d{4}-\d{6}$/);
+    expect(made.rows[0].terms).toBe('Roof repair, two days');
+    expect(Number(made.rows[0].price_min)).toBe(1200);
+    const agreement = made.rows[0].id;
+
+    // Editing the quote afterwards does not change what was agreed.
+    await db.exec(`RESET ROLE; UPDATE responses SET message='Changed later', price_min=1 WHERE id='${quote}'`);
+    expect(await scalar(`SELECT terms FROM agreements WHERE id='${agreement}'`)).toBe('Roof repair, two days');
+
+    // A stranger sees nothing and cannot mark it; neither side can write to it directly.
+    await asRole('authenticated', other);
+    expect(await scalar(`SELECT count(*) FROM agreements WHERE id='${agreement}'`)).toBe(0);
+    await expect(db.query(`SELECT mark_agreement_done('${agreement}')`)).rejects.toThrow('Agreement not found');
+    await asRole('authenticated', pro);
+    await expect(db.exec(`UPDATE agreements SET price_min=9999 WHERE id='${agreement}'`)).rejects.toThrow();
+    expect(await scalar(`SELECT mark_agreement_done('${agreement}')`)).toBe(false);
+    await asRole('authenticated', buyer);
+    expect(await scalar(`SELECT mark_agreement_done('${agreement}')`)).toBe(true);
+
+    // After acceptance the request is closed, yet the two sides can still reach each other through the FLEXS line.
+    await asRole('authenticated', pro);
+    expect(String(await scalar(`SELECT my_call_code('${dealLead}')`))).toMatch(/^\d{6}$/);
+  });
 });

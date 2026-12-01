@@ -48,3 +48,36 @@ export function sameSignature(a: string, b: string): boolean {
   let diff = 0; for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
+
+/** Six random digits for a confirmation text message. */
+export function sixDigits(): string {
+  const value = crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000;
+  return String(value).padStart(6, "0");
+}
+
+/** A code is stored only as SHA-256 of the server secret, the account and the code, so the database never holds it in clear. */
+export async function codeHash(secret: string, userId: string, code: string): Promise<string> {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${secret}:${userId}:${code}`)));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+const sayBoth = (french: string, english: string) => `<Say language="fr-CA">${escapeXml(french)}</Say><Say language="en-CA">${escapeXml(english)}</Say>`;
+const xml = (inner: string) => `<?xml version="1.0" encoding="UTF-8"?><Response>${inner}</Response>`;
+
+/** The FLEXS line answers and asks for the six-digit connection code; three tries, then it hangs up. */
+export function askCodeTwiml(actionUrl: string, attempt: number): string {
+  const prompt = attempt === 1
+    ? sayBoth("Bienvenue chez FLEXS. Entrez votre code de connexion à six chiffres.", "Welcome to FLEXS. Enter your six digit connection code.")
+    : sayBoth("Ce code n'est pas valide pour ce téléphone. Essayez de nouveau.", "That code is not valid for this phone. Try again.");
+  return xml(`<Gather input="dtmf" numDigits="6" timeout="10" action="${escapeXml(`${actionUrl}?attempt=${attempt}`)}" method="POST">${prompt}</Gather>${sayBoth("Au revoir.", "Goodbye.")}<Hangup/>`);
+}
+
+/** The caller is one of the two people of that code: connect them. The other side sees the FLEXS number. Nothing is recorded. */
+export function connectTwiml(dialNumber: string, callerId: string, statusUrl: string): string {
+  return xml(`${sayBoth("Nous vous mettons en communication.", "Connecting you now.")}<Dial callerId="${escapeXml(callerId)}" timeout="25" timeLimit="1800" action="${escapeXml(statusUrl)}" method="POST"><Number>${escapeXml(dialNumber)}</Number></Dial>`);
+}
+
+/** Refusal: the phone is not the one on the account, the code is wrong, or too many tries. Says nothing about which. */
+export function refuseTwiml(): string {
+  return xml(`${sayBoth("Cet appel ne peut pas être connecté. Appelez avec le téléphone inscrit à votre compte FLEXS et vérifiez votre code.", "This call cannot be connected. Call from the phone on your FLEXS account and check your code.")}<Hangup/>`);
+}

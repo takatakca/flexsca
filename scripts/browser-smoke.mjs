@@ -58,6 +58,17 @@ await page.route('**/functions/v1/create-checkout-session',route=>{
   if(route.request().method()==='POST') checkoutRequest=route.request().postDataJSON();
   return route.fulfill({status:200,json:{url:'https://checkout.stripe.com/fixture-checkout'},headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}});
 });
+let agreementOn=false, agreementDone=null, sentReport=null, reportDecision=null;
+let phoneOn=false, phoneHeld=null; const phoneTasks=[];
+await page.route('**/functions/v1/account-phone',route=>{
+  const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+  if(route.request().method()!=='POST') return route.fulfill({status:200,body:'',headers:cors});
+  const input=route.request().postDataJSON(); phoneTasks.push(input);
+  if(input.task==='status') return route.fulfill({status:200,json:phoneOn?{enabled:true,line:'+15145550100'}:{enabled:false,line:null},headers:cors});
+  if(input.task==='start') return route.fulfill({status:200,json:{sent:true},headers:cors});
+  if(input.task==='confirm'){ if(input.code!=='246810') return route.fulfill({status:409,json:{error:'That code is not right'},headers:cors}); phoneHeld='+15145550177'; return route.fulfill({status:200,json:{confirmed:true},headers:cors}); }
+  return route.fulfill({status:400,json:{error:'Unknown task'},headers:cors});
+});
 await page.route('https://checkout.stripe.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Fixture checkout</h1>'}));
 await page.route('**/storage/v1/**', async route => {
   const req=route.request();
@@ -177,6 +188,13 @@ await page.route('**/rest/v1/**', async route => {
       total=records.length;const offset=Number(url.searchParams.get('offset') ?? 0),limit=Number(url.searchParams.get('limit') ?? total);body=records.slice(offset,offset+limit);
     }
   }
+  if (path === 'agreements') body = agreementOn ? {id:'abababab-abab-4bab-8bab-abababababab',number:'FX-2026-001001',lead_id:leadId,customer_id:userId,pro_id:proA,customer_name:'Casey Customer',pro_name:'Alpha Cleaning',category:'House Cleaning',city:'Laval',price_min:320,price_max:380,availability:'this_week',terms:'Full cleaning of a five-room home, supplies included.',accepted_at:'2026-11-30T15:00:00Z',pro_done_at:null,customer_done_at:agreementDone} : null;
+  if (path === 'mark_agreement_done') { agreementDone=new Date().toISOString(); body=true; }
+  if (path === 'admin_reports') body = sentReport && !reportDecision ? [{report_id:'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',created_at:new Date().toISOString(),lead_id:leadId,category:'House Cleaning',reported_side:'professional',reason:sentReport.p_reason,details:sentReport.p_details,reporter_email:'customer@example.test',reported_email:'alpha@example.test',reported_name:'Alpha Cleaning',upheld_before:0}] : [];
+  if (path === 'admin_resolve_report') { reportDecision=route.request().postDataJSON(); body=null; }
+  if (path === 'report_counterpart') { sentReport=route.request().postDataJSON(); body='cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd'; }
+  if (path === 'account_phones') body = phoneHeld ? {phone:phoneHeld,verified_at:new Date().toISOString(),changed_at:null} : null;
+  if (path === 'my_request_call_codes') body = phoneOn ? [{pro_id:proA,code:'493027'}] : [];
   if (path === 'customer_request_providers') body = compareQuotes ? [{user_id:proA,company_name:'Alpha Cleaning',profile_photo_url:null,contacted_at:new Date().toISOString()},{user_id:proB,company_name:'Budget Cleaners',profile_photo_url:null,contacted_at:new Date().toISOString()}] : [];
   await route.fulfill({ status:200, json:body, headers:{'access-control-allow-origin':'*', 'access-control-expose-headers':'content-range', ...(total !== undefined ? {'content-range':`0-0/${total}`} : {})} });
 });
@@ -442,6 +460,60 @@ try {
   assert.equal(publishedReview.p_lead_id,leadId);
   await page.getByText('4 / 5 · Verified FLEXS customer',{exact:true}).waitFor();
   console.log('PASS accepted quote enables a verified customer review and refreshes published feedback');
+  // Phone line on: the customer sees the FLEXS number and the code of the selected professional, never the professional's number.
+  phoneOn=true; compareQuotes=true;
+  await page.reload();
+  const callNote=page.getByText('To phone this professional, call',{exact:false});
+  await callNote.waitFor();
+  const noteText=await callNote.innerText();
+  assert.match(noteText,/514 555-0100[\s\S]*from the phone number on your request[\s\S]*493 027/);
+  assert.equal(await page.getByRole('link',{name:'Dial with the code included',exact:true}).getAttribute('href'),'tel:+15145550100,,493027');
+  await page.getByRole('button',{name:'Show a QR code to scan with your phone',exact:true}).click();
+  const qr=page.getByRole('img',{name:'QR code that dials the FLEXS number with your code',exact:true});
+  await qr.waitFor();
+  const box=await qr.boundingBox();
+  assert.ok(box && box.width>=150 && Math.abs(box.width-box.height)<2,'QR code must be a visible square');
+  assert.ok(await qr.locator('rect').count()>200,'QR code must be drawn');
+  if (process.env.COMPARE_SHOTS) await qr.screenshot({path:`${process.env.COMPARE_SHOTS}/call-qr.png`});
+  await page.getByRole('button',{name:'Hide the QR code',exact:true}).click();
+  // The customer confirms a phone on the account: a wrong code is refused, the right one switches the wording to that phone.
+  await page.getByRole('button',{name:'Confirm my phone so that only it can make this call',exact:true}).click();
+  await page.getByLabel('Mobile number',{exact:true}).fill('514 555 0177');
+  await page.getByRole('button',{name:'Send me a code',exact:true}).click();
+  await page.getByLabel('Code received by text message',{exact:true}).fill('111 111');
+  await page.getByRole('button',{name:'Confirm my phone',exact:true}).click();
+  await page.getByText('That code is not right',{exact:true}).first().waitFor();
+  await page.getByLabel('Code received by text message',{exact:true}).fill('246 810');
+  await page.getByRole('button',{name:'Confirm my phone',exact:true}).click();
+  await page.getByText('from your confirmed phone,',{exact:false}).waitFor();
+  assert.match(await callNote.innerText(),/from your confirmed phone, 514 555-0177/);
+  assert.equal(await page.getByRole('button',{name:'Confirm my phone so that only it can make this call',exact:true}).count(),0);
+  assert.deepEqual(phoneTasks.filter(t=>t.task!=='status').map(t=>t.task),['start','confirm','confirm']);
+  assert.equal(phoneTasks.find(t=>t.task==='start').phone.replace(/\D/g,''),'5145550177');
+  assert.ok(!(await page.locator('body').innerText()).includes('5550142'),'No private number may appear on the page');
+  console.log('PASS customer call code: FLEXS number and code shown, dial link, QR code drawn, phone confirmed on the account (wrong code refused)');
+  // Agreement written at acceptance: number, both parties, price, terms; the customer marks the work completed.
+  agreementOn=true;
+  await page.reload();
+  const agreement=page.getByRole('region',{name:/Agreement FX-2026-001001/});
+  await agreement.waitFor();
+  assert.match(await agreement.innerText(),/Casey Customer[\s\S]*Alpha Cleaning[\s\S]*House Cleaning[\s\S]*Laval[\s\S]*\$320\.00 – \$380\.00[\s\S]*This week[\s\S]*Full cleaning of a five-room home[\s\S]*not a party to it/);
+  await agreement.getByRole('button',{name:'The work is completed',exact:true}).click();
+  await agreement.getByText('You confirmed the work is completed. Waiting for the other side.',{exact:true}).waitFor();
+  assert.ok(agreementDone,'the completion must reach the backend');
+  console.log('PASS agreement card: number, parties, price range, start, terms, and the customer marks the work completed');
+  // Reporting the selected professional: a reason is required, the report carries the request and the professional.
+  await page.getByRole('button',{name:'Report this professional',exact:true}).click();
+  assert.ok(await page.getByRole('button',{name:'Send report',exact:true}).isDisabled(),'a report needs a reason');
+  await page.getByLabel('Reason',{exact:true}).selectOption('off_platform');
+  await page.getByLabel('Details',{exact:true}).fill('Asked me to pay by transfer before any visit.');
+  const reportSent=page.waitForResponse(r=>r.url().endsWith('/rpc/report_counterpart'));
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await reportSent;
+  await page.getByRole('button',{name:'Report this professional',exact:true}).waitFor();
+  assert.deepEqual(sentReport,{p_lead_id:leadId,p_pro_id:proA,p_reason:'off_platform',p_details:'Asked me to pay by transfer before any visit.'});
+  console.log('PASS customer reports a professional: reason required, report sent with the request and the professional');
+  phoneOn=false; compareQuotes=false; phoneHeld=null; agreementOn=false;
   console.log('PASS customer dashboard opens the existing request instead of creating a new one');
   await page.goto('http://127.0.0.1:4173/support');
   await page.getByLabel('Subject',{exact:true}).fill('Credit purchase question');
@@ -468,6 +540,15 @@ try {
   isAdmin=true;
   await page.reload();
   await page.getByRole('heading',{name:'TakaTak event delivery',exact:true}).waitFor();
+  // The report the customer sent is waiting for the administrator, who upholds it with a note.
+  const reportCard=page.getByText('Asked me to pay by transfer before any visit.',{exact:true}).locator('..');
+  await reportCard.waitFor();
+  assert.match(await reportCard.innerText(),/Asked to pay or deal outside FLEXS · House Cleaning[\s\S]*Professional reported[\s\S]*Alpha Cleaning/);
+  await reportCard.getByLabel('Note for the file',{exact:true}).fill('Warned by email.');
+  await reportCard.getByRole('button',{name:'Uphold',exact:true}).click();
+  await page.getByText('No reports waiting.',{exact:true}).waitFor();
+  assert.deepEqual(reportDecision,{p_report_id:'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',p_uphold:true,p_note:'Warned by email.'});
+  console.log('PASS administrator reads the waiting report and upholds it with a note');
   await page.getByText('No successful event delivery has been recorded. Configuration and live connectivity remain unverified.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Retry event',exact:true}).click();
   await page.getByRole('cell',{name:'Queued',exact:true}).waitFor();

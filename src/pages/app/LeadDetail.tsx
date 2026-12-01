@@ -1,6 +1,7 @@
 import QuoteComposer from "@/components/lead-detail/QuoteComposer";
 import RequestAttachments from "@/components/customer/RequestAttachments";
 import QuoteList from "@/components/lead-detail/QuoteList";
+import AgreementCard from "@/components/AgreementCard";
 import RefundRequest from "@/components/lead-detail/RefundRequest";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, useCallback } from "react";
@@ -272,6 +273,7 @@ export default function LeadDetail() {
         {isContacted && (
           <div className="p-4 space-y-3">
             <QuoteComposer leadId={lead.id} onSend={sendQuote} sending={sending} disabled={lead.status === "won" || lead.status === "lost"} />
+            <AgreementCard leadId={id!} />
             <QuoteList leadId={id!} />
             <MessageThread messages={messages} />
             <RefundRequest leadId={id!} />
