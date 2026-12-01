@@ -58,6 +58,7 @@ await page.route('**/functions/v1/create-checkout-session',route=>{
   if(route.request().method()==='POST') checkoutRequest=route.request().postDataJSON();
   return route.fulfill({status:200,json:{url:'https://checkout.stripe.com/fixture-checkout'},headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}});
 });
+let agreementOn=false, agreementDone=null, sentReport=null, reportDecision=null;
 let phoneOn=false, phoneHeld=null; const phoneTasks=[];
 await page.route('**/functions/v1/account-phone',route=>{
   const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
@@ -187,6 +188,11 @@ await page.route('**/rest/v1/**', async route => {
       total=records.length;const offset=Number(url.searchParams.get('offset') ?? 0),limit=Number(url.searchParams.get('limit') ?? total);body=records.slice(offset,offset+limit);
     }
   }
+  if (path === 'agreements') body = agreementOn ? {id:'abababab-abab-4bab-8bab-abababababab',number:'FX-2026-001001',lead_id:leadId,customer_id:userId,pro_id:proA,customer_name:'Casey Customer',pro_name:'Alpha Cleaning',category:'House Cleaning',city:'Laval',price_min:320,price_max:380,availability:'this_week',terms:'Full cleaning of a five-room home, supplies included.',accepted_at:'2026-11-30T15:00:00Z',pro_done_at:null,customer_done_at:agreementDone} : null;
+  if (path === 'mark_agreement_done') { agreementDone=new Date().toISOString(); body=true; }
+  if (path === 'admin_reports') body = sentReport && !reportDecision ? [{report_id:'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',created_at:new Date().toISOString(),lead_id:leadId,category:'House Cleaning',reported_side:'professional',reason:sentReport.p_reason,details:sentReport.p_details,reporter_email:'customer@example.test',reported_email:'alpha@example.test',reported_name:'Alpha Cleaning',upheld_before:0}] : [];
+  if (path === 'admin_resolve_report') { reportDecision=route.request().postDataJSON(); body=null; }
+  if (path === 'report_counterpart') { sentReport=route.request().postDataJSON(); body='cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd'; }
   if (path === 'account_phones') body = phoneHeld ? {phone:phoneHeld,verified_at:new Date().toISOString(),changed_at:null} : null;
   if (path === 'my_request_call_codes') body = phoneOn ? [{pro_id:proA,code:'493027'}] : [];
   if (path === 'customer_request_providers') body = compareQuotes ? [{user_id:proA,company_name:'Alpha Cleaning',profile_photo_url:null,contacted_at:new Date().toISOString()},{user_id:proB,company_name:'Budget Cleaners',profile_photo_url:null,contacted_at:new Date().toISOString()}] : [];
@@ -486,7 +492,26 @@ try {
   assert.equal(phoneTasks.find(t=>t.task==='start').phone.replace(/\D/g,''),'5145550177');
   assert.ok(!(await page.locator('body').innerText()).includes('5550142'),'No private number may appear on the page');
   console.log('PASS customer call code: FLEXS number and code shown, dial link, QR code drawn, phone confirmed on the account (wrong code refused)');
-  phoneOn=false; compareQuotes=false; phoneHeld=null;
+  // Agreement written at acceptance: number, both parties, price, terms; the customer marks the work completed.
+  agreementOn=true;
+  await page.reload();
+  const agreement=page.getByRole('region',{name:/Agreement FX-2026-001001/});
+  await agreement.waitFor();
+  assert.match(await agreement.innerText(),/Casey Customer[\s\S]*Alpha Cleaning[\s\S]*House Cleaning[\s\S]*Laval[\s\S]*\$320\.00 – \$380\.00[\s\S]*This week[\s\S]*Full cleaning of a five-room home[\s\S]*not a party to it/);
+  await agreement.getByRole('button',{name:'The work is completed',exact:true}).click();
+  await agreement.getByText('You confirmed the work is completed. Waiting for the other side.',{exact:true}).waitFor();
+  assert.ok(agreementDone,'the completion must reach the backend');
+  console.log('PASS agreement card: number, parties, price range, start, terms, and the customer marks the work completed');
+  // Reporting the selected professional: a reason is required, the report carries the request and the professional.
+  await page.getByRole('button',{name:'Report this professional',exact:true}).click();
+  assert.ok(await page.getByRole('button',{name:'Send report',exact:true}).isDisabled(),'a report needs a reason');
+  await page.getByLabel('Reason',{exact:true}).selectOption('off_platform');
+  await page.getByLabel('Details',{exact:true}).fill('Asked me to pay by transfer before any visit.');
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await page.getByRole('button',{name:'Send report',exact:true}).waitFor({state:'hidden'});
+  assert.deepEqual(sentReport,{p_lead_id:leadId,p_pro_id:proA,p_reason:'off_platform',p_details:'Asked me to pay by transfer before any visit.'});
+  console.log('PASS customer reports a professional: reason required, report sent with the request and the professional');
+  phoneOn=false; compareQuotes=false; phoneHeld=null; agreementOn=false;
   console.log('PASS customer dashboard opens the existing request instead of creating a new one');
   await page.goto('http://127.0.0.1:4173/support');
   await page.getByLabel('Subject',{exact:true}).fill('Credit purchase question');
@@ -513,6 +538,15 @@ try {
   isAdmin=true;
   await page.reload();
   await page.getByRole('heading',{name:'TakaTak event delivery',exact:true}).waitFor();
+  // The report the customer sent is waiting for the administrator, who upholds it with a note.
+  const reportCard=page.getByText('Asked me to pay by transfer before any visit.',{exact:true}).locator('..');
+  await reportCard.waitFor();
+  assert.match(await reportCard.innerText(),/Asked to pay or deal outside FLEXS · House Cleaning[\s\S]*Professional reported[\s\S]*Alpha Cleaning/);
+  await reportCard.getByLabel('Note for the file',{exact:true}).fill('Warned by email.');
+  await reportCard.getByRole('button',{name:'Uphold',exact:true}).click();
+  await page.getByText('No reports waiting.',{exact:true}).waitFor();
+  assert.deepEqual(reportDecision,{p_report_id:'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd',p_uphold:true,p_note:'Warned by email.'});
+  console.log('PASS administrator reads the waiting report and upholds it with a note');
   await page.getByText('No successful event delivery has been recorded. Configuration and live connectivity remain unverified.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Retry event',exact:true}).click();
   await page.getByRole('cell',{name:'Queued',exact:true}).waitFor();

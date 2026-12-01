@@ -12,8 +12,8 @@ export const REPORT_REASONS = [
 export type ReportReason = typeof REPORT_REASONS[number][0];
 export const reasonLabel = (reason: string) => REPORT_REASONS.find(([key]) => key === reason)?.[1] ?? reason;
 
-// The generated types do not know these functions yet.
-const rpc = supabase.rpc as unknown as (name: string, args?: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string; code?: string } | null }>;
+// The generated types do not know these functions yet. Bound to the client: called bare, `rpc` loses the client and throws.
+const rpc = supabase.rpc.bind(supabase) as unknown as (name: string, args?: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string; code?: string } | null }>;
 const KNOWN = new Set(["42501", "22023", "P0001", "P0002"]);
 
 /** Reports the other side of a request. `proId` is given by a customer, left empty by a professional. */
