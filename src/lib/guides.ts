@@ -161,4 +161,32 @@ export const GUIDES: Guide[] = [
     ],
     sources: [{ name: "Ordre des comptables professionnels agréés du Québec", url: "https://cpaquebec.ca/" }],
   },
+  {
+    slug: "hire-a-personal-trainer", title: "Hiring a personal trainer: what to settle first",
+    summary: "Goals, health, place, schedule and cancellations: what to tell a trainer, what to ask and what to write down before the first session.",
+    service: { slug: "personal-training", name: "Personal Training" }, cta: { to: "/services/personal-training", label: "Find a personal trainer" },
+    sections: [
+      { heading: "Start with your goal", paragraphs: ["A trainer cannot plan well without knowing what you want: more strength, a first race, getting back to activity after a break, or help with a habit. Write your goal in a sentence and say by when, if there is a date that matters to you."], list: [] },
+      { heading: "What to put in your request", paragraphs: ["These details let a trainer answer with a plan and a price:"], list: ["Your goal and how active you are today", "Injuries, health conditions or advice from your doctor that the trainer should know about", "Where you want to train: your home, a gym, a park or online", "Days and times that suit you, and how many sessions a week", "Equipment you already have"] },
+      { heading: "Questions to ask a trainer", paragraphs: ["Ask about their training and experience with goals like yours, how they adapt a session when something hurts, and how they track your progress. A good trainer is happy to explain the plan and why each part is in it."], list: [] },
+      { heading: "Places and insurance", paragraphs: ["If sessions take place in a gym, a park or your building, ask whether the trainer has the right to use the place, and whether they carry liability insurance. Ask whom to contact if something goes wrong during a session."], list: [] },
+      { heading: "Put the terms in writing", paragraphs: ["Agree before the first session on the price per session or per pack, how and when you pay, how long a pack stays valid, and what happens if you or the trainer must cancel. Ask for these points in a message, so that both of you can look at them later."], list: [] },
+      { heading: "After a few sessions", paragraphs: ["Check whether you feel the plan fits you: the pace, the exercises and the way the trainer listens. It is normal to ask for changes. If it is not working, say so early and decide together whether to adjust or to stop."], list: [] },
+    ],
+    sources: [],
+  },
+  {
+    slug: "hire-a-dog-walker", title: "Hiring a dog walker: what to agree before the first walk",
+    summary: "Your dog's habits, keys, routes, emergencies and payment: what to share with a dog walker and what to confirm before the first walk.",
+    service: { slug: "dog-walking", name: "Dog Walking" }, cta: { to: "/services/dog-walking", label: "Find a dog walker" },
+    sections: [
+      { heading: "Tell the walker about your dog", paragraphs: ["Describe your dog honestly: age, size, energy, whether it pulls on the leash, how it reacts to other dogs, people or noises, and any health problem. A walker who knows this can say whether they are the right person and plan the walk safely."], list: [] },
+      { heading: "What to put in your request", paragraphs: ["These details let a walker answer with a price:"], list: ["The number of dogs and their sizes", "Days, times and length of the walks you want", "Whether the walks are alone or with other dogs", "How the walker enters your home, if they do", "Your neighbourhood and the nearest park"] },
+      { heading: "Municipal rules", paragraphs: ["Rules on leashes, licences, the number of dogs one person may walk and where dogs are allowed differ from one municipality to another. Ask the walker to follow them, and check your municipality's rules for your area."], list: [] },
+      { heading: "Keys, access and privacy", paragraphs: ["If the walker needs a key or a code, agree on how it is handed over and returned, who else has access to it, and what to do if it is lost. Prefer a short first visit with you at home, so that the dog and the walker can meet."], list: [] },
+      { heading: "Emergencies", paragraphs: ["Give the walker your phone number, a second contact, and the name and number of your veterinarian. Agree on what they should do if the dog is hurt, runs away or if no one answers the door, and whether they may take the dog to the veterinarian."], list: [] },
+      { heading: "Payment and cancellations", paragraphs: ["Agree on the price per walk or per week, when you pay, and what happens if you cancel a walk at short notice or if the walker cannot come. Ask for these points in a message, so that both of you can look at them later."], list: [] },
+    ],
+    sources: [],
+  },
 ];
