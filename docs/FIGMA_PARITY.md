@@ -130,10 +130,33 @@ Checks: typecheck, lint (0 errors), 103 tests, build, 29 browser scenarios, scre
 
 1. **Owner's text for Terms for Professionals.** The layout is ready; the wording is a draft with a visible notice.
 2. **Service guides (36:869).** Needs real articles; nothing to build until they exist.
-3. **Desktop wizard steps between 19:828 and 24:5974.** Send the node numbers of the middle frames and they will be compared one by one.
+3. Desktop wizard steps between 19:828 and 24:5974: done 2026-12-05, see the A7 section below.
 4. **Signed-in desktop screens.** The professional app is designed at 440 px only; on desktop it uses the same layout, centred.
 5. **Frames deliberately not followed:** press logos, review-site score, testimonials, daily-lead and revenue figures, Apple and Google sign-in, "found this helpful" counts, Free Leads count, the frame's legal text.
 
 ## Departures for readability (2026-11-21)
 
 An automated accessibility audit (WCAG 2 A and AA) runs on every public page and every signed-in screen. To pass it, three colours are darker than in the frames: the blue (`#2D7AF1` → `#0F5FD6`, so white text on it reaches 4.5:1), secondary text (`#6C7191` → `#545978`) and muted text (`#A0A3B8` → `#666A85`). The danger red is darker for the same reason. Layout and type are unchanged.
+
+## A7 — Desktop wizard, all 16 frames (2026-12-05, Claude, Figma connector)
+
+Node numbers found with a read-only script on Page 1 (no scanner needed). One flow, house cleaning, 1440 × 1024, modal card 700 px wide.
+
+| # | Node | Step in the frame | In the code (`ServiceFlowModal`) | Result |
+| --- | --- | --- | --- | --- |
+| 1 | 19:828 | Property type, single choice, photo strip, progress bar | `questionnaire`, radio list | Same layout; questions are per service (not copied on purpose) |
+| 2 | 19:1155 | How often, single choice, Back / Continue | radio list | Same |
+| 3 | 19:1490 | Bedrooms, single choice | radio list | Same |
+| 4 | 19:1819 | Bathrooms, single choice | radio list | Same |
+| 5 | 19:2152 | Reception rooms, single choice | radio list | Same |
+| 6 | 19:2479 | Type of cleaning | radio list | Same |
+| 7 | 19:2801 | Current cleaner | radio list | Same |
+| 8 | 19:3114 | Best days, multiple choice, "Show More" | `checkbox` list | Same; lists are short, so no "Show More" |
+| 9 | 19:3455 | Materials supplied | radio list | Same |
+| 10 | 19:4102 | Hiring likelihood | radio list | Same |
+| 11 | 19:4424 | Where, subtitle, postcode field | `location-step` | Same ("postal code" in Canada) |
+| 12 | 20:4752 | Green check, "Great! We've found you the perfect matches." | `matches-found` | Same layout; title kept as "Your request is nearly ready." because no matching has happened yet |
+| 13 | 21:5058 | Email | `email-step` | Same text |
+| 14 | 21:5369 | "Your number is safe with us." + phone | `phone-step` | Same; says the phone is optional |
+| 15 | 22:5669 | Name, marketing opt-in, Terms & Privacy line | `name-step` | **Fixed:** Terms & Conditions and Privacy Policy line added on this step. Marketing opt-in left out: FLEXS sends no marketing email, and consent would have to be recorded server-side (Law 25, CASL) |
+| 16 | 24:5974 | "We've posted your request", details, photos, quality score, contact ASAP, View matches | `details` | Same elements |
