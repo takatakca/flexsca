@@ -69,6 +69,26 @@
    "description": "Quoi décider avant de demander des soumissions, quelles questions poser et comment réussir la première visite."
   }
  },
+ "/guides/choose-a-wedding-caterer": {
+  "en": {
+   "title": "Choosing a wedding caterer | FLEXS",
+   "description": "Guest count, venue, menu, staff and alcohol: what to tell a caterer, what a quote should spell out and what to confirm before you sign."
+  },
+  "fr": {
+   "title": "Choisir un traiteur pour votre mariage | FLEXS",
+   "description": "Nombre d'invités, salle, menu, personnel et alcool : quoi dire à un traiteur, ce qu'une soumission doit préciser et quoi confirmer avant de signer."
+  }
+ },
+ "/guides/choose-an-accountant": {
+  "en": {
+   "title": "Choosing an accountant for a small business | FLEXS",
+   "description": "Bookkeeping, taxes or advice: how to say what you need, what the CPA title means in Quebec and which questions to ask about fees."
+  },
+  "fr": {
+   "title": "Choisir un comptable pour une petite entreprise | FLEXS",
+   "description": "Tenue de livres, impôts ou conseils : comment dire ce qu'il vous faut, ce que signifie le titre de CPA au Québec et quelles questions poser sur les honoraires."
+  }
+ },
  "/guides/compare-quotes": {
   "en": {
    "title": "How to compare quotes from professionals | FLEXS",
@@ -89,6 +109,16 @@
    "description": "Une demande claire obtient des réponses plus claires. Voici quoi écrire pour que les professionnels vous donnent un vrai prix plutôt qu'une estimation au hasard."
   }
  },
+ "/guides/hire-a-photographer": {
+  "en": {
+   "title": "Hiring a photographer: what to agree before the shoot | FLEXS",
+   "description": "Style, hours, number of photos, delivery and use of the images: the points to settle with a photographer before the day."
+  },
+  "fr": {
+   "title": "Engager un photographe : quoi convenir avant la séance | FLEXS",
+   "description": "Style, heures, nombre de photos, livraison et utilisation des images : les points à régler avec un photographe avant le jour J."
+  }
+ },
  "/guides/hire-a-plumber": {
   "en": {
    "title": "Hiring a plumber in Quebec: what to check | FLEXS",
@@ -99,6 +129,16 @@
    "description": "Du robinet qui fuit au nouveau chauffe-eau : quoi dire au plombier, quelle licence demander et ce que contient une soumission claire."
   }
  },
+ "/guides/hire-a-web-designer": {
+  "en": {
+   "title": "Hiring a web designer for your business | FLEXS",
+   "description": "Goal, pages, content, ownership and upkeep: what to decide before you ask for quotes, and what to get in writing."
+  },
+  "fr": {
+   "title": "Engager un concepteur Web pour votre entreprise | FLEXS",
+   "description": "Objectif, pages, contenu, propriété et entretien : quoi décider avant de demander des soumissions, et quoi obtenir par écrit."
+  }
+ },
  "/guides/hire-an-electrician": {
   "en": {
    "title": "Hiring an electrician in Quebec: what to check | FLEXS",
@@ -107,6 +147,16 @@
   "fr": {
    "title": "Engager un électricien au Québec : quoi vérifier | FLEXS",
    "description": "Les travaux d'électricité sont encadrés au Québec. Voici qui peut les faire, quoi leur dire et quoi demander avant le début des travaux."
+  }
+ },
+ "/guides/plan-garden-maintenance": {
+  "en": {
+   "title": "Planning garden maintenance for the season | FLEXS",
+   "description": "One visit or a season-long contract: what to list in your request, what to check before digging or cutting, and what to put in writing."
+  },
+  "fr": {
+   "title": "Planifier l'entretien de votre jardin pour la saison | FLEXS",
+   "description": "Une visite ou un contrat pour la saison : quoi inscrire dans votre demande, quoi vérifier avant de creuser ou de couper, et quoi mettre par écrit."
   }
  },
  "/guides/plan-your-move": {

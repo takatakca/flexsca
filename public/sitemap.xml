@@ -1376,4 +1376,84 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://flexs.ca/guides/plan-garden-maintenance</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/plan-garden-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/plan-garden-maintenance?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/plan-garden-maintenance"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/plan-garden-maintenance?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/plan-garden-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/plan-garden-maintenance?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/plan-garden-maintenance"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-photographer</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-photographer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-photographer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-photographer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-photographer?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-photographer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-photographer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-photographer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/choose-a-wedding-caterer</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/choose-a-wedding-caterer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/choose-a-wedding-caterer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/choose-a-wedding-caterer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/choose-a-wedding-caterer?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/choose-a-wedding-caterer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/choose-a-wedding-caterer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/choose-a-wedding-caterer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-web-designer</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-web-designer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-web-designer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-web-designer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-web-designer?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-web-designer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-web-designer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-web-designer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/choose-an-accountant</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/choose-an-accountant"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/choose-an-accountant?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/choose-an-accountant"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/choose-an-accountant?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/choose-an-accountant"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/choose-an-accountant?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/choose-an-accountant"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
