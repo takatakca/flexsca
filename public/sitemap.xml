@@ -1248,4 +1248,132 @@
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://flexs.ca/guides</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/compare-quotes</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/compare-quotes"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/compare-quotes?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/compare-quotes"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/compare-quotes?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/compare-quotes"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/compare-quotes?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/compare-quotes"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/describe-your-project</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/describe-your-project"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/describe-your-project?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/describe-your-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/describe-your-project?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/describe-your-project"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/describe-your-project?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/describe-your-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-plumber</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-plumber"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-plumber?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-plumber"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-plumber?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-plumber"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-plumber?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-plumber"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-an-electrician</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-an-electrician"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-an-electrician?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-an-electrician"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-an-electrician?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-an-electrician"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-an-electrician?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-an-electrician"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/plan-your-move</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/plan-your-move"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/plan-your-move?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/plan-your-move"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/plan-your-move?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/plan-your-move"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/plan-your-move?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/plan-your-move"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/choose-a-house-cleaner</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/choose-a-house-cleaner"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/choose-a-house-cleaner?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/choose-a-house-cleaner"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/choose-a-house-cleaner?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/choose-a-house-cleaner"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/choose-a-house-cleaner?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/choose-a-house-cleaner"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/prepare-a-painting-project</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/prepare-a-painting-project"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/prepare-a-painting-project?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/prepare-a-painting-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/prepare-a-painting-project?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/prepare-a-painting-project"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/prepare-a-painting-project?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/prepare-a-painting-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

@@ -12,7 +12,7 @@ const failures = [];
 const fail = (what, why) => { failures.push(`${what}: ${why}`); console.log(`FAIL ${what}: ${why}`); };
 
 // 1. Every public page answers, shows one heading, fits the window and throws no script error.
-const pages = ['/', '/support', '/post-job', '/services', '/services/plumbing', '/directory', '/pro', '/about', '/help', '/help/credits', '/terms', '/privacy', '/cookies', '/press', '/affiliates', '/auth/login', '/auth/welcome', '/auth/forgot-password'];
+const pages = ['/', '/support', '/post-job', '/services', '/services/plumbing', '/directory', '/pro', '/about', '/help', '/help/credits', '/guides', '/guides/compare-quotes', '/terms', '/privacy', '/cookies', '/press', '/affiliates', '/auth/login', '/auth/welcome', '/auth/forgot-password'];
 for (const route of pages) {
   const page = await context.newPage();
   const errors = [];

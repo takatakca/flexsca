@@ -49,6 +49,86 @@
    "description": "Répertoire des entreprises du Québec : restaurants, commerces, hôtels, garages, services et entrepreneurs titulaires d'une licence partout dans la province."
   }
  },
+ "/guides": {
+  "en": {
+   "title": "Guides | FLEXS",
+   "description": "Practical guides for hiring local professionals in Quebec: how to describe a project, compare quotes and check who you hire."
+  },
+  "fr": {
+   "title": "Guides | FLEXS",
+   "description": "Guides pratiques pour engager des professionnels locaux au Québec : comment décrire un projet, comparer les soumissions et vérifier qui vous engagez."
+  }
+ },
+ "/guides/choose-a-house-cleaner": {
+  "en": {
+   "title": "Choosing a house cleaner | FLEXS",
+   "description": "What to decide before you ask for quotes, which questions to ask and how to make the first visit go well."
+  },
+  "fr": {
+   "title": "Choisir un service d'entretien ménager | FLEXS",
+   "description": "Quoi décider avant de demander des soumissions, quelles questions poser et comment réussir la première visite."
+  }
+ },
+ "/guides/compare-quotes": {
+  "en": {
+   "title": "How to compare quotes from professionals | FLEXS",
+   "description": "Price is only one line of a quote. Here is how to read what is included, check who you are dealing with and choose with confidence."
+  },
+  "fr": {
+   "title": "Comment comparer les soumissions de professionnels | FLEXS",
+   "description": "Le prix n'est qu'une ligne d'une soumission. Voici comment lire ce qui est inclus, vérifier à qui vous avez affaire et choisir en confiance."
+  }
+ },
+ "/guides/describe-your-project": {
+  "en": {
+   "title": "How to describe your project and get useful quotes | FLEXS",
+   "description": "A clear request gets clearer answers. Here is what to write so that professionals can give you a real price instead of a guess."
+  },
+  "fr": {
+   "title": "Comment décrire votre projet pour obtenir des soumissions utiles | FLEXS",
+   "description": "Une demande claire obtient des réponses plus claires. Voici quoi écrire pour que les professionnels vous donnent un vrai prix plutôt qu'une estimation au hasard."
+  }
+ },
+ "/guides/hire-a-plumber": {
+  "en": {
+   "title": "Hiring a plumber in Quebec: what to check | FLEXS",
+   "description": "From a dripping tap to a new water heater: what to tell the plumber, which licence to ask for and what a clear quote contains."
+  },
+  "fr": {
+   "title": "Engager un plombier au Québec : quoi vérifier | FLEXS",
+   "description": "Du robinet qui fuit au nouveau chauffe-eau : quoi dire au plombier, quelle licence demander et ce que contient une soumission claire."
+  }
+ },
+ "/guides/hire-an-electrician": {
+  "en": {
+   "title": "Hiring an electrician in Quebec: what to check | FLEXS",
+   "description": "Electrical work is regulated in Quebec. Here is who is allowed to do it, what to tell them and what to ask before the work starts."
+  },
+  "fr": {
+   "title": "Engager un électricien au Québec : quoi vérifier | FLEXS",
+   "description": "Les travaux d'électricité sont encadrés au Québec. Voici qui peut les faire, quoi leur dire et quoi demander avant le début des travaux."
+  }
+ },
+ "/guides/plan-your-move": {
+  "en": {
+   "title": "Planning a move in Quebec | FLEXS",
+   "description": "When to book, what to tell the movers and what to settle in writing so that moving day holds no surprise."
+  },
+  "fr": {
+   "title": "Planifier un déménagement au Québec | FLEXS",
+   "description": "Quand réserver, quoi dire aux déménageurs et quoi régler par écrit pour que le jour du déménagement ne réserve aucune surprise."
+  }
+ },
+ "/guides/prepare-a-painting-project": {
+  "en": {
+   "title": "Preparing a painting project | FLEXS",
+   "description": "Surface, preparation, paint and timing: what a painter needs to know to quote your project, and what to agree before the first coat."
+  },
+  "fr": {
+   "title": "Préparer un projet de peinture | FLEXS",
+   "description": "Surface, préparation, peinture et calendrier : ce qu'un peintre doit savoir pour évaluer votre projet, et quoi convenir avant la première couche."
+  }
+ },
  "/help": {
   "en": {
    "title": "Help centre | FLEXS",
