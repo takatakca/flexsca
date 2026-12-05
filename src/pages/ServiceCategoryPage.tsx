@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import PostJob from "@/pages/customer/PostJob";
 import ServiceFlowModal from "@/components/customer/ServiceFlowModal";
 import { TRADES, searchListings, type Listing } from "@/lib/directory";
+import { GUIDES } from "@/lib/guides";
 
 interface Question { id: string; label: string; subtitle?: string; type: "radio" | "checkbox" | "textarea" | "location" | "select"; options: string[]; required: boolean; hasOther?: boolean; placeholder?: string }
 type Category = Omit<Tables<"service_categories">, "questions"> & { questions: Question[] };
@@ -209,6 +210,16 @@ export default function ServiceCategoryPage() {
             </ul>
           </section>
         )}
+
+        {GUIDES.filter(guide => guide.service?.slug === category.slug).map(guide => (
+          <section key={guide.slug} className="mx-auto max-w-5xl px-gutter pb-14">
+            <Link to={`/guides/${guide.slug}`} className="block rounded-fx-xs border border-fx-line bg-white p-6 hover:border-primary">
+              <span className="text-[13px] uppercase tracking-wide text-primary">Guide</span>
+              <span className="mt-1 block text-xl text-fx-ink">{guide.title}</span>
+              <span className="mt-2 block text-sm leading-relaxed text-fx-secondary">{guide.summary}</span>
+            </Link>
+          </section>
+        ))}
 
         <section className="bg-[hsl(var(--fx-callout))] px-gutter py-12 text-center">
           <h2 className="text-[28px] leading-tight">{`Get quotes from ${name} professionals near you`}</h2>

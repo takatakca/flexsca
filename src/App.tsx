@@ -44,6 +44,7 @@ const ClaimBusiness = lazy(() => import("./pages/ClaimBusiness"));
 const AffiliatePage = lazy(() => import("@/pages/AffiliatePage"));
 const Support = lazy(() => import("@/pages/Support"));
 const HelpCenter = lazy(() => import("@/pages/HelpCenter"));
+const Guides = lazy(() => import("@/pages/Guides"));
 const CookiesPage = lazy(() => import("@/pages/CookiesPage"));
 const TermsPage = lazy(() => import("@/pages/TermsPage"));
 const PrivacyPage = lazy(() => import("@/pages/PrivacyPage"));
@@ -101,6 +102,8 @@ const App = () => (
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/support" element={<Support />} />
             <Route path="/support/:id" element={<ProtectedRoute><Support /></ProtectedRoute>} />
+            <Route path="/guides" element={<Guides />} />
+            <Route path="/guides/:slug" element={<Guides />} />
             <Route path="/help" element={<HelpCenter />} />
             <Route path="/help/:slug" element={<HelpCenter />} />
 

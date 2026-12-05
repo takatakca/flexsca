@@ -4,7 +4,7 @@ import LanguageSwitch from "@/components/fx/LanguageSwitch";
 import { Button } from "@/components/ui/button";
 
 const GROUPS: { title: string; links: [string, string][] }[] = [
-  { title: "For Customers", links: [["/post-job", "Find a Professional"], ["/directory", "Business directory"], ["/about", "How it works"], ["/auth/login", "Login"]] },
+  { title: "For Customers", links: [["/post-job", "Find a Professional"], ["/directory", "Business directory"], ["/about", "How it works"], ["/guides", "Guides"], ["/auth/login", "Login"]] },
   { title: "For Professionals", links: [["/pro", "How it works"], ["/help/credits", "Pricing"], ["/auth/welcome", "Join as a Professional"], ["/directory", "Claim your business"], ["/help", "Help centre"]] },
   { title: "About", links: [["/about", "About FLEXS"], ["/affiliates", "Affiliates"]] },
 ];
