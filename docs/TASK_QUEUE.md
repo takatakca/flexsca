@@ -18,7 +18,7 @@ Updated 2026-12-05. One line per item, in order. **Owner** items need the owner'
 
 | # | Item | Done when |
 | --- | --- | --- |
-| A6 | Service guides at `/guides`: seven articles live since PR #55 (5 Dec); five more (garden, photographer, wedding caterer, web designer, accountant) on `claude/service-guides-2` | Owner reads the French and the points of law (with O6) and merges |
+| A6 | Service guides at `/guides`: twelve articles live (PR #55 and #56, 5 Dec); two more (personal trainer, dog walker) on `claude/service-guides-3` | Owner reads the French and the points of law (with O6) and merges |
 | A7 | Desktop wizard frames between 19:828 and 24:5974 | **DONE 2026-12-05:** 14 middle nodes found through the Figma connector and compared (table in `docs/FIGMA_PARITY.md`); one fix (consent line on the name step) |
 
 ## Done and verified (most recent first)

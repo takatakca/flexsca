@@ -1456,4 +1456,36 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-personal-trainer</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-personal-trainer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-personal-trainer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-personal-trainer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-personal-trainer?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-personal-trainer"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-personal-trainer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-personal-trainer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-dog-walker</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-dog-walker"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-dog-walker?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-dog-walker"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flexs.ca/guides/hire-a-dog-walker?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://flexs.ca/guides/hire-a-dog-walker"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://flexs.ca/guides/hire-a-dog-walker?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flexs.ca/guides/hire-a-dog-walker"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

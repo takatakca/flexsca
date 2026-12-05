@@ -109,6 +109,26 @@
    "description": "Une demande claire obtient des réponses plus claires. Voici quoi écrire pour que les professionnels vous donnent un vrai prix plutôt qu'une estimation au hasard."
   }
  },
+ "/guides/hire-a-dog-walker": {
+  "en": {
+   "title": "Hiring a dog walker: what to agree before the first walk | FLEXS",
+   "description": "Your dog's habits, keys, emergencies and payment: what to share with a dog walker and what to confirm before the first walk."
+  },
+  "fr": {
+   "title": "Engager un promeneur de chiens : quoi convenir avant la première promenade | FLEXS",
+   "description": "Habitudes du chien, clés, urgences et paiement : quoi dire à un promeneur de chiens et quoi confirmer avant la première promenade."
+  }
+ },
+ "/guides/hire-a-personal-trainer": {
+  "en": {
+   "title": "Hiring a personal trainer: what to settle first | FLEXS",
+   "description": "Goals, health, place, schedule and cancellations: what to tell a personal trainer and what to agree before the first session."
+  },
+  "fr": {
+   "title": "Engager un entraîneur personnel : quoi régler d'abord | FLEXS",
+   "description": "Objectifs, santé, lieu, horaire et annulations : quoi dire à un entraîneur personnel et quoi convenir avant la première séance."
+  }
+ },
  "/guides/hire-a-photographer": {
   "en": {
    "title": "Hiring a photographer: what to agree before the shoot | FLEXS",

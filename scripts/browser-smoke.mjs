@@ -570,7 +570,7 @@ try {
   console.log('PASS help centre offers the working private support route without fabricated contact links');
   await page.goto('http://127.0.0.1:4173/guides');
   await page.getByRole('heading',{level:1,name:'Guides',exact:true}).waitFor();
-  assert.equal(await page.locator('main a[href^="/guides/"]').count(),12);
+  assert.equal(await page.locator('main a[href^="/guides/"]').count(),14);
   await page.getByRole('link',{name:/Hiring a plumber in Quebec/}).click();
   await page.getByRole('heading',{level:1,name:'Hiring a plumber in Quebec: what to check',exact:true}).waitFor();
   assert.equal(await page.locator('h1').count(),1);
@@ -582,7 +582,7 @@ try {
   assert.deepEqual((await page.evaluate(()=>window.__flexsUntranslated?.()||[])).filter(text=>text.length>30),[]);
   await page.goto('http://127.0.0.1:4173/guides/no-such-guide?lang=en');
   await page.getByRole('heading',{level:1,name:'This guide is unavailable',exact:true}).waitFor();
-  console.log('PASS guides: list of twelve, an article with its sources and structured data, complete in French');
+  console.log('PASS guides: list of fourteen, an article with its sources and structured data, complete in French');
   await page.setViewportSize({width:390,height:844});
   await page.goto('http://127.0.0.1:4173/app/dashboard');
   await page.getByRole('heading',{name:'Your next opportunity starts here.'}).waitFor();
