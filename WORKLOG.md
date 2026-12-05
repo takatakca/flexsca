@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-05 | Claude (Claude Code cloud) | main | active | Owner's order 04:xx UTC ("full 100% deploy live, functional, tested"): apply the three December migrations and deploy the missing functions through the Supabase connector, then test reports, agreements and the account phone online. | Result follows here. Signed: Claude
 - 2026-12-05 | Claude (Claude Code cloud) | main | done | Hourly check 03:55 UTC: no change. PR #54 open, CI green; no new backend deployment run; live DB still at 20261130040000; live check passes on flexs.ca; 3 accounts, 1 unconfirmed sign-up. | Blocker O9 in docs/TASK_QUEUE.md (owner). Signed: Claude
 - 2026-12-05 | Claude (Claude Code cloud) | main | done | Hourly check 02:55 UTC: no change. PR #54 open, CI green; no new backend deployment run; live DB still at 20261130040000; live check passes on flexs.ca; 3 accounts, 1 unconfirmed sign-up. | Blocker O9 in docs/TASK_QUEUE.md (owner). Signed: Claude
 - 2026-12-05 | Claude (Claude Code cloud) | main | done | Hourly check 01:55 UTC: no change. PR #54 open, CI green; no new backend deployment run; live DB still at 20261130040000; live check passes on flexs.ca; 3 accounts, 1 unconfirmed sign-up. | Blocker O9 in docs/TASK_QUEUE.md (owner). Signed: Claude
