@@ -160,3 +160,16 @@ Node numbers found with a read-only script on Page 1 (no scanner needed). One fl
 | 14 | 21:5369 | "Your number is safe with us." + phone | `phone-step` | Same; says the phone is optional |
 | 15 | 22:5669 | Name, marketing opt-in, Terms & Privacy line | `name-step` | **Fixed:** Terms & Conditions and Privacy Policy line added on this step. Marketing opt-in left out: FLEXS sends no marketing email, and consent would have to be recorded server-side (Law 25, CASL) |
 | 16 | 24:5974 | "We've posted your request", details, photos, quality score, contact ASAP, View matches | `details` | Same elements |
+
+### A7 — Exact text check (2026-12-05, Claude, Figma connector)
+
+Every text layer of the 16 frames was read with a read-only script and compared with the wizard code. Titles, button labels (Back / Continue), the location, email, phone and name subtitles, the field labels and the details step (subtitle, Quality score, ASAP line, privacy line) match. Remaining differences are on purpose:
+
+| Frame text | In the code | Why |
+| --- | --- | --- |
+| "Enter your postcode or town" | "Enter postal code or city" | Canadian wording |
+| "Great! We've found you the perfect matches." | "Your request is nearly ready." | No matching happens at that point; the claim would be false |
+| "Some matches prefer to provide quotes over the phone to get more details." | "Some professionals prefer to give quotes by phone. You can leave this empty." | Phone is optional; "matches" claim avoided |
+| "View matches" | "Submit request" | The button sends the request |
+| "I am happy to receive occasional marketing emails" checkbox | not added | Consent must be a separate, unticked choice under CASL; needs owner decision |
+| Footer "United Kingdom", Trustpilot, "TrustScore 4.1" | not copied | Placeholder content of the UK source design |
