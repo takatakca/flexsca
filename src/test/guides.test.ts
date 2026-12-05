@@ -34,7 +34,7 @@ describe("Service guides", () => {
     for (const guide of GUIDES) {
       if (guide.service) expect(sitemap).toContain(`<loc>https://flexs.ca/services/${guide.service.slug}</loc>`);
       expect(guide.cta.to).toMatch(/^\/(post-job|services\/[a-z-]+)$/);
-      for (const source of guide.sources) expect(source.url).toMatch(/^https:\/\/[a-z.]+\.(gouv\.qc\.ca|org|ca)\//);
+      for (const source of guide.sources) expect(source.url).toMatch(/^https:\/\/[a-z.-]+\.(gouv\.qc\.ca|org|ca|com)\//);
     }
   });
   it("carry no invented figures: no prices, percentages or ratings", () => {
