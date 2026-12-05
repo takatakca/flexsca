@@ -18,7 +18,7 @@ Updated 2026-12-05. One line per item, in order. **Owner** items need the owner'
 | # | Item | Done when |
 | --- | --- | --- |
 | A6 | Service guides (Figma frame 36:869): seven original articles written by the agent on the owner's order of 5 Dec, English and French, at `/guides` | Built on `claude/service-guides`; owner reads the French (with O6) and merges |
-| A7 | Desktop wizard frames between 19:828 and 24:5974: needs node numbers | Blocked on the scanner |
+| A7 | Desktop wizard frames between 19:828 and 24:5974 | **DONE 2026-12-05:** 14 middle nodes found through the Figma connector and compared (table in `docs/FIGMA_PARITY.md`); one fix (consent line on the name step) |
 
 ## Done and verified (most recent first)
 

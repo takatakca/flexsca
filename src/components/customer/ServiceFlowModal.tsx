@@ -660,6 +660,13 @@ export default function ServiceFlowModal({
     <h2 className={stepTitle}>What is your name?</h2>
     <label htmlFor="modal-contact-name" className="mb-3 mt-4 block text-sm text-fx-ink">Please tell us your name:</label>
     <input id="modal-contact-name" autoComplete="name" value={contactName} onChange={e => setContactName(e.target.value)} placeholder="Full name" maxLength={100} className={stepField} autoFocus />
+    {/* Figma 22:5669: consent line on the step where the contact details are given. */}
+    <p className="mt-4 text-center text-xs text-fx-muted">
+      By clicking Continue, you confirm your agreement to our{" "}
+      <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Terms &amp; Conditions</a>
+      {" "}and{" "}
+      <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Privacy Policy</a>.
+    </p>
   </>, { onBack: () => setStep("phone-step"), onNext: () => setStep("welcome-back"), canContinue: !!contactName.trim() });
 
   const renderStep = () => {

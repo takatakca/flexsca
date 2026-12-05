@@ -2240,7 +2240,9 @@
   "The start date and how many days the work takes": "La date de début et le nombre de jours de travail",
   "Clean-up, and what happens to leftover paint": "Le nettoyage, et ce qu'il advient des restes de peinture",
   "For exterior work": "Pour les travaux extérieurs",
-  "Exterior painting depends on the weather. Ask in which months the painter works outside, how rain delays are handled, and who checks whether your municipality or your condominium has rules on colours.": "La peinture extérieure dépend de la météo. Demandez durant quels mois le peintre travaille à l'extérieur, comment sont gérés les retards dus à la pluie, et qui vérifie si votre municipalité ou votre copropriété impose des règles sur les couleurs."
+  "Exterior painting depends on the weather. Ask in which months the painter works outside, how rain delays are handled, and who checks whether your municipality or your condominium has rules on colours.": "La peinture extérieure dépend de la météo. Demandez durant quels mois le peintre travaille à l'extérieur, comment sont gérés les retards dus à la pluie, et qui vérifie si votre municipalité ou votre copropriété impose des règles sur les couleurs.",
+  "By clicking Continue, you confirm your agreement to our": "En cliquant sur Continuer, vous acceptez nos",
+  "and": "et"
  },
  "patterns": [
   [
