@@ -28,6 +28,8 @@ BEGIN
   PERFORM public.unlock_lead(lead);
   SELECT balance INTO n FROM public.credit_wallets WHERE user_id = pro; log := log || ' second_unlock_not_charged=' || (n = bal_after);
   quote := public.send_quote(lead,'I can come this week.',100,150,'this_week'); log := log || ' quote=' || (quote IS NOT NULL);
+  -- A call rings only the phone confirmed on the account (migration 20261201010000), so confirm one first.
+  PERFORM public.start_account_phone(pro, '+15145550123', repeat('a', 64)); PERFORM public.confirm_account_phone(pro, repeat('a', 64));
   SELECT * INTO callrow FROM public.authorize_lead_call(pro, lead); log := log || ' call_authorised=' || (callrow.call_id IS NOT NULL);
 
   -- The customer accepts the quote and leaves a review; an ordinary account cannot read the owner overview.
