@@ -1,6 +1,6 @@
 # FLEXS deployment runbook
 
-Scope: `takatakca/flexsca`; frontend `flexs.ca`; independent Supabase project ref `vcaphsvudlseemkalawz`. **The actual frontend hosting service has not been verified.** Do not infer MochaHost, Lovable, Vercel or any other provider from repository history.
+Scope: `takatakca/flexsca`; frontend `https://flexs.ca`; production backend Supabase project ALKAO (`ysghtkallwuoodwqgkjm`, ca-central-1). **Hosting source of truth is unresolved:** `docs/GO_LIVE_CHECKLIST.md` says Coolify, while `.github/workflows/deploy-website.yml` has active FTPS credentials and successfully uploads to the configured Apache/MochaHost target on main pushes. Both paths may be configured; the available evidence does not prove which origin DNS serves. See O13 in `TASK_QUEUE.md`. Do not disable either path or change DNS until the owner confirms the intended origin.
 
 ## Verified automation
 
@@ -8,14 +8,14 @@ Scope: `takatakca/flexsca`; frontend `flexs.ca`; independent Supabase project re
 - `.github/workflows/deploy-backend.yml`: `main` pushes touching backend/deployer, plus `workflow_dispatch`. Uses GitHub environment `production`, validates secure secrets, then invokes `scripts/deploy-backend.sh` after full checks.
 - `scripts/backend-readiness.py`: read-only migration-history, recent backup/recovery point, secret-name and post-deploy function/privilege checks. Does not write or print secrets.
 
-The backend run [#38610629598](https://github.com/takatakca/flexsca/actions/runs/38610629598) exited at credential validation. It **did not deploy**. Never infer deployment from a passing marketplace CI job.
+The latest backend run [#47590992117](https://github.com/takatakca/flexsca/actions/runs/47590992117) exited with HTTP 403 before SQL. The direct Supabase read-only audit on 2026-12-06 confirmed 75 of 77 migrations applied; the two approved credit/reversal migrations remain pending. Never infer backend deployment from a passing marketplace CI job.
 
 ## Recovery and backend deployment (authorized operator)
 
-1. Confirm the authorized Supabase project really is `vcaphsvudlseemkalawz`; grant the deployment identity access through normal Supabase organization controls. Inspect existing DB migration history and backups before any mutation.
+1. Confirm the authorized project is ALKAO (`ysghtkallwuoodwqgkjm`); grant the deployment identity access through normal Supabase organization controls. Inspect the 75-version migration history and a recent completed backup/PITR point before any mutation.
 2. Set `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD` in GitHub **Settings → Environments → production → Environment secrets**. Configure secure function secrets in Supabase: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ADS_FLEXS_SERVICE_TOKEN`, `FLEXS_WORKER_TOKEN`, `TAKATAK_FLEXS_INTEGRATION_ID`, `TAKATAK_FLEXS_OPPORTUNITY_SECRET`. Inspect existing names first; do not overwrite keys blindly. A publishable frontend anon key is not a management token.
 3. Verify recovery is available and remote migrations contain no unknown/missing historical versions. Execute `python3 scripts/backend-readiness.py` with securely injected management credentials.
-4. Run/dispatch **Deploy FLEXS backend** on `main`. The approved pending-history gate includes the twelve `20261007*` release migrations, `20261010090000` TAKATAK provenance, `20261014194000` anonymous-intake duplicate protection, `20261015093000` provider service-area preferences / marketplace matching, and `20261016190000` private customer attachments (after the existing email quota). Its deploy script applies only approved pending migrations in order and publishes `create-checkout-session`, `stripe-webhook`, `takatak-attribution-worker`, `takatak-opportunity-intake`. Never apply migrations against an unidentified project.
+4. Run/dispatch **Deploy FLEXS backend** on `main`. The current approved pending migrations are `20261206001000_credit_and_notification_receipts.sql` and `20261206002000_reconcile_credit_reversal.sql`; earlier releases through `20261201030000` are already present in ALKAO. `scripts/backend-readiness.py` is the authoritative allowlist. Apply both migrations in order, verify `reconcile_credit_reversal` is executable by `service_role` only, then deploy the matching `stripe-webhook` handler. Never deploy the webhook ahead of the migrations or apply migrations against an unidentified project.
 5. Read the entire workflow log. Confirm post-deployment `backend-readiness.py --verify-deployed`, deployed function versions, migration history, RLS boundaries, signed TAKATAK request replay and consent rejection. Configure worker scheduler and Stripe webhook in trusted server environments and verify end-to-end.
 6. Identify the **actual** frontend hosting environment, document URL/build/deployment method and configuration. Build the Vite frontend off-host if the platform requires it. Promote only after backend readiness, configure SPA fallback and correct HTTPS origins/Auth redirects, then verify `/`, `/post-job`, `/auth/callback`, `/app/leads` (authorized sessions), and browser error logs.
 7. Record deployed commit SHA, action URL, environment, checked endpoints, and rollback owner in `PROJECT_STATUS.md`/`AGENT_HANDOFF.md`.
@@ -29,6 +29,13 @@ After the new migration is applied, use two independent professional accounts. C
 Do not enable public document uploads on production until the following are verified with real dedicated test accounts: Supabase Storage bucket `request-attachments` is **private**, 8 MB capped and restricted to PDF/JPEG/PNG MIME types; a customer who has claimed a request can upload and remove only that request's objects, unauthorized customers and anonymous users cannot list or upload, an uncontacted professional cannot fetch or enumerate the bucket, and a contacted professional can download but cannot upload/delete. Confirm customer and contacted-pro role tests against deployed Supabase, not just PGlite or intercepted Playwright fixtures. Verify the upload happens via the Storage API; never write only `storage.objects` metadata.
 
 Before activation, agree and implement scanning/quarantine of untrusted PDFs/images, a **server-side** file-count/storage quota (10-file UI cap is not authoritative), an orphan-object reconciliation worker, document retention/deletion policy and operational/audit ownership. The current implementation does not claim those controls. Fixture browser upload/reload, owner/pro entitlement and SQL tests passed CI #38944358593; **this is not deployed Storage verification**. Do not use public file links or durable signed URLs.
+
+## Hosting source-of-truth — 2026-12-06
+
+- [Deploy FLEXS website run 47689690503](https://github.com/takatakca/flexsca/actions/runs/47689690503) on commit `e28338c` built the frontend, uploaded it through the configured FTPS credentials to the host labelled MochaHost/cPanel, and its immediate public check returned HTTP 200 for `https://flexs.ca/` and `/services/plumbing`.
+- The [Live site check](https://github.com/takatakca/flexsca/actions/runs/47689871244) was triggered after that deployment and is the full browser check for routes, security headers, 404s, SEO metadata and the request wizard.
+- The owner checklist and historical handoff also state that Coolify serves `flexs.ca` from the Dockerfile. The deployment workflow still contains the FTPS upload path. The evidence proves both configuration paths exist; it does not prove which one DNS currently uses or whether FTPS is a mirror.
+- **Owner action O13:** confirm the authoritative origin and whether the FTPS path is primary or backup. Do not remove credentials, change DNS, or disable Coolify/FTPS based on inference.
 
 ## Production smoke and rollback
 
