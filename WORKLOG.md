@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-06 | Taktak (ChatGPT) | main | active | Reprise MODE FINALISATION; état GitHub/Drive relu; audit concurrent Bark commencé; aucun changement live ni envoi externe | Auditer les fonctions indépendantes et choisir un ajout compétitif sûr; noter chaque résultat avant/après
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 17:55 UTC: nothing changed since 16:55 (no open PR; main CI green on 70534ee; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 16:55 UTC: nothing changed since 15:55 (no open PR; main CI green on b0deca2; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 15:55 UTC: nothing changed since 14:55 (no open PR; main CI green on d27ec00; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
