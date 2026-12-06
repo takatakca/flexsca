@@ -28,7 +28,7 @@ I am sorry. On 2026-11-13 between about 01:45 and 03:10 EST I changed production
 - **DURING — signé Taktak :** Bark.com Canada analysé à partir de ses pages officielles; comparaison écrite dans `docs/COMPETITOR_BARK_REVIEW.md`; priorités A8/O12 consignées pour la vraie livraison push Web/PWA et native.
 - **Ajout indépendant :** alertes navigateur génériques quand le professionnel garde FLEXS ouvert dans un onglet en arrière-plan. Consentement explicite, préférence locale par compte, aucun détail client, lien vers la boîte de notifications, arrêt possible. Ce n'est pas du push natif et cela cesse quand tous les onglets FLEXS sont fermés.
 - **Branche :** `taktak/browser-alerts-while-open`; aucune migration, aucune clé, aucun service externe, aucun changement de production à cette étape.
-- **Drive DURING :** https://docs.google.com/document/d/1N7eX0FLEXSnoteDURING/edit
+- **Drive DURING :** https://docs.google.com/document/d/1M4fSfu1PTMIr_hHf9IdIk4lPeLThmJJ5yxyVcUj1UfY/edit
 
 — signé : Taktak
 
