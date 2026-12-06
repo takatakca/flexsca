@@ -14,6 +14,15 @@ I am sorry. On 2026-11-13 between about 01:45 and 03:10 EST I changed production
 4. **After**: write what was verified, what was not, and the exact next step, in the same three places (this file on `main`, `WORKLOG.md`, Drive).
 5. A feature branch or a chat message is **not** a trace. If it is not on `main` and in Drive, other agents cannot see it.
 
+## 2026-12-06 13:37 EST — reprise ChatGPT/Taktak (BEFORE)
+
+- **BEFORE — signé Taktak :** relu `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/TASK_QUEUE.md`, `docs/PROJECT_STATUS.md`, `docs/FLEXS_PRODUCT_ROADMAP.md`, `docs/FLEXS_RELEASE.md`, PR/Issues et dernières exécutions Actions; relu le maître Drive `00 — FICHIER MAÎTRE`, le dossier de coordination et la note horaire FLEXS de 17:55 UTC.
+- **État constaté :** main `dce8ed9`; aucune PR ni issue ouverte; CI 47681950619 verte; site noté live/contrôle live réussi; backend O10 toujours HTTP 403 avant SQL; Twilio O5 toujours 503; premier achat client encore absent par décision de Matt.
+- **Plan :** ne pas refaire le travail déjà livré; auditer les améliorations indépendantes, comparer un concurrent direct, n'appliquer aucun changement de production ni envoi externe sans preuve et autorisation.
+- **Drive :** note AVANT signée créée dans le dossier de coordination : https://docs.google.com/document/d/169U542OaMsOnOJVguP1RpiEex3mNwYNQ14iOwaSBPe4/edit
+
+— signé : Taktak
+
 ## État du 5 décembre 2026
 
 La [PR #59](https://github.com/takatakca/flexsca/pull/59) est fusionnée. Le site a passé la vérification en production. Les rappels fonctionnent par courriel lorsque l’application est fermée. Matt a retiré tout achat de crédits ou d’abonnement de la recette. Le premier achat revient aux clients. L’état des deux migrations et du webhook figure dans `docs/TASK_QUEUE.md` (O10).
