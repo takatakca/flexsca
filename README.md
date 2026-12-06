@@ -49,7 +49,7 @@ This repository was created with [Lovable](https://lovable.dev/projects/b24b4595
 
 ## Hosting and mobile apps
 
-The website deploys from the root `Dockerfile` (nginx) on Coolify: see [deployment runbook](docs/DEPLOYMENT.md). Android and iOS apps are packaged with Capacitor: see [mobile apps](docs/MOBILE_APPS.md).
+The website has two configured deployment paths (Coolify Dockerfile and an FTPS/Apache workflow); the authoritative origin is pending owner confirmation (O13). See [deployment runbook](docs/DEPLOYMENT.md). Android and iOS apps are packaged with Capacitor: see [mobile apps](docs/MOBILE_APPS.md).
 
 ## Agent continuation and operations
 
