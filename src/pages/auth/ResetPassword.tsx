@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
-import { customerReturnPath } from '@/lib/auth-navigation';
+import { signInReturnPath } from '@/lib/auth-navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Brand } from '@/components/fx/SiteHeader';
@@ -15,7 +15,7 @@ export default function ResetPassword() {
   const [saving,setSaving] = useState(false);
   const [complete,setComplete] = useState(false);
   const [error,setError] = useState('');
-  const next = customerReturnPath(new URLSearchParams(location.search).get('next'));
+  const next = signInReturnPath(new URLSearchParams(location.search).get('next'));
   const query = next ? `?next=${encodeURIComponent(next)}` : '';
   const submit = async (event:React.FormEvent) => {
     event.preventDefault();

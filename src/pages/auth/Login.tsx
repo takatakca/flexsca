@@ -1,6 +1,6 @@
 import { errorMessage } from "@/lib/errors";
 import LanguageSwitch from "@/components/fx/LanguageSwitch";
-import { callbackUrl, customerReturnPath } from "@/lib/auth-navigation";
+import { callbackUrl, signInReturnPath } from "@/lib/auth-navigation";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ export default function Login() {
       rememberSessionChoice(keepSignedIn);
       // An invited owner becomes an administrator on first sign-in; for everyone else this does nothing.
       await supabase.rpc("accept_admin_invite" as never).then(() => undefined, () => undefined);
-      navigate(customerReturnPath(new URLSearchParams(location.search).get("next")) ?? "/app/dashboard");
+      navigate(signInReturnPath(new URLSearchParams(location.search).get("next")) ?? "/app/dashboard");
     } catch (err: unknown) {
       toast.error(errorMessage(err, "Invalid credentials. Please try again."));
     } finally {

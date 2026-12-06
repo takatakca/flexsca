@@ -1,4 +1,4 @@
-import { customerReturnPath } from "@/lib/auth-navigation";
+import { signInReturnPath } from "@/lib/auth-navigation";
 import { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,6 +9,8 @@ export default function AuthCallback() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const next = signInReturnPath(new URLSearchParams(location.search).get("next"));
+    const retry = next ? `/auth/welcome?next=${encodeURIComponent(next)}` : "/auth/welcome";
     const handleCallback = async () => {
       try {
         const { data: { session }, error } = await supabase.auth.getSession();
@@ -18,7 +20,6 @@ export default function AuthCallback() {
         if (session) {
           // An invited owner becomes an administrator on first sign-in; for everyone else this does nothing.
           await supabase.rpc("accept_admin_invite" as never).then(() => undefined, () => undefined);
-          const next = customerReturnPath(new URLSearchParams(location.search).get("next"));
           if (next) { navigate(next, { replace: true }); return; }
           // Check if user has completed onboarding
           const { data: profile } = await supabase
@@ -33,11 +34,11 @@ export default function AuthCallback() {
             navigate("/onboarding", { replace: true });
           }
         } else {
-          navigate("/auth/welcome", { replace: true });
+          navigate(retry, { replace: true });
         }
       } catch (error) {
         console.error("Auth callback error:", error);
-        navigate("/auth/welcome", { replace: true });
+        navigate(retry, { replace: true });
       }
     };
 
