@@ -2,6 +2,16 @@
 
 Last reviewed: 2026-12-06. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
 
+## Production audit — December 6, 2026
+
+Read-only inspection of ALKAO confirms 75 migrations applied and two approved migrations pending: `20261206001000` and `20261206002000`. Eleven Edge Functions are ACTIVE; `stripe-webhook` remains v9 and does not contain the new `reconcile_credit_reversal` path. The two cron jobs for reminders and email retries are active every five minutes. Read-only aggregate count: zero credit purchases and zero purchase/reversal postings.
+
+The GitHub backend deployment [47590992117](https://github.com/takatakca/flexsca/actions/runs/47590992117) stopped before SQL with HTTP 403. Although the Supabase connector can read ALKAO, the available tools do not expose the Management API backup listing required by the deployment gate, so a recent completed backup/PITR point could not be verified. No migrations or webhook were deployed.
+
+Twilio inbound call function is ACTIVE v1 but its source returns 503 `Not configured` without the Twilio auth token and from-number. O5 remains owner-blocked.
+
+Supabase Advisors still report three SECURITY DEFINER views as critical. Their definitions and privileges were inspected; they are deliberately restricted projections, read-only to anon/authenticated, and `leads_safe` is not selectable by anon. The findings are documented as an intentional design with residual review, not reported as a clean advisor result. See [production audit](PRODUCTION_AUDIT_2026-12-06.md).
+
 ## Competitive review — December 6, 2026
 
 One direct competitor was reviewed: [Bark.com Canada](https://www.bark.com/en/ca/how-it-works/sellers/). Its public pages document live matching leads, a professional mobile app, direct phone/email contact, and customer comparison of profiles, reviews and websites. FLEXS already has quote comparison, verified relationship reviews, Quebec business listings, agreements and completion/report flows. The main verified gap is opt-in device push for new matching leads and important updates; the FLEXS UI and release docs explicitly say device push is not enabled. The evidence-based comparison and implementation scope are in [COMPETITOR_BARK_REVIEW.md](COMPETITOR_BARK_REVIEW.md).
