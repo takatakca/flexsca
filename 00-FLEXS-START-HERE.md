@@ -38,6 +38,20 @@ I am sorry. On 2026-11-13 between about 01:45 and 03:10 EST I changed production
 
 — signé : Taktak
 
+## 2026-12-06 14:15 EST — APRÈS (signé Taktak)
+
+- **PR #62 fusionnée :** `e28338c74b99e36a17fe8d347d47af58ec919238`. Alertes navigateur génériques opt-in, par compte, sans données client; permission sur clic; français/anglais; désactivation. Pas de push natif et ne fonctionne pas lorsque tous les onglets sont fermés.
+- **CI PR #62 :** réussite complète — typecheck, lint, npm test, build, navigateur, CSP, navigateur construit, Python readiness et Deno.
+- **Déploiement frontend :** [47689690503](https://github.com/takatakca/flexsca/actions/runs/47689690503) réussi. Upload FTPS terminé; contrôle immédiat : `https://flexs.ca/` et `/services/plumbing` répondent 200.
+- **Contrôle live complet :** [47689871244](https://github.com/takatakca/flexsca/actions/runs/47689871244) réussi. Pages publiques, pages d'authentification, retour aux rappels, CSP, en-têtes, 404, fichiers cachés, SEO EN/FR, répertoire (20 plombiers à Laval), assistant de demande : OK.
+- **Aucune modification backend**, aucune clé modifiée, aucun achat, courriel, SMS ou appel envoyé.
+- **Blocages propriétaires toujours ouverts :** O10 (jeton Supabase et sauvegarde/PITR), O5 (Twilio/MIMT), O2 (premier achat client), O6 (juridique), O7 (stores/appareils), O11 (flex.ca), O12 (VAPID/native push), O13 (origine Coolify vs FTPS).
+- **Important :** le site passe en production, mais le projet n'est pas certifié 100 % tant que les fonctions backend, la téléphonie et les éléments propriétaires ne sont pas prouvés.
+
+Drive APRÈS : https://docs.google.com/document/d/1Wb3gLggJ3AsmjkF_pHIYSzhRNlQ6DGYUrUaMmbdie_I/edit
+
+— signé : Taktak
+
 ## État du 5 décembre 2026
 
 La [PR #59](https://github.com/takatakca/flexsca/pull/59) est fusionnée. Le site a passé la vérification en production. Les rappels fonctionnent par courriel lorsque l’application est fermée. Matt a retiré tout achat de crédits ou d’abonnement de la recette. Le premier achat revient aux clients. L’état des deux migrations et du webhook figure dans `docs/TASK_QUEUE.md` (O10).
