@@ -1,5 +1,7 @@
 # Work log
 
+2026-12-05 | Codex / TAKATAK | main → PR #60 / e283819 | AFTER, production | Connexion depuis le courriel de rappel corrigée. 191 tests applicatifs réussis. Déploiement Web 47592098299 réussi et parcours public 47592265149 vert, y compris /app/reminders → connexion avec retour conservé. | Aucun achat ni abonnement. O10 reste ouvert pour les deux migrations et le webhook de la PR #59.
+
 2026-12-05 | Codex / TAKATAK | PR #60 | DURING | Retour aux rappels conservé après connexion par mot de passe, courriel et récupération. Test ciblé 17/17 vert. La CI inclut le parcours navigateur et le contrôle public de la destination. | Vérifier le résultat et la publication Web.
 
 2026-12-05 | Codex / TAKATAK | retour depuis un rappel | BEFORE | Le lien du courriel ouvre /app/reminders, mais la connexion écarte cette destination et renvoie au tableau de bord. | Corriger le retour exact après connexion et ajouter une vérification publique sans achat.
