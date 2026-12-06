@@ -277,8 +277,14 @@ try {
   assert.equal(submitted.p_customer_name,'Modal Customer');
   assert.equal(submitted.p_customer_email,'modal@example.test');
   console.log('PASS service-page intake collects required customer details, including categories without questions');
+  await page.goto('http://127.0.0.1:4173/app/reminders');
+  await page.waitForURL('**/auth/login?next=%2Fapp%2Freminders');
+  await page.getByLabel('Password', { exact: true }).waitFor();
   const claims = Buffer.from(JSON.stringify({sub:userId,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url');
   await page.evaluate(({userId,claims})=>localStorage.setItem('sb-ysghtkallwuoodwqgkjm-auth-token',JSON.stringify({access_token:`header.${claims}.signature`,refresh_token:'ui-fixture',token_type:'bearer',expires_at:Math.floor(Date.now()/1000)+3600,expires_in:3600,user:{id:userId,email:'customer@example.test',app_metadata:{},user_metadata:{},aud:'authenticated',created_at:new Date().toISOString()}})),{userId,claims});
+  await page.goto('http://127.0.0.1:4173/auth/callback?next=%2Fapp%2Freminders');
+  await page.waitForURL('**/app/reminders');
+  console.log('PASS reminder email sign-in and authenticated return');
   await page.goto('http://127.0.0.1:4173/app/leads');
   await page.getByText('21 Matching leads',{exact:true}).waitFor();
   const nextSearch=page.waitForResponse(r=>r.url().endsWith('/rpc/search_marketplace_leads') && r.request().postDataJSON().p_page===1);

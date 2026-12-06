@@ -1,8 +1,8 @@
 import { errorMessage } from "@/lib/errors";
 import LanguageSwitch from "@/components/fx/LanguageSwitch";
-import { callbackUrl, customerReturnPath } from "@/lib/auth-navigation";
+import { callbackUrl, signInReturnPath } from "@/lib/auth-navigation";
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,7 +21,7 @@ export default function Welcome() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // A customer sent here from "My requests" or support is not shown the professionals' introduction.
-  const next = customerReturnPath(new URLSearchParams(location.search).get("next"));
+  const next = signInReturnPath(new URLSearchParams(location.search).get("next"));
   const forCustomer = !!next && !next.endsWith("/claim");
   const [slide, setSlide] = useState(forCustomer ? SLIDES.length : 0);
   const navigate = useNavigate();
@@ -51,6 +51,10 @@ export default function Welcome() {
       setLoading(false);
     }
   };
+
+  if (next === "/app/reminders") {
+    return <Navigate to={`/auth/login?next=${encodeURIComponent(next)}`} replace />;
+  }
 
   if (slide < SLIDES.length) {
     const current = SLIDES[slide];

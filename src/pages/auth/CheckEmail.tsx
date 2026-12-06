@@ -1,5 +1,5 @@
 import { errorMessage } from "@/lib/errors";
-import { callbackUrl, customerReturnPath } from "@/lib/auth-navigation";
+import { callbackUrl, signInReturnPath } from "@/lib/auth-navigation";
 import { useState } from "react";
 import { useLocation, useNavigate, Navigate } from "react-router-dom";
 import { ArrowLeft, Send } from "lucide-react";
@@ -60,7 +60,7 @@ export default function CheckEmail() {
           throw error;
         }
       } else {
-        navigate(customerReturnPath(new URLSearchParams(location.search).get("next")) ?? "/app/dashboard");
+        navigate(signInReturnPath(new URLSearchParams(location.search).get("next")) ?? "/app/dashboard");
       }
     } catch (error: unknown) {
       toast.error(errorMessage(error, "Login failed"));

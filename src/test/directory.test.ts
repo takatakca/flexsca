@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { cleanTerm, sourceInfo, SOURCES } from "@/lib/directory";
-import { customerReturnPath } from "@/lib/auth-navigation";
+import { signInReturnPath } from "@/lib/auth-navigation";
 
 const migration = readFileSync("supabase/migrations/20261118120000_business_directory.sql", "utf8");
 const importer = readFileSync("scripts/build_rbq_directory.py", "utf8");
@@ -19,9 +19,9 @@ describe("business directory", () => {
   });
 
   it("only returns to a claim page with a well-formed slug", () => {
-    expect(customerReturnPath("/business/plomberie-mc-montreal-123/claim")).toBe("/business/plomberie-mc-montreal-123/claim");
-    expect(customerReturnPath("/business/../app/admin/claim")).toBeNull();
-    expect(customerReturnPath("//evil.example/business/abc/claim")).toBeNull();
+    expect(signInReturnPath("/business/plomberie-mc-montreal-123/claim")).toBe("/business/plomberie-mc-montreal-123/claim");
+    expect(signInReturnPath("/business/../app/admin/claim")).toBeNull();
+    expect(signInReturnPath("//evil.example/business/abc/claim")).toBeNull();
   });
 
   it("keeps no contact column on listings and no client access to ownership proofs", () => {

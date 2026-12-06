@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Brand } from '@/components/fx/SiteHeader';
 import { Input } from '@/components/ui/input';
-import { customerReturnPath } from '@/lib/auth-navigation';
+import { signInReturnPath } from '@/lib/auth-navigation';
 
 export default function ForgotPassword() {
   const location = useLocation();
@@ -14,7 +14,7 @@ export default function ForgotPassword() {
   const [sending,setSending] = useState(false);
   const [sent,setSent] = useState(false);
   const [error,setError] = useState('');
-  const next = customerReturnPath(new URLSearchParams(location.search).get('next'));
+  const next = signInReturnPath(new URLSearchParams(location.search).get('next'));
   const loginPath = `/auth/login${next ? `?next=${encodeURIComponent(next)}` : ''}`;
   const submit = async (event:React.FormEvent) => {
     event.preventDefault();

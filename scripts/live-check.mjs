@@ -38,6 +38,19 @@ for (const route of ['/my-requests', '/app/leads', '/app/admin']) {
   await page.close();
 }
 
+// An emailed reminder opened in a signed-out browser keeps its destination at login.
+const reminderPage = await context.newPage();
+try {
+  await reminderPage.goto(base + '/app/reminders', { waitUntil: 'domcontentloaded' });
+  await reminderPage.waitForURL(url => url.pathname === '/auth/login' && url.searchParams.get('next') === '/app/reminders');
+  await reminderPage.getByLabel('Password', { exact: true }).waitFor();
+  console.log('OK   reminder email opens sign-in and keeps the return to reminders');
+} catch {
+  fail('reminder email', 'the sign-in form or return to reminders is missing');
+} finally {
+  await reminderPage.close();
+}
+
 // 3. The host itself: security headers present, a missing build file is a real 404, hidden files are not served.
 try {
   const home = await context.request.get(base + '/', { maxRedirects: 3 });
