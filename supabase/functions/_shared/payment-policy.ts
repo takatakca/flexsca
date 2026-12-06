@@ -31,3 +31,26 @@ export function verifiedCreditPayment(session: CheckoutPayment) {
     || session.amount_total !== pkg.amountCents || session.currency !== 'cad') return null;
   return { userId, credits: pkg.credits, amountCents: pkg.amountCents, currency: 'cad' };
 }
+
+interface ReversalCheckout {
+  id: string;
+  metadata: Record<string, string> | null;
+  client_reference_id: string | null;
+}
+
+/** Resolve through Stripe only if fulfillment has not yet associated the intent locally. */
+export async function reconcileReversal(
+  apply: (sessionId: string | null) => Promise<boolean>,
+  findCheckout: () => Promise<ReversalCheckout | null>,
+): Promise<void> {
+  if (await apply(null)) return;
+  const session = await findCheckout();
+  if (!session || await apply(session.id)) return;
+  const metadata = session.metadata;
+  // Older FLEXS sessions predate the explicit product tag.
+  const legacyCredits = session.client_reference_id && session.client_reference_id === metadata?.user_id
+    && Object.prototype.hasOwnProperty.call(CREDIT_PACKAGES, metadata.package_id) && /^\d+$/.test(metadata.credits ?? '');
+  if (metadata?.flexs_product === 'credits' || legacyCredits) {
+    throw new Error('FLEXS checkout awaiting reconciliation');
+  }
+}

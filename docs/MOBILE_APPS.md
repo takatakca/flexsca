@@ -40,7 +40,7 @@ Run `npm run mobile:sync` after every website change before building a store pac
 6. **Store listing:** privacy policy URL, support URL, screenshots, data-safety / privacy-nutrition answers (account email, name, phone, messages, uploaded documents, purchase history).
 7. **Account deletion:** done on 2026-11-13 (Settings › Account details › Delete my account). In Play Console's data-safety form, give `https://flexs.ca/help/privacy` as the account-deletion web link.
 8. **Apple payment review risk:** credits are bought with Stripe. Apple normally requires In-App Purchase for digital goods used in the app; lead-marketplace credits are often accepted as payment for a real-world business service, but this is Apple's decision at review. If rejected, either sell credits on the website only (hide the buy buttons when `isNativeApp()` is true on iOS) or add In-App Purchase.
-9. **Push notifications** are not implemented. Notifications currently appear only inside the app.
+9. **Push notifications** are not implemented. Due follow-ups generate an in-app notification on the database schedule, including while the app is closed. Email is delivered separately when enabled.
 
 ## Build status — 2026-11-13
 
@@ -125,7 +125,7 @@ Not done yet: cloud sessions cannot run a phone or an emulator. Do it once on th
 | 6 | Sign in with a password, close the app completely, reopen | Still signed in |
 | 7 | Android back button on a sub-page, on a dialog, on the home page | Goes back; closes the dialog; leaves the app |
 | 8 | Professional: open Leads, open one lead | List scoped to the pro's services; contact details hidden before unlocking |
-| 9 | Professional: buy the smallest credit pack (needs Stripe keys, O2) | Stripe opens in the browser; after payment the balance is higher back in the app |
+| 9 | Professional: open Credits and billing to inspect the available packages | Credit balance, CAD prices and history render; exercise checkout navigation in the automated fixture |
 | 10 | Professional: unlock the lead, send a quote and a message | Balance drops by the lead's price; customer sees quote and message |
 | 11 | Customer: reply, attach a photo from the gallery and one from the camera | Both upload and open |
 | 12 | Professional: upload a document under Profile | Upload completes; file listed |

@@ -17,7 +17,9 @@ OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FL
 # Migrations the owner approved for release, by version. Anything else pending stops the deployment.
 APPROVED_MIGRATIONS = {'20261010090000', '20261014194000', '20261015093000', '20261016190000', '20261113080000', '20261113090000', '20261113100000',
                        # 2026-12-01, pull request 51: account phone and call codes, reports, agreements. Dry-run on the live database the same day.
-                       '20261201010000', '20261201020000', '20261201030000'}
+                       '20261201010000', '20261201020000', '20261201030000',
+                       # Credit ledger links and notification receipts. Reviewed with this release.
+                       '20261206001000', '20261206002000'}
 
 class ReadinessError(Exception):
     pass
@@ -128,8 +130,11 @@ def main():
           to_regprocedure('public.search_marketplace_leads(jsonb,integer,integer)') IS NOT NULL AS search,
           NOT has_table_privilege('authenticated','public.takatak_attribution_outbox','SELECT') AS outbox_private,
           NOT has_function_privilege('authenticated','public.fulfill_credit_purchase(uuid,text,text,integer,integer,text)','EXECUTE') AS payment_private,
+          (has_function_privilege('service_role','public.reconcile_credit_reversal(text,text,text)','EXECUTE')
+           AND NOT has_function_privilege('authenticated','public.reconcile_credit_reversal(text,text,text)','EXECUTE')
+           AND NOT has_function_privilege('anon','public.reconcile_credit_reversal(text,text,text)','EXECUTE')) AS reversal_service_only,
           NOT has_function_privilege('anon','public.admin_attribution_health()','EXECUTE') AS health_private""")
-        if not isinstance(checks, list) or len(checks) != 1 or set(checks[0]) != {'integration_health','integration_retry','support','search','outbox_private','payment_private','health_private'} or not all(value is True for value in checks[0].values()):
+        if not isinstance(checks, list) or len(checks) != 1 or set(checks[0]) != {'integration_health','integration_retry','support','search','outbox_private','payment_private','reversal_service_only','health_private'} or not all(value is True for value in checks[0].values()):
             raise ReadinessError('Remote RPC or privilege checks failed. Keep the current frontend until resolved.')
         print('Critical RPCs and privilege boundaries verified. Real Auth, Stripe, worker scheduling, and TakaTak delivery still require staging checks.')
     else:

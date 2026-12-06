@@ -15,7 +15,7 @@ Last reviewed: 2026-11-30. Repository: [takatakca/flexsca](https://github.com/ta
 **Not proven yet**
 
 - That an email reaches the inbox (the owner has to look).
-- One real credit purchase (needs a signed-in professional and a card).
+- First customer sale: observe and reconcile a customer-initiated transaction after launch. All operator validation is free of purchases and subscriptions.
 - Calls: Twilio keys not entered; the feature stays hidden.
 - Android app on a real phone; iOS has never been compiled (needs a Mac). Store accounts do not exist yet.
 - French text and legal pages have not been read by a native editor or a lawyer.

@@ -78,8 +78,10 @@ Deno.serve(async (req: Request) => {
         },
       ],
       client_reference_id: userId,
+      payment_intent_data: { metadata: { flexs_product: "credits" } },
       expires_at: Math.floor(Date.now() / 1000) + 1800,
       metadata: {
+        flexs_product: "credits",
         user_id: userId,
         credits: String(pkg.credits),
         package_id: packageId,

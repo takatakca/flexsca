@@ -14,7 +14,8 @@ Stripe account connected: **takatak.ca**, live mode. It has no FLEXS webhook yet
    - URL: `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/stripe-webhook`
    - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`, `charge.dispute.created`
 4. Open the new endpoint, reveal its **signing secret**, and add it in Supabase as `STRIPE_WEBHOOK_SECRET`.
-5. Test: sign in on flexs.ca as a professional, open **Credits and billing**, buy the smallest pack, and check that the balance goes up.
+5. Validate the signed webhook with the offline Stripe fixtures. In production verify that an unsigned request is refused and that the release migrations and service-role permissions are present. Matt has excluded operator purchases and subscriptions from all release checks.
+6. After the first independent customer sale, use the existing successful live Stripe session, PaymentIntent, amount in cents, currency and credit quantity from session metadata with the read-only psql script `scripts/first-credit-receipt.sql`. Supply `checkout_session`, `payment_intent`, `amount_cents`, `currency` and `credits`. Keep customer and payment identifiers private. This observation is independent of release approval.
 
 Note: the Stripe account has a second webhook whose address is a Coolify settings page (`coolify.takatak.ca/project/…/environment-variables`). It cannot work and looks like a paste mistake; delete it.
 

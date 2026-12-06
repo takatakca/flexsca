@@ -60,7 +60,7 @@ describe("business directory", () => {
 
 describe("payment hardening", () => {
   const sql = readFileSync("supabase/migrations/20261118130000_payment_and_upload_hardening.sql", "utf8");
-  const webhook = readFileSync("supabase/functions/stripe-webhook/index.ts", "utf8");
+  const webhook = readFileSync("supabase/functions/stripe-webhook/handler.ts", "utf8");
   const checkout = readFileSync("supabase/functions/create-checkout-session/index.ts", "utf8");
   it("reverses credits on refund and dispute, service role only", () => {
     expect(webhook).toMatch(/charge\.refunded/); expect(webhook).toMatch(/charge\.dispute\.created/);
