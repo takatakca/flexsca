@@ -107,6 +107,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+- 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 22:55 UTC: nothing changed since 21:55 (no open PR; main CI green on cdf34e3; live check passes; live build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 21:55 UTC: nothing changed since 20:55 (no open PR; main CI green on 9c90ab0; live check passes; live build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 20:55 UTC: nothing changed since 19:55 (no open PR; main CI green on d71bef9; live check passes; live build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 19:55 UTC: new since 18:55 = more TAKATAK MARKETING commits on main (browser alerts delivered, handoff, deploy paths; up to 8acdd53), PR #61 closed (not merged, work landed via its commits), no open PR; main CI green on 8acdd53 (Marketplace checks + Live site check success); live build changed to index-BuKnDbyb.js; live check passes; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403
