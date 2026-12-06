@@ -78,6 +78,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+- 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 18:55 UTC: new since 17:55 = TAKATAK MARKETING docs commits on main (Bark review, push priority; docs only, up to a2acc41) and its open PR #61 (browser alerts, not mine, not touched); main CI validate in progress on a2acc41; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 17:55 UTC: nothing changed since 16:55 (no open PR; main CI green on 70534ee; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 16:55 UTC: nothing changed since 15:55 (no open PR; main CI green on b0deca2; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 15:55 UTC: nothing changed since 14:55 (no open PR; main CI green on d27ec00; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
