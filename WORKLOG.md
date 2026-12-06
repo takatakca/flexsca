@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 19:55 UTC: new since 18:55 = more TAKATAK MARKETING commits on main (browser alerts delivered, handoff, deploy paths; up to 8acdd53), PR #61 closed (not merged, work landed via its commits), no open PR; main CI green on 8acdd53 (Marketplace checks + Live site check success); live build changed to index-BuKnDbyb.js; live check passes; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403
 - 2026-12-06 | Taktak (ChatGPT) | main | done | PR #62 merged as e28338c; CI green; FTPS website deploy 47689690503 succeeded; live check 47689871244 passed all public routes, auth gates, security headers, 404, SEO, directory and request wizard. No email/SMS/call/purchase. | Owner: O10 backend/PITR, O5 Twilio, O2 customer sale, O6/O7, O11/O12/O13
 - 2026-12-06 | Taktak (ChatGPT) | PR #61 closed → PR #62 merged | done | PR #61 fermée sans fusion pour éviter les conflits d'horodatage; mêmes cinq fichiers recréés sur main courant, PR #62 fusionnée et contrôle live complet réussi | Owner: O10/O5/O2/O6/O7/O11/O12/O13
 - 2026-12-06 | Taktak (ChatGPT) | main / PR #62 | done | Bark review, ALKAO read-only audit and generic browser alerts shipped; CI and full live check passed; no external sends | Owner blockers remain O10/O5/O2/O6/O7/O11/O12/O13
