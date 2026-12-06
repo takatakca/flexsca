@@ -13,7 +13,9 @@
 - Customers describe a need through a guided questionnaire; Bark matches requests to suitable professionals. [Bark help centre](https://help.bark.com/hc/en-us/articles/13342669635484-What-is-Bark-and-how-does-it-work)
 - Customers can compare professional profiles, reviews and websites before choosing. [Bark customer flow](https://www.bark.com/en/ca/how-it-works/)
 - Professionals receive matching leads, described as hot/live when placed, and can contact customers by phone or email after paying to make an introduction. [Bark for Pros](https://www.bark.com/en/ca/how-it-works/sellers/)
-- Bark lists mobile apps for customers and professionals. The Canadian App Store listing describes receiving requests, writing a tailored introduction and calling customers from the professional app. [Bark for Professionals — App Store](https://apps.apple.com/ca/app/bark-for-professionals/id1206370169)
+- Bark lists mobile apps for customers and professionals. Its Canadian App Store listing says the free app (with in-app purchases) receives customer requests wherever the professional is, and supports tailored introductions and direct calls from the phone. [Bark for Professionals — App Store](https://apps.apple.com/ca/app/bark-for-professionals/id1206370169)
+- Bark's customer flow explicitly includes comparing profiles, reviews and websites, and its request flow displays SMS phone-number verification. [Bark customer flow](https://www.bark.com/en/ca/how-it-works/)
+- Bark's Canadian pricing page says professionals see the credit cost upfront, follow-up messages are free, and it advertises a first-credit-pack credit-return guarantee if no business is won. That guarantee is a competitor marketing offer, not a feature to copy without a separate fraud/unit-economics decision. [Bark Canada pricing](https://www.bark.com/en/ca/sellers/pricing/)
 - Bark's model uses credits for introductions and advertises no commission on the professional's won job. [Bark Canada pricing](https://www.bark.com/en/ca/sellers/pricing/)
 
 ## FLEXS capabilities already present
@@ -34,7 +36,7 @@ Sources in the repository: [FLEXS release scope](FLEXS_RELEASE.md), [mobile app 
 ## Gaps worth closing
 
 1. **Push alerts for new matching leads and important account updates.** FLEXS currently has in-app notices and SMTP email; its own UI states that device push is not enabled. Bark offers a professional mobile app and immediate lead alerts. This is the clearest competitive gap.
-2. **Customer phone verification at request intake.** FLEXS has account-phone confirmation and call protection code, but the real SMS/call path is still disabled pending the owner's Twilio/MIMT secrets. Do not describe a supplied phone as verified.
+2. **Customer phone verification at request intake.** Bark's public request flow shows SMS verification. FLEXS has account-phone confirmation and call protection code, but the real SMS/call path is still disabled pending the owner's Twilio/MIMT secrets. Do not describe a supplied phone as verified.
 3. **True distance/radius matching.** FLEXS currently uses city/province matching; don't imply radius or drive-time precision.
 
 ## Selected add-on: consent-based push notifications
