@@ -1,3 +1,5 @@
+import { getLanguage } from "@/lib/i18n";
+
 const preferenceKey = (userId: string) => `flexs.browser-alerts.${userId}`;
 const preferenceChangedEvent = "flexs-browser-alerts-changed";
 
@@ -66,8 +68,9 @@ export function notifyBrowserUnreadIncrease(userId: string, previousCount: numbe
   )) return false;
 
   try {
-    const notification = new Notification("New FLEXS update", {
-      body: "Open FLEXS to view your latest update.",
+    const french = getLanguage() === "fr";
+    const notification = new Notification(french ? "Nouvelle mise à jour FLEXS" : "New FLEXS update", {
+      body: french ? "Ouvrez FLEXS pour consulter votre nouvelle notification." : "Open FLEXS to view your latest update.",
       icon: "/icons/icon-192.png",
       tag: "flexs-unread-update",
     });
