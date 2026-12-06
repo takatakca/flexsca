@@ -41,6 +41,7 @@ Private customer attachment code has been added (2026-10-16), but is not yet pro
 6. Implement professional verification operations, customer dispute handling, and account/data lifecycle workflows with recorded decisions.
 7. Add subscriptions only with defined entitlements, cancellation behavior, signed billing events, and migration coverage.
 8. Add privacy-conscious conversion measurement, operational alerts, query/worker monitoring, and load tests using representative data.
+9. Close the verified Bark gap with consent-based Web/PWA push notifications for new matching leads, messages and due reminders. Use generic payloads, safe deep links, per-event preferences, idempotent delivery and device revocation. Keep SMTP and in-app notices as fallbacks. Native Capacitor push follows only after the owner's Apple/Google credentials and real-device verification. See [Bark competitive review](COMPETITOR_BARK_REVIEW.md).
 
 ## Live release prerequisites
 
