@@ -52,8 +52,12 @@ Implement one provider-light notification layer, not a new paid SaaS subscriptio
 
 **Release gates:** backend workflow O10 must be repaired first (the current deployment identity receives HTTP 403 before SQL); push delivery must be added to the existing consent/notification preference model; VAPID private material belongs only in Supabase function secrets, never Git or chat. Native push additionally depends on O7 (store accounts, signing and device verification). No paid provider is required for Web Push itself.
 
+## Interim delivery — December 6, 2026
+
+PR #62 is merged as `e28338c`. FLEXS now offers generic, opt-in browser alerts while the professional workspace remains open in a background tab. Permission is requested only after a click, consent is stored per account on that device, the payload contains no customer details, the alert is localized in French/English, and the preference can be revoked. The feature does **not** work when all FLEXS tabs are closed and is not Web Push or native push.
+
 ## Decision
 
-Do not ship a fake "push enabled" switch or send a notification from a browser tab and call it native push. The useful competitive improvement is the complete opt-in PWA/native push path above. It is now tracked as A8/O12 in the task queue; implementation and production activation remain blocked by the named backend/credential gates. All independent FLEXS features remain available while those gates are resolved.
+Do not ship a fake "push enabled" switch or call a foreground browser alert native push. The full competitive improvement remains the complete opt-in PWA/native push path above, tracked as A8/O12; backend deployment, VAPID configuration and device verification are still required. All independent FLEXS features remain available while those gates are resolved.
 
 — Signed: Taktak
