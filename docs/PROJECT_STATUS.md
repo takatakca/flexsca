@@ -1,6 +1,12 @@
 # FLEXS project status
 
-Last reviewed: 2026-12-05. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
+Last reviewed: 2026-12-06. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
+
+## Competitive review — December 6, 2026
+
+One direct competitor was reviewed: [Bark.com Canada](https://www.bark.com/en/ca/how-it-works/sellers/). Its public pages document live matching leads, a professional mobile app, direct phone/email contact, and customer comparison of profiles, reviews and websites. FLEXS already has quote comparison, verified relationship reviews, Quebec business listings, agreements and completion/report flows. The main verified gap is opt-in device push for new matching leads and important updates; the FLEXS UI and release docs explicitly say device push is not enabled. The evidence-based comparison and implementation scope are in [COMPETITOR_BARK_REVIEW.md](COMPETITOR_BARK_REVIEW.md).
+
+A8 is now tracked for the Web/PWA push implementation; O12 tracks secure VAPID configuration after code and the backend deployment gate. No push service was activated and no notification was sent in this review.
 
 ## Release verification — December 5, 2026
 
