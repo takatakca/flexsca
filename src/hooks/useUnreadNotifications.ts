@@ -1,14 +1,26 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { notifyBrowserUnreadIncrease } from '@/lib/browser-notifications';
+import { browserAlertsEnabled, notifyBrowserUnreadIncrease } from '@/lib/browser-notifications';
 
 export function useUnreadNotifications() {
   const {user}=useAuth();
+  const [alertsEnabled,setAlertsEnabled]=useState(()=>!!user?.id && browserAlertsEnabled(user.id));
+  useEffect(()=>{
+    if(!user?.id){setAlertsEnabled(false);return;}
+    const sync=()=>setAlertsEnabled(browserAlertsEnabled(user.id));
+    sync();
+    const onChange=(event:Event)=>{
+      const detail=(event as CustomEvent<{userId:string}>).detail;
+      if(detail?.userId===user.id)sync();
+    };
+    window.addEventListener('flexs-browser-alerts-changed',onChange);
+    return ()=>window.removeEventListener('flexs-browser-alerts-changed',onChange);
+  },[user?.id]);
   const previous = useRef<{userId:string;count:number}|null>(null);
   const query = useQuery({
-    queryKey:['unread-notifications',user?.id],enabled:!!user,refetchInterval:30000,
+    queryKey:['unread-notifications',user?.id],enabled:!!user,refetchInterval:30000,refetchIntervalInBackground:alertsEnabled,
     queryFn:async()=>{
       const collected=await supabase.rpc('collect_due_follow_ups');
       if(collected.error) throw new Error('Unable to refresh due follow-ups.');
