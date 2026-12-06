@@ -1,6 +1,6 @@
 # FLEXS task queue
 
-Updated 2026-12-05. One line per item, in order. **Owner** items need the owner's hands (a key, a setting, a decision); everything else can be picked up by any agent. Tick an item only when it is verified, and say how.
+Updated 2026-12-06. One line per item, in order. **Owner** items need the owner's hands (a key, a setting, a decision); everything else can be picked up by any agent. Tick an item only when it is verified, and say how.
 
 ## Waiting on the owner (nothing else blocks launch)
 
@@ -8,6 +8,7 @@ Updated 2026-12-05. One line per item, in order. **Owner** items need the owner'
 | --- | --- | --- |
 | O10 | Production backend workflow [47590992117](https://github.com/takatakca/flexsca/actions/runs/47590992117) received HTTP 403 for ALKAO before SQL. Replace the GitHub production secret `SUPABASE_ACCESS_TOKEN` with a token authorized for this project and rerun the failed job. PR #59 migrations `20261206001000` and `20261206002000` and the matching webhook await deployment. | Both migration versions and the webhook code verified in ALKAO |
 | O11 | Owner finding 5 Dec 02:15 (his own browser check): `https://flex.ca` shows a GoDaddy "Launching Soon" parking page; the live FLEXS site is `https://flexs.ca` (homepage, /guides with 12 guides and a guide article all render). The repo, Coolify and the Live site check only know `flexs.ca`. Claude cannot see who owns `flex.ca` or whether the parking is intended. If the owner owns `flex.ca` and wants it to open FLEXS, that is an owner step: DNS at GoDaddy (A/CNAME to the Coolify host, or a 301 forward to `https://flexs.ca`), plus the domain added in Coolify so TLS is issued. A 301 forward to `flexs.ca` is the simplest and keeps one address for search engines. If he does not own or want it, nothing to do. | Owner: decide, then DNS at GoDaddy |
+| O12 | Push delivery: after A8 is implemented and O10 is cleared, place the Web Push VAPID private key only in ALKAO Edge Function secrets and the public key in the frontend build configuration. No key in Git or chat; no paid provider or subscription. | Web/PWA push delivered to an opted-in device, revoked after opt-out, and verified with an actual device. Native push additionally follows O7. |
 | O5 | Twilio / MIMT: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | One real call connects a professional and a customer |
 | O6 | Read the French text once; lawyer review of the legal pages (English and French); final wording of the professionals' terms | Owner's written OK |
 | O7 | Apple and Google developer accounts; a Mac for the iOS build; run the phone checklist in `docs/MOBILE_APPS.md` on the test APK | Store listings created; checklist result in `WORKLOG.md` |
@@ -23,6 +24,7 @@ O2 is a read-only observation after the first independent customer purchase. Mat
 | --- | --- | --- |
 | A6 | Service guides at `/guides`: fourteen articles live (PR #55, #56, #58 merged, verified live 5 Dec) | Owner reads the French and the points of law (with O6) and merges |
 | A7 | Desktop wizard frames between 19:828 and 24:5974 | **DONE 2026-12-05:** 14 middle nodes found through the Figma connector and compared (table in `docs/FIGMA_PARITY.md`); one fix (consent line on the name step) |
+| A8 | Competitive add-on from [Bark review](COMPETITOR_BARK_REVIEW.md): consent-based Web/PWA push alerts for new matching leads, messages and due reminders; generic payloads, deep links, per-event preferences, idempotent delivery and revoke. Native Capacitor adapters after owner store credentials. | Code + CI green; production backend deployed after O10; push verified on an opted-in device and confirmed disabled after revocation. No customer data in payloads. |
 
 ## Done and verified (most recent first)
 
