@@ -1,5 +1,23 @@
 # FLEXS agent handoff
 
+## 2026-12-06 finalization handoff — current verified state
+
+Signed: Taktak. Read `00-FLEXS-START-HERE.md`, `WORKLOG.md`, `TASK_QUEUE.md`, `PROJECT_STATUS.md`, `PRODUCTION_AUDIT_2026-12-06.md`, and `COMPETITOR_BARK_REVIEW.md` before further work.
+
+- PR #62 merged as `e28338c`: optional generic browser alerts for professionals while FLEXS remains open in a background tab. Explicit permission, per-account preference, generic payload, French/English and revocation. This is not Web Push/native push.
+- Frontend deploy run [47689690503](https://github.com/takatakca/flexsca/actions/runs/47689690503) succeeded; full live check [47689871244](https://github.com/takatakca/flexsca/actions/runs/47689871244) succeeded.
+- Bark.com Canada review: `docs/COMPETITOR_BARK_REVIEW.md`; full Web/PWA/native push remains A8/O12; Bark Enquiries is a second-wave opportunity.
+- ALKAO is healthy, 75 migrations applied; migrations `20261206001000` and `20261206002000` remain pending; Stripe webhook v9 still uses old reversal logic. Do not deploy without the recent backup/PITR gate and an authorized O10 token.
+- Twilio inbound function v1 is active but returns 503 until O5 secrets are configured. No SMS/call sent; zero purchases; first sale must be an independent customer.
+- Three SECURITY DEFINER views flagged by Supabase Advisors were inspected as intentionally limited public projections; the advisor findings remain present and are not claimed as cleared.
+- O13: hosting source-of-truth is ambiguous. Owner notes say Coolify; GitHub Actions has an active FTPS/Apache upload path. Do not remove either path or change DNS until Matt confirms.
+- Remaining owner items: O10, O5, O2, O6, O7, O11, O12, O13. The project is not 100% certified while these remain open.
+
+No purchases, subscriptions, Stripe key changes, emails, SMS or calls were made in this handoff.
+
+— Taktak
+
+
 Updated: 2026-10-16. Resume from [`AGENTS.md`](../AGENTS.md), [`TASK_QUEUE.md`](TASK_QUEUE.md), and this file before changing code.
 
 ## 2026-11-13 handoff (part 2) — Android build, account deletion, AI drafting, screen audit
