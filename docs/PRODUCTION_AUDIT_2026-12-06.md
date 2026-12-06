@@ -3,6 +3,13 @@
 **Signed:** Taktak  
 **Scope:** read-only production inspection of ALKAO and the FLEXS GitHub release state. No schema, function, secret, Stripe, email, phone or customer data was changed.
 
+
+## Website release — 2026-12-06
+
+PR #62 merged as `e28338c`. The website deployment [47689690503](https://github.com/takatakca/flexsca/actions/runs/47689690503) succeeded, including the configured FTPS upload and HTTP 200 checks for the homepage and `/services/plumbing`. The full [Live site check 47689871244](https://github.com/takatakca/flexsca/actions/runs/47689871244) also passed public routes, authentication gates, reminder return, security headers/CSP, real 404s/hidden files, English/French SEO, directory and request wizard.
+
+The current documentation has a hosting ambiguity: owner notes say Coolify, while the GitHub FTPS deployment is also configured and succeeded. The available evidence does not prove which origin DNS serves. O13 records the owner decision; no DNS, host credentials or deployment paths were changed.
+
 ## Backend identity and health
 
 - Supabase project **ALKAO**, ref `ysghtkallwuoodwqgkjm`, region `ca-central-1`, PostgreSQL `17.11.0.003`.
@@ -49,7 +56,7 @@ The advisor also reports warning-level SECURITY DEFINER RPCs and RLS/performance
 
 ## Competitor follow-up
 
-The one direct competitor review is in [COMPETITOR_BARK_REVIEW.md](COMPETITOR_BARK_REVIEW.md). The immediate independent addition is the opt-in generic browser alert feature in PR #61; it is not native push. Full PWA/native push remains A8/O12, and Bark's availability-led direct Enquiries beta is a later opportunity requiring scheduling and live phone integration.
+The one direct competitor review is in [COMPETITOR_BARK_REVIEW.md](COMPETITOR_BARK_REVIEW.md). The immediate independent addition is the opt-in generic browser alert feature in PR #62; it is deployed, but it is not native push. Full PWA/native push remains A8/O12, and Bark's availability-led direct Enquiries beta is a later opportunity requiring scheduling and live phone integration.
 
 ## Next exact steps
 
