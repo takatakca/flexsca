@@ -65,17 +65,17 @@ To switch it on, after the migration `20261201010000_account_phone_and_call_code
 2. In Twilio, open the number and set **A call comes in** to `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/lead-call-inbound` (HTTP POST).
 3. Test with two real phones: confirm a phone in Account settings, press **Call through FLEXS**, then call the FLEXS number from each side and enter the code. Try once from a third phone: it must be refused.
 
-## 6. Hosting: one setting in Coolify
+## 6. Hosting: confirm the authoritative origin (owner item O13)
 
-Since 2026-11-26 flexs.ca is served by Coolify (nginx) and updates by itself a few minutes after each merge to `main`. It currently uses Coolify's default static setup, so the site has **no security headers**, a missing file answers as if it existed, the hidden `.htaccess` is readable, and the sitemap does not list the business pages.
+**Current evidence (2026-12-06):** owner notes say Coolify serves `flexs.ca` from the root Dockerfile, but `.github/workflows/deploy-website.yml` also has configured FTPS credentials and successfully uploads the built site to the host labelled MochaHost/cPanel. The upload workflow's immediate public check returned HTTP 200, and the full Live site check 47689871244 passed. This proves the public site works after deployment; it does **not** prove whether DNS points to Coolify or the FTPS host, or whether FTPS is a mirror.
 
-Since 2026-11-26 the build also writes the content security policy into the page itself and the site refuses to render inside another site's frame, so those two protections work with Coolify's default setup too. The Dockerfile is still needed for the rest: strict transport security, no content sniffing, real 404s for missing files and the full business sitemap.
+Do not delete credentials, disable either deployment path, or change DNS until Matt confirms which origin is authoritative. Record the decision in O13 and `docs/DEPLOYMENT.md`.
 
-Fix, once: in Coolify open the FLEXS application › **General** › **Build Pack** and choose **Dockerfile** (Dockerfile location `/Dockerfile`, port `80`, health check path `/healthz`), then **Deploy**. The repository's `Dockerfile` and `deploy/nginx.conf` then apply: security headers and content security policy on every response, real 404s, hidden files blocked, long caching for build files, and all business pages in the sitemap.
+If Coolify is confirmed as the origin: use the root `Dockerfile`, port `80`, health path `/healthz`; `deploy/nginx.conf` provides security headers, real 404s, hidden-file blocking, caching and the business sitemap. The content security policy is also embedded in the page.
 
-`npm run check:live` (and the daily **Live site check** in GitHub) fails on the "host" line until this is done, and passes after.
+If the FTPS/Apache host is confirmed as the origin: the `deploy-website.yml` workflow copies `deploy/apache.htaccess` to `dist/.htaccess`; verify the Apache headers, real 404s, hidden-file blocking and sitemap there. Do not assume the Coolify settings apply to Apache.
 
-The Apache files (`deploy/apache.htaccess` (copied to `dist/.htaccess` by the FTP workflow only), the FTP deploy workflow) remain for an Apache host and are not used by Coolify.
+`npm run check:live` and the daily GitHub Live site check validate the public domain, not the provider identity. O13 remains open until DNS/origin is independently identified and the owner chooses one source of truth.
 
 ## Decisions still open
 
