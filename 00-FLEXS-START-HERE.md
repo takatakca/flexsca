@@ -23,6 +23,19 @@ I am sorry. On 2026-11-13 between about 01:45 and 03:10 EST I changed production
 
 — signé : Taktak
 
+## 2026-12-06 13:37–14:05 EST — reprise finalisation FLEXS (BEFORE / DURING / AUDIT)
+
+- **BEFORE — signé Taktak :** relu `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/TASK_QUEUE.md`, `docs/PROJECT_STATUS.md`, `docs/FLEXS_PRODUCT_ROADMAP.md`, `docs/FLEXS_RELEASE.md`, PR/issues/branches/Actions, le maître Drive `00 — FICHIER MAÎTRE` et les notes FLEXS. État initial : aucune PR/issue ouverte; CI et contrôle live verts; O10 backend et O5 Twilio bloqués.
+- **Drive AVANT :** https://docs.google.com/document/d/169U542OaMsOnOJVguP1RpiEex3mNwYNQ14iOwaSBPe4/edit
+- **DURING — concurrent :** Bark.com Canada analysé (pages officielles, App Store, Google Play, aide et tarifs). Comparaison enregistrée dans `docs/COMPETITOR_BARK_REVIEW.md`; Bark Enquiries beta identifiée comme deuxième vague après la téléphonie.
+- **DURING — ajout indépendant :** PR #61 ajoute les alertes navigateur génériques opt-in lorsque l'espace professionnel reste ouvert dans un onglet masqué. Permission uniquement après clic, consentement par compte, désactivation possible, aucune donnée client dans l'alerte. Ce n'est PAS du Web Push natif et cela cesse lorsque tous les onglets FLEXS sont fermés.
+- **Drive DURING :** https://docs.google.com/document/d/1M4fSfu1PTMIr_hHf9IdIk4lPeLThmJJ5yxyVcUj1UfY/edit
+- **Audit ALKAO lecture seule :** 75 migrations appliquées, deux migrations crédits/webhook absentes; 11 fonctions actives; crons rappels/courriels actifs toutes les 5 min; zéro achat ni écriture achat; webhook live v9 encore ancien; Twilio inbound v1 répond 503 sans secrets. Le contrôle de sauvegarde/PITR 48 h n'est pas exposé par le connecteur; aucune migration ni fonction n'a été déployée.
+- **Sécurité :** trois vues SECURITY DEFINER signalées critiques ont été examinées comme projections publiques limitées, lecture seule; le finding Supabase reste signalé, non déclaré résolu. Voir `docs/PRODUCTION_AUDIT_2026-12-06.md`.
+- **Drive audit :** https://docs.google.com/document/d/1jvKi2ayfDW8buSJ3PvPy6V86uz8tFPktDuG_a3EYH0M/edit
+
+— signé : Taktak
+
 ## État du 5 décembre 2026
 
 La [PR #59](https://github.com/takatakca/flexsca/pull/59) est fusionnée. Le site a passé la vérification en production. Les rappels fonctionnent par courriel lorsque l’application est fermée. Matt a retiré tout achat de crédits ou d’abonnement de la recette. Le premier achat revient aux clients. L’état des deux migrations et du webhook figure dans `docs/TASK_QUEUE.md` (O10).
