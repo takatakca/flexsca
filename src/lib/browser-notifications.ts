@@ -63,7 +63,6 @@ export function notifyBrowserUnreadIncrease(userId: string, previousCount: numbe
       body: "Open FLEXS to view your latest update.",
       icon: "/icons/icon-192.png",
       tag: "flexs-unread-update",
-      renotify: false,
     });
     notification.onclick = () => {
       window.focus();
