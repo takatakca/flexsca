@@ -2,6 +2,10 @@
 
 Last reviewed: 2026-12-06. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
 
+## Website deployment — December 6, 2026
+
+PR #62 (`e28338c`) is merged. The website workflow built and uploaded the frontend via its configured FTPS path; the workflow's immediate live check returned HTTP 200 for the homepage and `/services/plumbing`. The full read-only Live site check was triggered after deployment. The current repository still has a hosting-origin ambiguity: owner notes say Coolify, while the FTPS deployment path is also active. See O13 and [DEPLOYMENT.md](DEPLOYMENT.md); no DNS or host credentials were changed.
+
 ## Production audit — December 6, 2026
 
 Read-only inspection of ALKAO confirms 75 migrations applied and two approved migrations pending: `20261206001000` and `20261206002000`. Eleven Edge Functions are ACTIVE; `stripe-webhook` remains v9 and does not contain the new `reconcile_credit_reversal` path. The two cron jobs for reminders and email retries are active every five minutes. Read-only aggregate count: zero credit purchases and zero purchase/reversal postings.
