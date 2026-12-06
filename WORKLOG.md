@@ -1,5 +1,7 @@
 # Work log
 
+2026-12-05 | Codex / TAKATAK | main → PR #59 | DURING, production | Site publié (47590992111). ALKAO : send-emails v9→v10 et create-checkout-session v8→v9, sources relues identiques au commit 6065367. Routes sans identifiants vérifiées (401/400). Webhook v9 conservé tant que les migrations sont en attente. | Déploiement GitHub 47590992117 arrêté avant SQL (403).
+
 2026-12-05 | Codex / TAKATAK | PR #59 | DURING | Achat exclu. Tests de navigateur et de politique de contenu réussis. État des fonctions de production archivé avant déploiement. Aucun débit déclenché. | Suivre la CI et vérifier la livraison sur le projet ALKAO.
 
 - 2026-12-05 | Codex pour Matt | avant | Livraison crédits et rappels en cours. Décision de Matt : le premier achat appartient à un client. Recette, PR, déploiement et vérifications sans dépense ni abonnement.
