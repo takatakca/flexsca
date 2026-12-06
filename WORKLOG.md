@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 01:55 UTC: main moved (Codex merged PR #59 and #60, reminders return-to-app after login; new live build index-BYoqKsBW.js; main CI green on 3503100; live check passes; no open PR). Backend deploy workflow run 47590992117 (01:02 UTC) failed again with the same Supabase HTTP 403 (O10, token refused for ALKAO), no code cause; lead-call-inbound still 503 (O5). Not touched: Codex's work | Waiting on owner: O5, O2, O10 (also blocks Codex's two migrations and webhook from PR #59), O6; rolled-back Signaler+ententes proof needs Matt's approval | Next: no open agent item; no PR of mine open
 2026-12-05 | Codex / TAKATAK | main → PR #60 / e283819 | AFTER, production | Connexion depuis le courriel de rappel corrigée. 191 tests applicatifs réussis. Déploiement Web 47592098299 réussi et parcours public 47592265149 vert, y compris /app/reminders → connexion avec retour conservé. | Aucun achat ni abonnement. O10 reste ouvert pour les deux migrations et le webhook de la PR #59.
 
 2026-12-05 | Codex / TAKATAK | PR #60 | DURING | Retour aux rappels conservé après connexion par mot de passe, courriel et récupération. Test ciblé 17/17 vert. La CI inclut le parcours navigateur et le contrôle public de la destination. | Vérifier le résultat et la publication Web.
