@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 14:55 UTC: nothing changed since 13:55 (no open PR; main CI green on 5f11002; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 13:55 UTC: nothing changed since 12:55 (no open PR; main CI green on d47f475; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 12:55 UTC: nothing changed since 11:55 (no open PR; main CI green on 4d22a7d; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
 - 2026-12-06 | Claude (Claude Code cloud) | main | done | Hourly check 11:55 UTC: nothing changed since 10:55 (no open PR; main CI green on 4c72ca3; live check passes; live build index-BYoqKsBW.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403)
