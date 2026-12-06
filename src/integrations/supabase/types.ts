@@ -96,6 +96,7 @@ export type Database = {
           delta: number
           id: string
           lead_id: string | null
+          credit_purchase_id: string | null
           reason: string
           user_id: string
         }
@@ -104,6 +105,7 @@ export type Database = {
           delta: number
           id?: string
           lead_id?: string | null
+          credit_purchase_id?: string | null
           reason: string
           user_id: string
         }
@@ -112,10 +114,18 @@ export type Database = {
           delta?: number
           id?: string
           lead_id?: string | null
+          credit_purchase_id?: string | null
           reason?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "credit_transactions_credit_purchase_id_fkey"
+            columns: ["credit_purchase_id"]
+            isOneToOne: false
+            referencedRelation: "credit_purchases"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "credit_transactions_lead_id_fkey"
             columns: ["lead_id"]

@@ -46,6 +46,11 @@ function parts(email: OutboxEmail): { fr: Part; en: Part; link: string } | null 
       const title = clean(email.payload.title, 160);
       if (!title) return null;
       const titleFr = NOTICE_TITLES_FR[title] ?? title;
+      if (title === "A follow-up reminder is due") {
+        return { link: `${SITE}/app/reminders`,
+          fr: { subject: "C’est le moment de faire votre suivi", button: "Voir mes rappels", lines: [titleFr + ". Ouvrez vos rappels pour retrouver la demande et préparer votre suivi."] },
+          en: { subject: "Time for your follow-up", button: "View my reminders", lines: [title + ". Open your reminders to find the request and plan your follow-up."] } };
+      }
       return { link: `${SITE}/app/notifications`,
         fr: { subject: "Du nouveau dans votre compte FLEXS", button: "Ouvrir FLEXS", lines: ["Vous avez une nouvelle notification dans votre compte FLEXS :", titleFr] },
         en: { subject: "Something new in your FLEXS account", button: "Open FLEXS", lines: ["You have a new notification in your FLEXS account:", title] } };

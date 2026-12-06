@@ -34,6 +34,9 @@ describe("notification emails", () => {
   });
   it("writes a known notice in French in the French half and in English in the English half", () => {
     const mail = renderEmail({ kind: "notification", lead_id: null, payload: { title: "A follow-up reminder is due" } })!;
+    expect(mail.subject).toBe("C’est le moment de faire votre suivi / Time for your follow-up");
+    expect(mail.text).toContain("Voir mes rappels : https://flexs.ca/app/reminders");
+    expect(mail.html).toContain('href="https://flexs.ca/app/reminders"');
     expect(mail.text).toContain("Un rappel de suivi arrive à échéance");
     expect(mail.text).toContain("A follow-up reminder is due");
     expect(mail.text.indexOf("Un rappel de suivi")).toBeLessThan(mail.text.indexOf("A follow-up reminder is due"));

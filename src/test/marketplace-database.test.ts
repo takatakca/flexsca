@@ -128,6 +128,90 @@ describe('marketplace database release integrity', () => {
     expect(await scalar(`SELECT fulfill_credit_purchase('${pro}','cs_test','pi_test',20,1900,'cad')`)).toBe(false);
     expect(Number(await scalar(`SELECT balance FROM credit_wallets WHERE user_id='${pro}'`))).toBe(before+20);
   });
+  it.each(['refunded', 'disputed'])('preserves a %s purchase on late payment confirmation', async (kind) => {
+    await asRole('service_role');
+    await db.exec('BEGIN');
+    try {
+      const session = 'receipt_' + kind;
+      const intent = 'intent_' + kind;
+      const { rows: [purchase] } = await db.query<{id: string}>(
+        'INSERT INTO credit_purchases(user_id,stripe_checkout_session_id,credits,amount_cents) VALUES($1,$2,20,1900) RETURNING id',
+        [pro, session]
+      );
+      const balance = () => scalar(`SELECT balance FROM credit_wallets WHERE user_id='${pro}'`);
+      const before = await balance();
+      const pay = () => db.query<{ok: boolean}>("SELECT fulfill_credit_purchase($1,$2,$3,20,1900,'cad') AS ok", [pro, session, intent]);
+      const reverse = () => db.query<{ok: boolean}>('SELECT reverse_credit_purchase($1,$2) AS ok', [intent, kind]);
+      expect((await pay()).rows[0].ok).toBe(true);
+      const receiptQuery = readFileSync('scripts/first-credit-receipt.sql', 'utf8')
+        .replace(/:'checkout_session'/g, '$1').replace(/:'payment_intent'/g, '$2').replace(/:'amount_cents'/g, '$3')
+        .replace(/:'currency'/g, '$4').replace(/:'credits'/g, '$5');
+      const receipt = () => db.query<{ledger_ok: boolean}>(receiptQuery, [session, intent, 1900, 'cad', 20]);
+      expect((await receipt()).rows[0].ledger_ok).toBe(true);
+      expect((await reverse()).rows[0].ok).toBe(true);
+      expect((await receipt()).rows[0].ledger_ok).toBe(false);
+      expect((await pay()).rows[0].ok).toBe(false);
+      expect((await reverse()).rows[0].ok).toBe(false);
+      expect(await balance()).toBe(before);
+      expect(await scalar(`SELECT status FROM credit_purchases WHERE id='${purchase.id}'`)).toBe(kind);
+      expect((await db.query('SELECT reason, delta FROM credit_transactions WHERE credit_purchase_id=$1 ORDER BY reason', [purchase.id])).rows)
+        .toEqual([{reason: 'purchase', delta: 20}, {reason: 'purchase_reversal', delta: -20}]);
+    } finally {
+      await db.exec('ROLLBACK');
+    }
+  });
+  it.each(['refunded', 'disputed'])('reconciles an early %s without touching previously earned credits', async (kind) => {
+    await asRole('service_role');
+    await db.exec('BEGIN');
+    try {
+      const intent = 'fixture_intent_early';
+      const session = 'fixture_session_early';
+      const { rows: [purchase] } = await db.query<{id: string}>(
+        'INSERT INTO credit_purchases(user_id,stripe_checkout_session_id,credits,amount_cents) VALUES($1,$2,20,1900) RETURNING id',
+        [other, session]
+      );
+      const wallet = async () => (await db.query<{balance:number; frozen:boolean}>(
+        'SELECT balance, frozen_at IS NOT NULL AS frozen FROM credit_wallets WHERE user_id=$1', [other])).rows[0];
+      const reconcile = async (source: string | null, reason: string) => (await db.query<{owned:boolean}>(
+        'SELECT reconcile_credit_reversal($1,$2,$3) AS owned',[intent, reason, source])).rows[0].owned;
+      const before = await wallet();
+      expect(await reconcile(null, kind)).toBe(false);
+      expect(await reconcile('unknown_session', kind)).toBe(false);
+      expect(await reconcile(session, kind)).toBe(true);
+      expect(await reconcile(null, kind)).toBe(true);
+      expect(await scalar(`SELECT fulfill_credit_purchase('${other}','${session}','${intent}',20,1900,'cad')`)).toBe(false);
+      expect(await wallet()).toEqual({ balance:before.balance, frozen:kind === 'disputed' || before.frozen });
+      expect(await scalar(`SELECT status FROM credit_purchases WHERE id='${purchase.id}'`)).toBe(kind);
+      expect(await scalar(`SELECT count(*) FROM credit_transactions WHERE credit_purchase_id='${purchase.id}'`)).toBe(0);
+      expect(await reconcile(null, 'disputed')).toBe(true);
+      expect((await wallet()).frozen).toBe(true);
+      await expect(db.query('SELECT reconcile_credit_reversal($1,$2,$3)', ['different_intent', kind, session]))
+        .rejects.toThrow('Checkout payment reference mismatch');
+    } finally {
+      await db.exec('ROLLBACK');
+    }
+  });
+  it('restricts reconciliation to the service and reverses a settled checkout once', async () => {
+    for (const role of ['anon', 'authenticated']) {
+      await asRole(role, other);
+      await expect(db.query("SELECT reconcile_credit_reversal('fixture_settled','refunded',NULL)")).rejects.toThrow('permission denied');
+    }
+    await asRole('service_role');
+    await db.exec('BEGIN');
+    try {
+      await db.query('INSERT INTO credit_purchases(user_id,stripe_checkout_session_id,credits,amount_cents) VALUES($1,$2,20,1900)', [other, 'fixture_settled_cs']);
+      const before = Number(await scalar(`SELECT balance FROM credit_wallets WHERE user_id='${other}'`));
+      expect(await scalar(`SELECT fulfill_credit_purchase('${other}','fixture_settled_cs','fixture_settled',20,1900,'cad')`)).toBe(true);
+      expect(await scalar("SELECT reconcile_credit_reversal('fixture_settled','refunded',NULL)")).toBe(true);
+      expect(await scalar("SELECT reconcile_credit_reversal('fixture_settled','refunded',NULL)")).toBe(true);
+      expect(await scalar(`SELECT balance FROM credit_wallets WHERE user_id='${other}'`)).toBe(before);
+      const entries = await db.query(`SELECT t.delta FROM credit_transactions t JOIN credit_purchases p ON p.id=t.credit_purchase_id
+        WHERE p.stripe_checkout_session_id='fixture_settled_cs' ORDER BY t.delta`);
+      expect(entries.rows).toEqual([{delta:-20}, {delta:20}]);
+    } finally {
+      await db.exec('ROLLBACK');
+    }
+  });
   it('leases jobs and rejects stale completion attempts', async () => {
     await asRole('service_role');
     const { rows } = await db.query<{ id: string; lease_id: string }>('SELECT * FROM claim_attribution_batch(5)');
@@ -542,6 +626,29 @@ describe('saved in-app notification preferences', () => {
     await db.query('SELECT set_notification_preferences(true,true)');
     expect(await scalar('SELECT collect_due_follow_ups()')).toBe(1);
     expect(await scalar('SELECT collect_due_follow_ups()')).toBe(0);
+  });
+  it('links the background reminder to one email and honors the email switch', async () => {
+    await asRole('service_role');
+    await db.exec('BEGIN');
+    try {
+      await db.exec(`UPDATE reminders SET notified_at=now() WHERE notified_at IS NULL AND remind_at<=now();
+        INSERT INTO notification_preferences(user_id,reminders,email) VALUES('${pro}',true,true),('${other}',true,false)
+          ON CONFLICT(user_id) DO UPDATE SET reminders=true,email=excluded.email;
+        INSERT INTO reminders(user_id,lead_id,remind_at)
+          VALUES('${pro}','${lead}',now()),('${other}','${lead}',now())`);
+      expect(await scalar('SELECT deliver_due_follow_ups()')).toBe(2);
+      expect(await scalar('SELECT deliver_due_follow_ups()')).toBe(0);
+      const { rows } = await db.query(`SELECT n.user_id, count(e.id)::int AS emails
+        FROM notifications n LEFT JOIN email_outbox e ON e.payload->>'notification_id'=n.id::text
+          AND e.user_id=n.user_id AND e.kind='notification'
+        WHERE n.title='A follow-up reminder is due' AND n.created_at=now() GROUP BY n.user_id ORDER BY n.user_id`);
+      expect(rows).toEqual([{user_id: pro, emails: 1}, {user_id: other, emails: 0}]);
+      const proof = readFileSync('scripts/background-receipt.sql', 'utf8').replace(/:'reminder_id'/g, '$1');
+      const reminderId = await scalar(`SELECT id FROM reminders WHERE user_id='${pro}' AND remind_at=now()`);
+      expect((await db.query(proof, [reminderId])).rows[0]).toMatchObject({notices: 1, emails: 1, smtp_sent: 0});
+    } finally {
+      await db.exec('ROLLBACK');
+    }
   });
   it('delivers due reminders in the background, once, for people who never open the app', async () => {
     await asRole('authenticated',pro);
