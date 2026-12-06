@@ -2368,7 +2368,16 @@
   "Emergencies": "Urgences",
   "Give the walker your phone number, a second contact, and the name and number of your veterinarian. Agree on what they should do if the dog is hurt, runs away or if no one answers the door, and whether they may take the dog to the veterinarian.": "Donnez au promeneur votre numéro de téléphone, une deuxième personne-ressource, ainsi que le nom et le numéro de votre vétérinaire. Convenez de ce qu'il doit faire si le chien se blesse, s'enfuit ou si personne ne répond à la porte, et s'il peut conduire le chien chez le vétérinaire.",
   "Payment and cancellations": "Paiement et annulations",
-  "Agree on the price per walk or per week, when you pay, and what happens if you cancel a walk at short notice or if the walker cannot come. Ask for these points in a message, so that both of you can look at them later.": "Convenez du prix par promenade ou par semaine, du moment du paiement et de ce qui arrive si vous annulez une promenade à la dernière minute ou si le promeneur ne peut pas venir. Demandez ces points dans un message, pour que vous puissiez tous deux vous y référer plus tard."
+  "Agree on the price per walk or per week, when you pay, and what happens if you cancel a walk at short notice or if the walker cannot come. Ask for these points in a message, so that both of you can look at them later.": "Convenez du prix par promenade ou par semaine, du moment du paiement et de ce qui arrive si vous annulez une promenade à la dernière minute ou si le promeneur ne peut pas venir. Demandez ces points dans un message, pour que vous puissiez tous deux vous y référer plus tard.",
+  "Browser alerts": "Alertes du navigateur",
+  "Optional alerts appear only when FLEXS is open in a background tab. They contain no customer details. They are not device push and stop when all FLEXS tabs are closed.": "Les alertes facultatives apparaissent seulement lorsque FLEXS reste ouvert dans un onglet en arrière-plan. Elles ne contiennent aucun renseignement sur les clients. Ce ne sont pas des notifications poussées sur l'appareil et elles cessent lorsque tous les onglets FLEXS sont fermés.",
+  "Browser alerts are not supported in this browser.": "Les alertes du navigateur ne sont pas prises en charge dans ce navigateur.",
+  "Browser notifications are blocked. Change this site's notification permission in your browser settings.": "Les notifications du navigateur sont bloquées. Modifiez l'autorisation de notification de ce site dans les réglages du navigateur.",
+  "Enable browser alerts": "Activer les alertes du navigateur",
+  "Turn off browser alerts": "Désactiver les alertes du navigateur",
+  "Browser alerts enabled.": "Alertes du navigateur activées.",
+  "Browser alerts disabled.": "Alertes du navigateur désactivées.",
+  "Browser alerts could not be enabled.": "Impossible d'activer les alertes du navigateur."
  },
  "patterns": [
   [
