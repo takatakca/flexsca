@@ -1,5 +1,7 @@
 # Work log
 
+2026-12-05 | Codex / TAKATAK | PR #60 | DURING | Retour aux rappels conservé après connexion par mot de passe, courriel et récupération. Test ciblé 17/17 vert. La CI inclut le parcours navigateur et le contrôle public de la destination. | Vérifier le résultat et la publication Web.
+
 2026-12-05 | Codex / TAKATAK | retour depuis un rappel | BEFORE | Le lien du courriel ouvre /app/reminders, mais la connexion écarte cette destination et renvoie au tableau de bord. | Corriger le retour exact après connexion et ajouter une vérification publique sans achat.
 
 2026-12-05 | Codex / TAKATAK | main → PR #59 / 6065367 | AFTER (livraison partielle) | 190 tests applicatifs et 9 scénarios Stripe réussis. Vérification publique 47591086831 verte à 20 h 05 Montréal. Zéro achat, deux crons actifs, un rappel retrouvé en boîte de réception le 30 novembre. | O10 : vérifier une sauvegarde ALKAO récente ou corriger le jeton GitHub, appliquer les deux migrations, publier le webhook correspondant et contrôler les droits. Le premier achat revient aux clients.
