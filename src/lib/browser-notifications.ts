@@ -1,4 +1,9 @@
 const preferenceKey = (userId: string) => `flexs.browser-alerts.${userId}`;
+const preferenceChangedEvent = "flexs-browser-alerts-changed";
+
+function announcePreferenceChange(userId: string) {
+  window.dispatchEvent(new CustomEvent(preferenceChangedEvent, { detail: { userId } }));
+}
 
 export type BrowserAlertPermission = NotificationPermission | "unsupported";
 
@@ -37,6 +42,7 @@ export async function requestBrowserAlerts(userId: string): Promise<BrowserAlert
       : await Notification.requestPermission();
     if (permission === "granted") window.localStorage.setItem(preferenceKey(userId), "1");
     else window.localStorage.removeItem(preferenceKey(userId));
+    announcePreferenceChange(userId);
     return permission;
   } catch {
     return Notification.permission;
@@ -45,6 +51,7 @@ export async function requestBrowserAlerts(userId: string): Promise<BrowserAlert
 
 export function disableBrowserAlerts(userId: string): void {
   try { window.localStorage.removeItem(preferenceKey(userId)); } catch { /* storage may be unavailable */ }
+  announcePreferenceChange(userId);
 }
 
 /** Generic alert only: never put a customer's name, contact details, quote or message in the OS notification. */
