@@ -18,7 +18,7 @@ Updated 2026-12-06. One line per item, in order. **Owner** items need the owner'
 
 ## Production evidence — 2026-12-06
 
-PR #62 merged as `e28338c` on 2026-12-06. The website deployment workflow built and FTPS-uploaded the new frontend; its immediate check returned HTTP 200 for `/` and `/services/plumbing`. A full Live site check was triggered automatically after deployment. The shipped browser alerts are opt-in and only work while FLEXS remains open in a background tab; they are not native push.
+PR #62 merged as `e28338c` on 2026-12-06. The website deployment [47689690503](https://github.com/takatakca/flexsca/actions/runs/47689690503) succeeded; the immediate check returned HTTP 200 for `/` and `/services/plumbing`. The full [Live site check 47689871244](https://github.com/takatakca/flexsca/actions/runs/47689871244) also succeeded: public routes, auth gates, reminder return, CSP/security headers, 404/hidden files, EN/FR SEO, directory and request wizard. The shipped browser alerts are opt-in and only work while FLEXS remains open in a background tab; they are not native push.
 
 Read-only ALKAO audit is documented in [PRODUCTION_AUDIT_2026-12-06.md](PRODUCTION_AUDIT_2026-12-06.md): 75 migrations applied, two approved credit/webhook migrations pending, 11 functions active, both five-minute cron jobs active, zero purchase rows/postings. The three SECURITY DEFINER views flagged critical by Supabase Advisors were reviewed as intentionally limited public projections; the views remain read-only, `leads_safe` is not public to anon, and no blanket SECURITY INVOKER change was made. The advisor still reports the linter findings; they are not claimed as cleared.
 
