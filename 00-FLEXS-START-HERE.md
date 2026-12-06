@@ -14,7 +14,11 @@ I am sorry. On 2026-11-13 between about 01:45 and 03:10 EST I changed production
 4. **After**: write what was verified, what was not, and the exact next step, in the same three places (this file on `main`, `WORKLOG.md`, Drive).
 5. A feature branch or a chat message is **not** a trace. If it is not on `main` and in Drive, other agents cannot see it.
 
-## Current state (2026-11-13 04:40 EST)
+## État du 5 décembre 2026
+
+La [PR #59](https://github.com/takatakca/flexsca/pull/59) est fusionnée. Le site a passé la vérification en production. Les rappels fonctionnent par courriel lorsque l’application est fermée. Matt a retiré tout achat de crédits ou d’abonnement de la recette. Le premier achat revient aux clients. L’état des deux migrations et du webhook figure dans `docs/TASK_QUEUE.md` (O10).
+
+## Historical snapshot (2026-11-13 04:40 EST)
 
 | Item | State | Evidence |
 | --- | --- | --- |

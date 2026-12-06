@@ -1,8 +1,14 @@
 # FLEXS project status
 
-Last reviewed: 2026-11-30. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
+Last reviewed: 2026-12-05. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
 
-## Where things stand — 2026-11-30
+## Release verification — December 5, 2026
+
+[PR #59](https://github.com/takatakca/flexsca/pull/59) merged as `6065367`. The website [deploy](https://github.com/takatakca/flexsca/actions/runs/47590992111) and [live checks](https://github.com/takatakca/flexsca/actions/runs/47591086831) passed. Production serves `send-emails` v10 and `create-checkout-session` v9. Both bundles were read back and matched the merged source. The cron jobs for reminders and email retries run every five minutes. A November 30 reminder was found in the inbox. Native push delivery on a locked device remains unverified.
+
+The backend workflow stopped before SQL with HTTP 403. ALKAO contains 75 of the 77 migrations. The two December 6 UTC migrations and matching webhook await deployment. The read-only check found zero purchase rows. An independent customer may make the first sale at any time. See `docs/TASK_QUEUE.md` for the operator follow-up.
+
+## Snapshot — 2026-11-30
 
 **Live and verified**
 

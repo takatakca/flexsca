@@ -4,31 +4,20 @@ State on 2026-11-21: **the website is online at https://flexs.ca** and passes th
 
 Supabase project: **ALKAO** (`ysghtkallwuoodwqgkjm`). Function secrets live under **Edge Functions › Secrets**.
 
-## 1. Payments (credits cannot be bought until this is done)
+## 1. Credit payments
 
-Stripe account connected: **takatak.ca**, live mode. It has no FLEXS webhook yet. The Stripe connection Claude has is read-only, so the webhook below must be added by the owner.
+The live FLEXS endpoint is `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/stripe-webhook`. On December 5 it rejected a request without a Stripe signature (HTTP 400). In the FLEXS live Stripe account, verify the existing endpoint is enabled for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`. Reading endpoint settings is sufficient for this check.
 
-1. Stripe › **Developers › API keys**: copy the secret key (or create a restricted key with write access to Checkout Sessions and read access to Charges and Disputes).
-2. Supabase › Edge Functions › Secrets: add `STRIPE_SECRET_KEY` with that value.
-3. Stripe › **Developers › Webhooks › Add endpoint**:
-   - URL: `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/stripe-webhook`
-   - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`, `charge.dispute.created`
-4. Open the new endpoint, reveal its **signing secret**, and add it in Supabase as `STRIPE_WEBHOOK_SECRET`.
-5. Validate the signed webhook with the offline Stripe fixtures. In production verify that an unsigned request is refused and that the release migrations and service-role permissions are present. Matt has excluded operator purchases and subscriptions from all release checks.
-6. After the first independent customer sale, use the existing successful live Stripe session, PaymentIntent, amount in cents, currency and credit quantity from session metadata with the read-only psql script `scripts/first-credit-receipt.sql`. Supply `checkout_session`, `payment_intent`, `amount_cents`, `currency` and `credits`. Keep customer and payment identifiers private. This observation is independent of release approval.
+1. Run the signed offline Stripe fixtures and the database tests. Verify the release migrations and service-role permissions in production.
+2. After an independent customer sale, run `scripts/first-credit-receipt.sql` in psql with the existing live receipt's `checkout_session`, `payment_intent`, `amount_cents`, `currency` and purchased `credits`. Keep all identifiers private. The release requires no operator purchase or subscription.
 
-Note: the Stripe account has a second webhook whose address is a Coolify settings page (`coolify.takatak.ca/project/…/environment-variables`). It cannot work and looks like a paste mistake; delete it.
+## 2. Sign-up email
 
-## 2. Sign-up email (only 2 emails per hour go out today)
-
-1. Mail service chosen (2026-11-27): a `no-reply@flexs.ca` mailbox in MochaHost cPanel, port 465. Steps: `docs/auth-emails/README.md` section 7.
-2. Supabase › **Authentication › Emails › SMTP Settings**: turn on custom SMTP, fill the four values, sender `no-reply@flexs.ca`, name `FLEXS`.
-3. Supabase › **Authentication › Rate limits**: raise "emails sent" from 2 to at least 100 per hour.
-4. Test: on flexs.ca choose **Sign in**, enter a new address, and check that the link arrives and opens flexs.ca.
+The owner's inbox received a FLEXS sign-in link. The SMTP configuration and sender instructions are in `docs/auth-emails/README.md`, section 7.
 
 ## 2b. Notification emails (new request, quote, updates)
 
-Built and live in the database; nothing is sent until the SMTP secrets exist. By the owner's rule these emails go through **SMTP only** (no third-party mail API). They do not use Supabase's sign-in mailer settings, so the same SMTP account is entered a second time, as function secrets:
+Background email delivery is active. The scheduler runs every five minutes. The reminder delivered on November 30 was found in the owner's inbox. FLEXS uses its existing SMTP account for the notification worker, configured separately from the sign-in mailer.
 
 Supabase › Edge Functions › Secrets:
 
