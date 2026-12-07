@@ -107,6 +107,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 12:55 UTC: nothing changed since 11:55 (no open PR; main CI green on 4cb3f3d; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 11:55 UTC: nothing changed since 10:55 (no open PR; main CI green on cf103fa; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 10:55 UTC: nothing changed since 09:55 (no open PR; main CI green on f5ed92b; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 09:55 UTC: nothing changed since 08:55 (no open PR; main CI green on d89ee73; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
