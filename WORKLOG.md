@@ -1,5 +1,6 @@
 # Work log
 
+2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 05:55 UTC: nothing changed since 04:55 (no open PR; main CI green on 1ffbd2d; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 04:55 UTC: nothing changed since 03:55 (no open PR; main CI green on b74d490; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 03:55 UTC: nothing changed since 02:55 (no open PR; main CI green on 4e19e3d; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 02:55 UTC: nothing changed since the migrations report (no open PR; main CI green on 33d601f; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
