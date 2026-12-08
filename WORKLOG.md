@@ -1,5 +1,6 @@
 # Work log
 
+2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 09:55 UTC: nothing changed since 08:55 - 0 open PRs, main CI green on 4785596, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested (POST refused earlier) | waiting on owner O5, O10, O2
 2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 08:55 UTC (06:55 and 07:55 skipped, tool call denied): no change since 05:55 - 0 open PRs, main CI green on 94fa938, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound NOT re-tested (POST refused) | waiting on owner O5, O10, O2
 2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 05:55 UTC: nothing changed since 04:55 (no open PR; main CI green on 1ffbd2d; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-08 | Claude (Claude Code cloud) | main | done | Hourly check 04:55 UTC: nothing changed since 03:55 (no open PR; main CI green on b74d490; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
