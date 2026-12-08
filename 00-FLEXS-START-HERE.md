@@ -107,6 +107,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-08 | Claude (Claude Code cloud) | main | active | Independent read-only verification of the December migrations (20261201010000, 20261201020000, 20261201030000, 20261206001000, 20261206002000) against ALKAO and the repo; no purchase, no live write | report in PRODUCTION_AUDIT, then email TERMINÉ — FLEXS
 2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 23:55 UTC: nothing changed since 22:55 (no open PR; main CI green on ff0b2e8; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 22:55 UTC: nothing changed since 21:55 (no open PR; main CI green on 10f1e67; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
 2026-12-07 | Claude (Claude Code cloud) | main | done | Hourly check 21:55 UTC: nothing changed since 20:55 (no open PR; main CI green on 415c32b; live check passes, build index-BuKnDbyb.js; lead-call-inbound still 503; deploy workflow last run 2026-12-06 01:02 UTC failure, same Supabase 403) | waiting on owner O5, O10, O2
