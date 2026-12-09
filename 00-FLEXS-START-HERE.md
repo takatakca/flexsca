@@ -107,6 +107,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-09 | Claude (Claude Code cloud) | main | done | Hourly check 11:55 UTC: nothing changed since 10:55 - 0 open PRs, main CI green on 3f3f523, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
 2026-12-09 | Claude (Claude Code cloud) | main | done | Hourly check 10:55 UTC: nothing changed since 09:55 - 0 open PRs, main CI green on 37c50a3, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
 2026-12-09 | Claude (Claude Code cloud) | main | done | Hourly check 09:55 UTC: nothing changed since 08:55 - 0 open PRs, main CI green on de38bff, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
 2026-12-09 | Claude (Claude Code cloud) | main | done | Hourly check 08:55 UTC: CI flake resolved - main CI green again on 9b9beba (4a3e7f7 red was a test:browser page.goto timeout on a notes-only commit); 0 open PRs, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
