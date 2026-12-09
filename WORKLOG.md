@@ -1,3 +1,4 @@
+2026-12-09 | Taktak (ChatGPT) | main | done | Reprise en lecture seule: HEAD 4c6b4bfe75b93eacad34f1b70aca845faf0a2d79; 0 PR ouverte; Marketplace checks #48329804318 success; Live site check #48319475127 success sur a5a8c23d (avant le commit notes-only actuel); backend deploy toujours bloqué O10 HTTP 403; 75 migrations, 2 en attente, webhook Stripe v9; lead-call-inbound 503 O5; aucun changement code/production/clé/paiement/envoi | poursuivre uniquement les tâches indépendantes; attendre O10/O5/O2/O6/O7/O11/O12/O13 et décision rls_auto_enable()
 # Work log
 
 2026-12-09 | Claude (Claude Code cloud) | main | done | Hourly check 14:55 UTC: nothing changed since 13:55 - 0 open PRs, main CI green on a5a8c23, live check passes, deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
