@@ -2,6 +2,21 @@
 
 Signed: **Claude (Claude Code cloud session on `takatakca/flexsca`)**. First written 2026-11-13 03:17 EST. Every agent updates this file on `main` before, during and after work.
 
+## 2026-12-09 16:50 EST — reprise Taktak (BEFORE / audit / blocage O10)
+
+- **BEFORE — signé Taktak :** relu les notes canoniques GitHub (AGENTS, WORKLOG, TASK_QUEUE, AGENT_HANDOFF, PROJECT_STATUS, DEPLOYMENT, PRODUCTION_AUDIT, GO_LIVE_CHECKLIST, MOBILE_APPS, readiness et scripts) et le dossier Drive FLEXS, le maître 00 et la dernière note horaire 20:55 UTC.
+- **O10 — vérification directe :** le connecteur Supabase voit maintenant l'organisation takatakca et ALKAO (`ysghtkallwuoodwqgkjm`) en `ACTIVE_HEALTHY`. Le registre live contient 75 migrations; `20261206001000` et `20261206002000` restent absentes. `stripe-webhook` est ACTIVE v9; `lead-call-inbound` ACTIVE v1; 11 fonctions actives.
+- **O10 — toujours bloqué :** l'accès connecteur ne prouve pas que le secret GitHub production `SUPABASE_ACCESS_TOKEN` est réparé; le dernier workflow de déploiement connu s'est arrêté HTTP 403 avant SQL. Le connecteur ne fournit pas de liste de sauvegardes/PITR; aucun point de récupération de moins de 48 h n'a été prouvé. Aucune migration ni fonction/webhook n'a été modifié. Ordre prévu : migration `20261206001000_credit_and_notification_receipts.sql`, puis `20261206002000_reconcile_credit_reversal.sql`, vérifier le RPC service_role-only, puis seulement déployer le webhook correspondant. Ne pas modifier `public.rls_auto_enable()` sans décision Matt.
+- **O5 :** source de `lead-call-inbound` relue en production; ACTIVE v1, retourne 503 `Not configured` si le token Twilio ou le numéro source manque. Secrets Twilio et webhook voix restent propriétaire; aucun SMS/appel envoyé.
+- **O2 :** lecture seule live : `credit_purchases=0`, `lead_purchases=2`; aucun achat de crédits client indépendant prouvé. Aucun achat opérateur.
+- **O12 :** recherche main sans résultat `pushManager` ni `serviceWorker/web-push`; l'alerte navigateur de PR #62 n'est pas Web Push/PWA/native push. Reste A8, O10, VAPID en secret ALKAO et essai réel opt-in/opt-out sur appareil.
+- **O13 :** origine non tranchée : workflow FTPS MochaHost/cPanel actif et notes propriétaire indiquant Coolify; aucune suppression, DNS ou configuration changée. Décision Matt requise.
+- **Aucune modification** de code, base, secrets, clés Stripe existantes, paiements, DNS, hébergement ou envoi externe.
+- **Drive DURING :** https://docs.google.com/document/d/1wrRf3Iqv3aBIKWXpyODkMWiyyzVNKLWWAGvjeNn76mM/edit
+- **Prochaine étape exacte :** Matt remplace `SUPABASE_ACCESS_TOKEN` dans GitHub > Settings > Environments > production par un jeton Management API autorisé pour ALKAO (sans le communiquer dans le chat) et confirme un backup COMPLETED ou un point PITR dans les 48 h. Reprendre ensuite le workflow gardé.
+
+— signé : Taktak
+
 ## Apology and standing order (owner's instruction, 2026-11-13)
 
 I am sorry. On 2026-11-13 between about 01:45 and 03:10 EST I changed production for FLEXS and wrote my notes only on a feature branch and in the chat. I left nothing on `main`, nothing in the Google Drive master folder and nothing on the agent board, and I did not read the open pull requests, issue #4 or the other agents' branches before starting. Other agents (Taktak, KLEAN, REVEW) therefore worked without knowing what I had done. That is corrected below.
