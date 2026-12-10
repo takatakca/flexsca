@@ -8,19 +8,18 @@ Status: **analysis only. Nothing was applied to production.** Decision belongs t
 
 ## Risk assessment
 - **Likely low.** An event-trigger function takes no arguments and returns `event_trigger`; PostgreSQL refuses to run such a function outside an event trigger, so calling it through the REST `rpc` endpoint is expected to fail. The advisor flags it because of the grants, not because a call is known to work.
-- **Not proven.** This session could not run a catalog query on production (read-only queries need owner approval). The points below are therefore unconfirmed:
-  1. the exact return type and body of the function;
-  2. whether it is only referenced by an event trigger (`pg_event_trigger`);
-  3. the current ACL (`has_function_privilege` for `anon` and `authenticated`).
-- Worst case if the body were callable: it runs with the definer's rights and could alter RLS on tables. That is why the grant should be removed even if the call is expected to fail.
+- **Verified read-only on 2026-12-10:** the production catalog shows `public.rls_auto_enable()` is `SECURITY DEFINER`, returns `event_trigger`, and both `anon` and `authenticated` currently have EXECUTE privilege. Its body iterates `pg_event_trigger_ddl_commands()` for table-creation commands in schema `public` and dynamically runs `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`.
+- `pg_event_trigger` shows exactly the expected enabled trigger: `ensure_rls`, event `ddl_command_end`, function `rls_auto_enable`.
+- This confirms the earlier low-risk assessment: it is a platform auto-RLS helper, not an application RPC. The unnecessary client-role EXECUTE grants should still be removed if Matt accepts PR #63, but no production revoke was applied in this verification.
 
 ## Proposed fix (not applied)
 `docs/proposed/rls_auto_enable_revoke.sql`: revoke EXECUTE from `PUBLIC`, `anon` and `authenticated`, guarded so it does nothing if the function does not exist, with a rollback statement at the end.
 
 It is deliberately **outside `supabase/migrations/`** so that the "Deploy FLEXS backend" workflow cannot pick it up by accident once the Supabase token is replaced. To adopt it, the owner (or an agent on the owner's order) moves it into `supabase/migrations/` with a timestamp.
 
-## Checks to run before adopting (read-only)
-Run in the Supabase SQL editor, or approve a read-only query for the agent:
+## Checks before adopting (read-only)
+
+These catalog checks were executed successfully against ALKAO on 2026-12-10; the expected return type and event-trigger linkage were confirmed. The queries remain here as reproducible evidence:
 
 ```sql
 select p.proname, p.prosecdef, pg_get_function_result(p.oid) as returns,
@@ -33,7 +32,7 @@ select evtname, evtevent, evtenabled, evtfoid::regproc
 from pg_event_trigger;
 ```
 
-Expected: `returns = event_trigger`, one event trigger on `ddl_command_end` using this function. If the function is used by an event trigger, revoking the grants from `anon`/`authenticated` should not stop the trigger (event triggers are created by a superuser), but confirm this on a Supabase branch or after a new table is created in a test project before production.
+Observed: `returns = event_trigger`; `anon_exec = true`; `auth_exec = true`; one enabled event trigger `ensure_rls` on `ddl_command_end` uses this function. Revoking the client-role grants should not stop the event trigger, but the revoke itself remains an owner decision and should still be verified with a controlled create-table/RLS check before production sign-off.
 
 ## Decision for the owner
 - Option A: apply the revoke after the read-only checks (recommended).
