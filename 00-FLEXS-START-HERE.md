@@ -1,3 +1,5 @@
+2026-12-10 22:36 UTC | ChatGPT | main → fix/flexs-service-request-accessibility | active | BEFORE • Reproduced homepage keyboard failure on flexs.ca (clean, ArrowDown has no active option, Escape leaves list open). Scope: service search, request steps and French fields, remove decorative map placeholder on lead details. PR #63 and active #64 excluded. ALKAO read-only baseline unchanged (75 migrations, 11 active functions). O10 stays blocked after #48652718332. | Add regression coverage, run Marketplace checks and verify public release separately. No customer submission, payment or external notification.
+
 ## 2026-12-10 — A8 Web/PWA Push implementation drafted (PR #64)
 
 - **Scope:** A8 only. No overlap with PR #63 or other project chats. The existing in-app inbox, reminder cron and email outbox remain unchanged as fallbacks.
