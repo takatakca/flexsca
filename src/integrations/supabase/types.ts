@@ -1549,6 +1549,8 @@ export type Database = {
 
       set_notification_preferences: { Args: { p_messages: boolean; p_reminders: boolean }; Returns: undefined }
       set_push_notification_preferences: { Args: { p_new_leads: boolean; p_messages: boolean; p_reminders: boolean }; Returns: undefined }
+      register_push_subscription: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string }; Returns: string }
+      revoke_push_subscription: { Args: { p_endpoint: string }; Returns: boolean }
       provider_sales_summary: { Args: { p_since?: string | null }; Returns: Json }
       create_follow_up: { Args: { p_lead_id: string; p_remind_at: string; p_note?: string | null; p_request_id?: string }; Returns: string }
       collect_due_follow_ups: { Args: Record<string, never>; Returns: number }
