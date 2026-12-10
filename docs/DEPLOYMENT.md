@@ -1,5 +1,28 @@
 # FLEXS deployment runbook
 
+## Public release check — 10 December 2026, 18:05 HNE
+
+[PR #65](https://github.com/takatakca/flexsca/pull/65) merged at [20beb03](https://github.com/takatakca/flexsca/commit/20beb03c9b4dbb1a460209175679d0765f5da44d). The [PR build](https://github.com/takatakca/flexsca/actions/runs/48664750150/job/149574738406) passed all 196 tests, both browser suites, the accessibility checks on 13 signed-in fixture screens, the CSP checks and the Deno checks. The signed-in scenarios use fixtures. They do not establish live data delivery.
+
+The [website workflow](https://github.com/takatakca/flexsca/actions/runs/48666831840/job/149582093681) uploaded the site by FTPS and got HTTP 200. The uploaded ZIP and the public browser still differed after that check.
+
+| What was checked | Website ZIP 16465493116 | Public browser after the FTPS check |
+| --- | --- | --- |
+| Entry | `index-BUJIau9F.js` | `index-BuKnDbyb.js` |
+| Home | `Index-D4DLpiar.js` | `Index-BpCQ2dgY.js` |
+| Search | Active option and Escape passed in CI | Typing “clean” listed House Cleaning. ArrowDown left the active option unset and Escape left the list open. Reproduced on the root page, a new English page and a 390 px French page at 18:04 HNE. |
+
+`/healthz` returned `ok`, consistent with the Docker nginx configuration. This alone cannot identify the active host. The production browser could open the French cleaning questionnaire at 390 px without submitting a request. The uploaded sitemap files held 186 regular pages and 155,634 listing URLs with no duplicates or private paths found. Individual listing availability was not tested.
+
+The [post-upload health check](https://github.com/takatakca/flexsca/actions/runs/48667648670/job/149584969241) passed all 29 checks. It verifies route reachability, redirects, headers, first HTML in both languages, the directory and the first question. Those checks can succeed on an older build.
+
+### How to verify the serving origin
+
+1. Check the active [Coolify resource](https://coolify.takatak.ca/projects) for `flexs.ca`, its source branch, running revision and most recent successful build. Dashboard requests timed out during this check. Confirm that the running application contains #65. Later documentation-only commits may have a different revision. Keep the current database settings, DNS and host routes unchanged.
+2. Run `python3 docs/verify_public_release.py` to check the public JavaScript without signing in or submitting anything. To compare the offline ZIP, run `python3 docs/verify_public_release.py --artifact flexs-website.zip`. Exit 0 means the three feature markers are present. Exit 1 means at least one marker is missing. Exit 2 means the result is inconclusive. The ZIP passed all three checks. A controlled comparison without the keyboard marker returned 1. The public browser check above is independent.
+3. On the home page type “clean”, then ArrowDown and Escape. Confirm a visible active result and dismissal with the input preserved. ArrowUp and Enter should open the questionnaire and retain the supplied city. Repeat in French with “ménage” at phone width. Never submit a live test lead. Verify the professional location section and remote-service answer only in an authorized test account.
+4. Compare public behavior after any deployment. Hashes can differ between builds. Do not close O13, remove a route, or move the database based on HTTP 200 alone.
+
 ## Website redeploy verification — 2026-12-10 22:57 UTC
 
 - Deployment workflow [#48666831840](https://github.com/takatakca/flexsca/actions/runs/48666831840) completed SUCCESS on commit 20beb03 after typecheck, tests, build, sitemap, Apache checks and configured FTPS upload.
