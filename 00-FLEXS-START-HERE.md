@@ -1,5 +1,17 @@
 # 00 — FLEXS — READ FIRST
 
+## 2026-12-10 17:11 EST — A8 Web Push code-only work (BEFORE, signed ChatGPT)
+
+- **BEFORE / main:** resumed from current `main` HEAD `6f016fe801a796110eaf256e64c0ef39f53d030e`. Re-read `AGENTS.md`, this master note, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/TASK_QUEUE.md`, `docs/PROJECT_STATUS.md`, `docs/DEPLOYMENT.md`, `docs/POST_DEPLOY_PROOF_RUNBOOK.md`, `docs/FINALIZATION_AUDIT_2026-12-10.md`, `docs/COMPETITOR_BARK_REVIEW.md`, open PR #63 and its diff, open issues, branches, current workflow runs and the relevant notification migrations/source.
+- **Scope reconciliation:** A8 is the only queued implementation item not owned by another open PR. Current main contains only foreground/background-tab browser alerts (`Notification` API + localStorage), not a service worker, Push API subscription, VAPID delivery or native push. PR #63 is separate security analysis and remains untouched. Existing messages, reminder jobs, email fallback and matching criteria remain the source of truth.
+- **Current verification:** main `6f016fe801a796110eaf256e64c0ef39f53d030e`; CI `48658647702` passed on that exact SHA. Live site workflow `48652726888` passed on `ce88dca81985b7fdae14cff103837d06209ca722`; compare proves only documentation files changed since that check. Backend deployment `48652718332` failed Supabase HTTP 403 before SQL; no rerun is justified until owner O10 is ready.
+- **During scope:** implement consent-based standards Web Push code, service-worker handling, per-account/device subscription storage and idempotent privacy-safe event delivery, with tests and deployment metadata. This is **code/CI only**. Do not deploy or apply migrations/functions, set VAPID or other secrets, activate subscriptions, send notifications, change DNS/hosting, or alter ALKAO data in this pass.
+- **Hard boundaries:** no purchases/payments/subscriptions, no paid provider, no customer data in push payloads, no writes to shared ticketing schemas/tables, no production changes. VAPID private key remains a future owner-managed Supabase secret; native push remains O7.
+- **External coordination:** Google Drive connector is not available in this session, so no Drive note can be read or written; GitHub is the canonical trace here. No other project's scope is touched.
+- **AFTER target:** branch-only implementation and CI evidence; leave O10 (valid ALKAO Management PAT + ≤48 h backup/PITR and one guarded deployment), O12 (VAPID secret + actual device opt-in/delivery/revoke), O13, O5, O6, O7, O8, O11, independent customer-sale observation O2 and written cutover decision explicitly open. Do not send the TERMINÉ email while any gate remains.
+
+Signed: **ChatGPT (OpenAI)** — 2026-12-10 17:11 EST. No production actions performed.
+
 ## 2026-12-10 EST — FLEXS finalization audit (Matt's order; BEFORE, signed ChatGPT)
 
 - **Dépôt identifié sans ambiguïté :** `takatakca/flexsca`, branche `main`, HEAD initial `7b8558ddd1ba821968a0262c1aba0431d77c5b40`. Le dépôt public `samsinai/FLEXS` est un autre projet et n'a pas été utilisé.
