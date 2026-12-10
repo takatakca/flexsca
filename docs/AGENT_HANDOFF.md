@@ -1,5 +1,18 @@
 # FLEXS agent handoff
 
+## 2026-12-10 finalization handoff — current verified state
+
+Signed: ChatGPT (Matt's order). Full audit: [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md).
+
+- Exact repository takatakca/flexsca. At audit start, main HEAD was 7b8558d. Main CI #48653801013 succeeded; Live site check #48652726888 succeeded on ce88dca; compare confirms only running-note files changed after the check.
+- Sole open PR is #63, draft/docs-only; its proposed rls_auto_enable() revoke remains an owner decision. No open issues.
+- Backend Deploy #48652718332 failed HTTP 403 at deploy. Documented live ALKAO state remains 75 migrations (two Dec-6 pending), 11 active functions and stripe-webhook v9. O10 token and ≤48-hour backup/PITR proof are required before one guarded rerun. No live migration or function changed.
+- Website check passes but hosting origin remains unresolved (Coolify vs FTPS; O13). O5 Twilio/SMS/calls are not configured; A8/O12 full Web Push/device proof remains outstanding. Android has not been phone-tested or published; iOS is not compiled. O6/O7/O8/O11 and written cutover approval remain owner items.
+- Competitor reviews include 2026-12-10 public checks of Bark, HomeStars and RénoAssistance. Current code contains map/list, free-lead/spotlight filters, /services index and Pricing; phone label remains correctly “Phone provided”.
+- No code, production, secret, purchase, signing, account, DNS, host, deletion or external-send action. Drive connector unavailable; logs remain in GitHub.
+
+## 2026-12-06 finalization handoff — prior verified state
+
 ## 2026-12-06 finalization handoff — current verified state
 
 Signed: Taktak. Read `00-FLEXS-START-HERE.md`, `WORKLOG.md`, `TASK_QUEUE.md`, `PROJECT_STATUS.md`, `PRODUCTION_AUDIT_2026-12-06.md`, and `COMPETITOR_BARK_REVIEW.md` before further work.

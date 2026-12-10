@@ -1,6 +1,6 @@
 # FLEXS competitive review 2 — HomeStars (Canada) and RénoAssistance (Québec)
 
-**Date:** 2026-12-09. **Signed:** Claude (Sonnet 5.5, cloud session). **Scope:** public pages only, no paid-account teardown. Complements `COMPETITOR_BARK_REVIEW.md` (Bark, 2026-12-06). Nothing here is a decision; items marked "owner" need Matt.
+**Date:** 2026-12-09; verified again 2026-12-10. **Signed:** Claude (Sonnet 5.5, cloud session), update: ChatGPT finalization audit. **Scope:** public pages only, no paid-account teardown. Complements COMPETITOR_BARK_REVIEW.md (Bark, 2026-12-06; official pricing page reopened 2026-12-10). Nothing here is a decision; items marked owner need Matt.
 
 ## What the competitors publicly say
 
@@ -26,3 +26,12 @@ Category questionnaire, quotes side by side, verified-relationship reviews, cred
 
 ## Not verified
 Competitor prices in Canada, review volumes, RénoAssistance verification rules and fees. No competitor account was created and nothing was purchased.
+
+
+## 2026-12-10 public-page re-verification
+
+- **HomeStars:** its official How it works page says job posting is free, customers can add project photos for more accurate quotes, matching alerts relevant local professionals, and homeowners compare quotes, profiles, work history and reviews. Contact details are shared at the homeowner's choice. The site footer exposes profession and city discovery pages. No paid pro account was created.
+- **RénoAssistance:** the live detailed customer process confirms up to three quotes, an advisor who helps compare, and a 360-degree contractor process covering judicial record, current insurance, appropriate licences, solvency and customer experience. Its contractor FAQ says no joining/annual fee and payment only when a project is won, as a percentage. These are competitor claims, not independently audited certifications.
+- **FLEXS comparison:** current repository code includes guided intake, side-by-side quotes, private contact entitlement, relationship-verified reviews, Quebec public directory and visible credit costs. It does not prove equivalent multi-factor contractor screening or live push delivery. Do not use verified-contractor wording based only on a public RBQ listing; O6 owner/legal review remains required.
+- **Conversion model:** free homeowner posting and assisted matching (HomeStars/RénoAssistance) differ from FLEXS credit unlocks; this is a pricing/business decision, not a technical defect to change without Matt. HomeStars' photo step is a useful benchmark; FLEXS private attachments remain subject to production malware/quota/retention gates.
+- **Performance limits:** no fresh side-by-side Web Vitals/Lighthouse numbers were available in this session. Historical FLEXS mobile CLS/image-size results remain documented elsewhere and are not represented as a current competitor speed comparison.

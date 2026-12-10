@@ -1,6 +1,16 @@
 # FLEXS project status
 
-Last reviewed: 2026-12-06. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
+## Finalization verification — December 10, 2026 (America/Toronto)
+
+**Status: PARTIAL; not certified 100% LIVE.** See [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md) for complete evidence and competitor benchmark.
+
+- Main CI [#48653801013](https://github.com/takatakca/flexsca/actions/runs/48653801013) succeeded on application code at HEAD 7b8558d. Public-site check [#48652726888](https://github.com/takatakca/flexsca/actions/runs/48652726888) succeeded on ce88dca; only note files changed afterward.
+- Latest backend deploy [#48652718332](https://github.com/takatakca/flexsca/actions/runs/48652718332) failed at guarded deploy with Supabase HTTP 403. Two December-6 migrations remain absent; stripe-webhook remains v9. No SQL/function deployment completed.
+- PR #63 is the only open PR; draft/docs-only and awaiting owner decision on rls_auto_enable(). No open issues found.
+- O13 hosting origin, O10 authorized token + backup proof, O5 Twilio, A8/O12 Web Push, O6 legal review, O7 mobile store/device, O11 flex.ca, O8 optional credentials and written cutover approval remain unresolved.
+- No production, code, secret, payment, signing, account, domain, external-send or deletion action was performed. Google Drive connector unavailable; no retries.
+
+Last reviewed: 2026-12-10. Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca). Main branch: `main`. The sections below this one are the history, oldest facts last reviewed on the date each carries.
 
 ## Website deployment — December 6, 2026
 

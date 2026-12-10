@@ -1,12 +1,18 @@
 # FLEXS task queue
 
-Updated 2026-12-06. One line per item, in order. **Owner** items need the owner's hands (a key, a setting, a decision); everything else can be picked up by any agent. Tick an item only when it is verified, and say how.
+Updated 2026-12-10. One line per item, in order. **Owner** items need the owner's hands (a key, a setting, a decision); everything else can be picked up by any agent. Tick an item only when it is verified, and say how.
 
-## Waiting on the owner (nothing else blocks launch)
+## Latest verification — 2026-12-10
+
+- Main CI [#48653801013](https://github.com/takatakca/flexsca/actions/runs/48653801013) succeeded on application code at HEAD 7b8558d; public Live site check [#48652726888](https://github.com/takatakca/flexsca/actions/runs/48652726888) succeeded on ce88dca (later compare was notes-only).
+- Backend deploy [#48652718332](https://github.com/takatakca/flexsca/actions/runs/48652718332) failed HTTP 403 at guarded deploy. Do not retry until O10 token and backup/PITR prerequisites are supplied.
+- Only open PR is #63 (draft, documentation-only, owner decision required); no open issues. Full audit: [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md).
+
+## Waiting on the owner (remaining launch and full-certification gates)
 
 | # | Item | Done when |
 | --- | --- | --- |
-| O10 | Production backend workflow [47590992117](https://github.com/takatakca/flexsca/actions/runs/47590992117) received HTTP 403 for ALKAO before SQL. Replace the GitHub production secret `SUPABASE_ACCESS_TOKEN` with a token authorized for this project. The live connector confirms 75 migrations applied and the two approved migrations `20261206001000`/`20261206002000` absent; the deployed `stripe-webhook` v9 still uses the old reversal RPC. The available connector cannot verify the required completed backup/PITR point within 48 hours, so no DDL or webhook deployment was attempted. | Guarded deployment verifies recent recovery point, applies both versions, verifies service-role-only RPC permissions, then deploys and verifies the matching webhook |
+| O10 | Latest workflow [#48652718332](https://github.com/takatakca/flexsca/actions/runs/48652718332) on 2026-12-10 reached guarded deploy and received Supabase HTTP 403 before SQL. Replace GitHub production SUPABASE_ACCESS_TOKEN with a Supabase Management API token authorized for ALKAO. Documented live baseline is 75 migrations; 20261206001000/20261206002000 absent; stripe-webhook v9. Backup/PITR point within 48 h is not independently proven by available tools. No migration/webhook deployment completed. | Confirm authorized token and recovery point ≤48 h; run guarded sequence once; verify ledger, service-role permissions, deployed webhook and post-deploy proof |
 | O11 | Owner finding 5 Dec 02:15 (his own browser check): `https://flex.ca` shows a GoDaddy "Launching Soon" parking page; the live FLEXS site is `https://flexs.ca` (homepage, /guides with 12 guides and a guide article all render). The repo, Coolify and the Live site check only know `flexs.ca`. Claude cannot see who owns `flex.ca` or whether the parking is intended. If the owner owns `flex.ca` and wants it to open FLEXS, that is an owner step: DNS at GoDaddy (A/CNAME to the Coolify host, or a 301 forward to `https://flexs.ca`), plus the domain added in Coolify so TLS is issued. A 301 forward to `flexs.ca` is the simplest and keeps one address for search engines. If he does not own or want it, nothing to do. | Owner: decide, then DNS at GoDaddy |
 | O13 | Hosting source of truth: GitHub Actions successfully uploads through configured FTPS credentials to the host labelled MochaHost/cPanel, while the owner checklist says Coolify. Confirm whether FTPS is primary or mirror and verify DNS/TLS/origin. Do not remove either deployment path until confirmed. | One authoritative origin and deployment path documented and verified; obsolete path removed only after owner's decision |
 | O12 | Push delivery: after A8 is implemented and O10 is cleared, place the Web Push VAPID private key only in ALKAO Edge Function secrets and the public key in the frontend build configuration. No key in Git or chat; no paid provider or subscription. | Web/PWA push delivered to an opted-in device, revoked after opt-out, and verified with an actual device. Native push additionally follows O7. |

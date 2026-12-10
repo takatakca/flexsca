@@ -1,6 +1,6 @@
 # Post-deploy proof runbook (ready to run once O10 is cleared)
 
-Last re-verified read-only: 2026-12-10 (main e556492): Dec-6 migrations absent online, 11 Edge Functions unchanged, Deploy last run 2026-12-06 failure, only PR 63 (draft) open. Nothing was run on production.
+Last re-verified read-only: 2026-12-10 (main audit started at 7b8558d): Dec-6 migrations absent online, 11 Edge Functions unchanged, stripe-webhook v9. Main CI #48653801013 passed; Live site check #48652726888 passed on app SHA ce88dca (only running notes changed afterward). Latest Deploy #48652718332 (2026-12-10) failed with Supabase HTTP 403. PR #63 remains the only open PR (draft). Nothing was successfully applied to production.
 
 Do not start until the owner has replaced the Supabase token in the GitHub secret of the takatakca organisation and given a backup/PITR proof of 48 h or less. Nothing below was run on production in advance.
 

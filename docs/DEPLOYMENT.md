@@ -1,5 +1,11 @@
 # FLEXS deployment runbook
 
+## Finalization re-verification — 2026-12-10 (America/Toronto)
+
+- Main CI [#48653801013](https://github.com/takatakca/flexsca/actions/runs/48653801013) passed on app code at HEAD 7b8558d. Live site check [#48652726888](https://github.com/takatakca/flexsca/actions/runs/48652726888) passed on ce88dca; only running notes changed afterward.
+- Latest guarded backend deployment [#48652718332](https://github.com/takatakca/flexsca/actions/runs/48652718332) failed with Supabase HTTP 403. No migration or function deployment followed. Do not retry until O10 token is authorized for ALKAO and backup/PITR ≤48 h is confirmed; then follow POST_DEPLOY_PROOF_RUNBOOK.md.
+- Live site health does not resolve O13: active FTPS/MochaHost upload and documented Coolify origin still conflict. No host path or DNS was changed. Full status and benchmark: [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md).
+
 Scope: `takatakca/flexsca`; frontend `https://flexs.ca`; production backend Supabase project ALKAO (`ysghtkallwuoodwqgkjm`, ca-central-1). **Hosting source of truth is unresolved:** `docs/GO_LIVE_CHECKLIST.md` says Coolify, while `.github/workflows/deploy-website.yml` has active FTPS credentials and successfully uploads to the configured Apache/MochaHost target on main pushes. Both paths may be configured; the available evidence does not prove which origin DNS serves. See O13 in `TASK_QUEUE.md`. Do not disable either path or change DNS until the owner confirms the intended origin.
 
 ## Verified automation
