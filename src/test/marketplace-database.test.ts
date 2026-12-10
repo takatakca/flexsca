@@ -955,7 +955,7 @@ describe('administrator integration operations',()=>{
 
 
 describe("consented Web Push delivery", () => {
-  const buyerEndpoint = "https://push.example.test/subscription/buyer";
+  const buyerEndpoint = "https://fcm.googleapis.com/fcm/send/buyer-test-subscription";
   beforeAll(async () => {
     await asRole("service_role");
     await db.query(
@@ -1023,7 +1023,7 @@ describe("consented Web Push delivery", () => {
     await db.query("INSERT INTO public.provider_services(user_id,title) VALUES($1,$2)", [pro, category]);
     await db.query(
       "INSERT INTO public.push_subscriptions(user_id,endpoint,p256dh,auth) VALUES($1,$2,$3,$4)",
-      [pro, "https://push.example.test/subscription/pro", "c".repeat(87), "d".repeat(24)],
+      [pro, "https://updates.push.services.mozilla.com/wpush/v2/pro-test-subscription", "c".repeat(87), "d".repeat(24)],
     );
     await db.query(
       "INSERT INTO public.notification_preferences(user_id,push_new_leads) VALUES($1,true) ON CONFLICT(user_id) DO UPDATE SET push_new_leads=true",
