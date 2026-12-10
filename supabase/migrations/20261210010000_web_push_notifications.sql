@@ -145,7 +145,7 @@ CREATE TRIGGER queue_push_new_lead AFTER INSERT ON public.leads
 
 CREATE OR REPLACE FUNCTION public.claim_push_batch(p_limit integer DEFAULT 50)
 RETURNS TABLE(
-  id uuid, lease_id uuid, event_key uuid, endpoint text, p256dh text, auth text,
+  id uuid, lease_id uuid, endpoint text, p256dh text, auth text,
   event_kind text, target_path text
 )
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
@@ -183,9 +183,9 @@ BEGIN
     UPDATE public.push_outbox q
     SET status='sending',lease_id=gen_random_uuid(),leased_at=now(),attempts=q.attempts+1
     FROM picked p WHERE q.id=p.id
-    RETURNING q.id,q.subscription_id,q.lease_id,q.event_key,q.event_kind,q.target_path
+    RETURNING q.id,q.subscription_id,q.lease_id,q.event_kind,q.target_path
   )
-  SELECT c.id,c.lease_id,c.event_key,s.endpoint,s.p256dh,s.auth,c.event_kind,c.target_path
+  SELECT c.id,c.lease_id,s.endpoint,s.p256dh,s.auth,c.event_kind,c.target_path
   FROM claimed c JOIN public.push_subscriptions s ON s.id=c.subscription_id;
 END;
 $$;
