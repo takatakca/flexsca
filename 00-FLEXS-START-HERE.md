@@ -1,5 +1,17 @@
 # 00 — FLEXS — READ FIRST
 
+## 2026-12-10 EST — FLEXS finalization audit (Matt's order; BEFORE, signed ChatGPT)
+
+- **Dépôt identifié sans ambiguïté :** `takatakca/flexsca`, branche `main`, HEAD initial `7b8558ddd1ba821968a0262c1aba0431d77c5b40`. Le dépôt public `samsinai/FLEXS` est un autre projet et n'a pas été utilisé.
+- **Notes lues :** `AGENTS.md`, `00-FLEXS-START-HERE.md`, `WORKLOG.md`, `PROJECT_STATUS.md`, `TASK_QUEUE.md`, `AGENT_HANDOFF.md`, `DEPLOYMENT.md`, `DECISIONS.md`, `FLEXS_RELEASE.md`, `FLEXS_PRODUCT_ROADMAP.md`, `FLEXS_ECOSYSTEM_INTEGRATION.md`, `MOBILE_APPS.md`, les audits/cutover/runbooks du 6–10 décembre et les deux revues concurrentielles. Les équivalents de JOURNAL-AGENTS/RELEVE sont les deux journaux ci-dessus et les audits de production; aucun fichier séparé portant ces noms n'a été trouvé.
+- **GitHub :** PR ouverte #63 seulement (brouillon, docs seulement, non fusionnée/non mergeable); aucun issue ouvert. `Marketplace checks` #48653801013 a réussi sur HEAD `7b8558d`. `Live site check` #48652726888 a réussi sur `ce88dca`; la comparaison `ce88dca...7b8558d` ne contient que deux fichiers de notes, donc le code est identique depuis ce contrôle.
+- **Backend :** `Deploy FLEXS backend` #48652718332 a échoué à l'étape de déploiement avec HTTP 403 de Supabase. Le relevé de production disponible indique 75 migrations, dernière `20261201030000`, deux migrations du 6 décembre absentes (`20261206001000`, `20261206002000`), 11 fonctions Edge actives et `stripe-webhook` v9. Ne pas réessayer avant O10.
+- **État produit :** site public contrôlé par le workflow; application Android non testée sur téléphone et non publiée; iOS non compilée; aucun magasin publié. `lead-call-inbound` est 503 sans configuration Twilio; notifications browser seulement quand l'espace pro reste ouvert, pas de Web Push/native push. L'origine Coolify vs FTPS et la bascule Supabase restent des décisions du propriétaire.
+- **Benchmark (pages officielles consultées le 10 décembre) :** Bark affiche le coût des crédits avant contact et ne prend pas de commission; HomeStars met en avant le dépôt gratuit, les photos du projet, les soumissions et l'avis du propriétaire; RénoAssistance offre jusqu'à trois soumissions, un accompagnement et une vérification multi-critères, facture l'entrepreneur quand il gagne. FLEXS a déjà questionnaire, comparaison de soumissions, profils/avis relationnels et portefeuille de crédits; les écarts concrets restent vérification opérationnelle, push livré, SMS/appels réels et ciblage géographique plus fin.
+- **Aucune mutation :** aucun changement applicatif/production, secret, webhook, paiement, signature, compte, DNS, déploiement, suppression, message externe ou courriel envoyé. Le navigateur et l'egress de cette session ne peuvent pas charger directement `flexs.ca`; la preuve live retenue est l'exécution GitHub ci-dessus.
+- **Google Drive :** connecteur absent des outils disponibles ici; aucune tentative répétée. Les notes de cette mission restent dans GitHub.
+- **DURING :** mettre à jour les notes opérationnelles et le benchmark avec ces preuves; tout prérequis propriétaire demeure bloquant.
+
 Signed: **Claude (Claude Code cloud session on `takatakca/flexsca`)**. First written 2026-11-13 03:17 EST. Every agent updates this file on `main` before, during and after work.
 
 ## 2026-12-10 EST (2) — Coolify migration, 2e passe lecture seule + liste de bascule (signé Claude, session de Matt)
