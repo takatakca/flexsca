@@ -2,6 +2,16 @@
 
 Signed: **Claude (Claude Code cloud session on `takatakca/flexsca`)**. First written 2026-11-13 03:17 EST. Every agent updates this file on `main` before, during and after work.
 
+## 2026-12-10 EST — Coolify migration, lecture seule (signé Claude, session de Matt)
+
+- **BEFORE :** relu notes Drive (ALKAO 12-08, CUBAFOOD, INNTIME, NUTRISHAKE) et ce dépôt (AGENTS, ce fichier, WORKLOG, DEPLOYMENT, MIGRATION_VERIFICATION, TASK_QUEUE).
+- **Vérifié :** flexs.ca, emploidirect.ca, globesecure.ca, actionavocat.ca, takatak.ca répondent 200; `sb-alkao.takatak.ca` répond 401 sans clé (passerelle en ligne), aucune fonction installée; ressources Coolify ALKAO en Running.
+- **Non vérifié :** liste live des fonctions du projet cloud ALKAO (connecteur Supabase en Bad Gateway deux fois).
+- **Aucune modification :** pas de secret, pas d'installation serveur, pas de suppression ni pause de projet.
+- **Détail et blocages :** `docs/COOLIFY_MIGRATION_STATE_2026-12-10.md`. Prochaine étape : accord écrit de Matt pour la bascule de flexs.ca (production, Stripe LIVE), secrets saisis par lui, webhook Stripe, O13.
+
+— signé : Claude
+
 ## 2026-12-09 16:50 EST — reprise Taktak (BEFORE / audit / blocage O10)
 
 - **BEFORE — signé Taktak :** relu les notes canoniques GitHub (AGENTS, WORKLOG, TASK_QUEUE, AGENT_HANDOFF, PROJECT_STATUS, DEPLOYMENT, PRODUCTION_AUDIT, GO_LIVE_CHECKLIST, MOBILE_APPS, readiness et scripts) et le dossier Drive FLEXS, le maître 00 et la dernière note horaire 20:55 UTC.
