@@ -132,6 +132,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule sans jeton: migrations 6 dec absentes, 11 fonctions Edge actives inchangees, live check OK, CI main vert (0ec977c), 1 PR (#63 brouillon non appliquee), Deploy non relance, rien en production | attendre Matt (O10, #63); runbook pret
 2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule sans jeton: migrations 6 dec absentes, 11 fonctions Edge actives inchangees, live check OK, CI main vert (fec5585), 1 PR (#63 brouillon non appliquee), Deploy non relance, rien en production | attendre Matt (O10, #63); runbook pret
 2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule sans jeton: migrations 6 dec absentes, live check OK, CI main vert (42c948d), 1 PR (#63 brouillon non appliquee), Deploy non relance; advisors securite relus (lecture seule, aucun changement sans ordre: 40 INFO RLS sans policy, 3 vues SECURITY DEFINER (ERROR), pg_net en public, 5 fonctions anon + 44 authenticated SECURITY DEFINER dont rls_auto_enable) | attendre Matt (O10, #63, ordre sur advisors)
 2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule sans jeton: migrations 6 dec absentes, 11 fonctions Edge actives inchangees, live check OK, CI main vert (b9230a9), 1 PR (#63 brouillon non appliquee), Deploy non relance, rien en production | attendre Matt (O10, #63); runbook pret
