@@ -1,3 +1,9 @@
+## 2026-12-10 23:17 UTC — Direct public asset 404 after second FTPS upload
+
+- The second deployment job log [#48669479079](https://github.com/takatakca/flexsca/actions/runs/48669479079/job/149591379329) built the correct asset `dist/assets/index-BUJIau9F.js`, uploaded 216 files / 6,387,703 bytes and stated `File content is the same, doing nothing: assets/index-BUJIau9F.js` at 23:11:22Z. The resulting public URL `https://flexs.ca/assets/index-BUJIau9F.js` was directly checked at 23:14 HNE and returned **404 Not Found with an nginx footer** (recorded in the latest master note and DEPLOYMENT.md).
+- The subsequent no-cache/nonce public check [#48670260746](https://github.com/takatakca/flexsca/actions/runs/48670260746) also failed the release marker test: public entry remains `assets/index-BuKnDbyb.js`; old chunks `Index-BpCQ2dgY.js`, `ServiceFlowModal-B4UdJA5B.js`, `LeadDetail-Du-Acpfz.js` miss the three PR #65 markers. All 29 generic live checks pass, so this is a document-root/origin/revision mismatch, not general site reachability.
+- **O13 owner action:** compare the FTPS remote directory (where the action says the new hashed file is unchanged) with the actual public document root and the active Coolify resource/image serving `flexs.ca`; inspect DNS/reverse-proxy routing, source branch and running revision. Correct deployment path only after confirming the serving origin. Do not upload again, alter DNS/routes, change database settings, or remove either publish path in this agent pass. No direct Coolify admin control/session is available here.
+
 ## Website public release mismatch — 2026-12-10 23:16 UTC
 
 - After two successful FTPS website runs (#48666831840 and #48669479079), the generated release ZIP #16466527588 was verified offline with all three PR #65 feature markers.

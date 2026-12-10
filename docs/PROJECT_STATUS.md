@@ -1,5 +1,9 @@
 # FLEXS project status
 
+## Finalization update — December 10, 2026, 23:17 UTC
+
+**Status: NOT 100% LIVE.** Second FTPS deployment succeeded, but its exact new entry file `https://flexs.ca/assets/index-BUJIau9F.js` returns nginx 404. FTPS reports the file unchanged on its target. Public check #48670260746 (unique query/no-store) still serves old `index-BuKnDbyb.js`; three #65 release markers absent; 29 ordinary URL checks pass. O13 is an owner-only serving-root/Coolify/DNS-routing decision; no DNS/host/db changes or repeat upload performed. A8 PR #64 CI is fully green (#48668994309) but remains draft/not deployed pending O10/O12. O10 deploy #48652718332 remains Supabase HTTP 403 before SQL. No payments; no completion email.
+
 ## Finalization update — December 10, 2026, 23:16 UTC
 
 **Status: NOT 100% LIVE.** PR #65 is merged and its build artifact is correct, but two post-FTPS public release checks (#48669949758 and #48670260746) still fetch the old served bundle `index-BuKnDbyb.js`; the latter uses unique per-resource nonce/no-store. 29 general live checks pass, release marker verification fails. O13 now clearly requires owner inspection of the actual Coolify serving resource, source branch and running revision; no DNS, hosting route or database change was made. A8 PR #64 is draft/open but all Marketplace checks #48668994309 passed; no push deployed or real device proof. Backend O10 remains Supabase HTTP 403 before SQL in #48652718332. Owner actions O10/O12/O13/O5/O6/O7/O8/O11/O2/written cutover remain open. No purchases/payments; completion email not sent.
