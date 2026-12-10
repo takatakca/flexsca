@@ -28,15 +28,21 @@ export type Database = {
       }
 
       notification_preferences: {
-        Row: { user_id: string; messages: boolean; reminders: boolean; email: boolean }
-        Insert: { user_id: string; messages?: boolean; reminders?: boolean; email?: boolean }
-        Update: { messages?: boolean; reminders?: boolean; email?: boolean }
+        Row: { user_id: string; messages: boolean; reminders: boolean; email: boolean; push_new_leads: boolean; push_messages: boolean; push_reminders: boolean }
+        Insert: { user_id: string; messages?: boolean; reminders?: boolean; email?: boolean; push_new_leads?: boolean; push_messages?: boolean; push_reminders?: boolean }
+        Update: { messages?: boolean; reminders?: boolean; email?: boolean; push_new_leads?: boolean; push_messages?: boolean; push_reminders?: boolean }
         Relationships: []
       }
       notifications: {
         Row: { id: string; user_id: string; lead_id: string | null; support_ticket_id: string | null; title: string; read_at: string | null; created_at: string }
         Insert: { user_id: string; lead_id?: string | null; title: string }
         Update: { read_at?: string | null }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: { id: string; user_id: string; endpoint: string; p256dh: string; auth: string; created_at: string }
+        Insert: { id?: string; user_id: string; endpoint: string; p256dh: string; auth: string; created_at?: string }
+        Update: { endpoint?: string; p256dh?: string; auth?: string }
         Relationships: []
       }
       lead_refund_requests: {

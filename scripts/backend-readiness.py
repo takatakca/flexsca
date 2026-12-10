@@ -10,16 +10,16 @@ import sys
 
 PROJECT = 'ysghtkallwuoodwqgkjm'
 ROOT = Path(__file__).resolve().parents[1]
-FUNCTIONS = {'create-checkout-session', 'stripe-webhook', 'takatak-attribution-worker', 'takatak-opportunity-intake', 'delete-account', 'ai-assist'}
+FUNCTIONS = {'create-checkout-session', 'stripe-webhook', 'takatak-attribution-worker', 'takatak-opportunity-intake', 'delete-account', 'ai-assist', 'push-delivery'}
 SECRETS = {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'}
 # The TAKATAK link is optional for launch (owner item O8): its absence is reported, it does not stop a deployment.
-OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET'}
+OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET', 'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT'}
 # Migrations the owner approved for release, by version. Anything else pending stops the deployment.
 APPROVED_MIGRATIONS = {'20261010090000', '20261014194000', '20261015093000', '20261016190000', '20261113080000', '20261113090000', '20261113100000',
                        # 2026-12-01, pull request 51: account phone and call codes, reports, agreements. Dry-run on the live database the same day.
                        '20261201010000', '20261201020000', '20261201030000',
                        # Credit ledger links and notification receipts. Reviewed with this release.
-                       '20261206001000', '20261206002000'}
+                       '20261206001000', '20261206002000', '20261210010000'}
 
 class ReadinessError(Exception):
     pass

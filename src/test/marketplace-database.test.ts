@@ -952,3 +952,87 @@ describe('administrator integration operations',()=>{
     expect(String(await scalar(`SELECT my_call_code('${dealLead}')`))).toMatch(/^\d{6}$/);
   });
 });
+
+
+describe("consented Web Push delivery", () => {
+  const buyerEndpoint = "https://push.example.test/subscription/buyer";
+  beforeAll(async () => {
+    await asRole("service_role");
+    await db.query(
+      "INSERT INTO public.push_subscriptions(user_id,endpoint,p256dh,auth) VALUES($1,$2,$3,$4)",
+      [buyer, buyerEndpoint, "a".repeat(87), "b".repeat(24)],
+    );
+    await db.query(
+      "INSERT INTO public.notification_preferences(user_id,push_messages,push_new_leads,push_reminders) VALUES($1,true,true,true) ON CONFLICT(user_id) DO UPDATE SET push_messages=true,push_new_leads=true,push_reminders=true",
+      [buyer],
+    );
+  });
+
+  it("keeps browser subscriptions private and account-owned", async () => {
+    await asRole("authenticated", other);
+    expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions"))).toBe(0);
+    await expect(db.query(
+      "INSERT INTO public.push_subscriptions(user_id,endpoint,p256dh,auth) VALUES($1,$2,$3,$4)",
+      [buyer, "https://push.example.test/forged", "a".repeat(87), "b".repeat(24)],
+    )).rejects.toThrow();
+    await asRole("authenticated", buyer);
+    expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions"))).toBe(1);
+    await expect(db.query("SELECT count(*) FROM public.push_outbox")).rejects.toThrow();
+  });
+
+  it("queues generic message pushes and rechecks consent immediately before sending", async () => {
+    await asRole("service_role");
+    await db.query(
+      "INSERT INTO public.lead_messages(lead_id,agent_id,sender_type,message) VALUES($1,$2,'pro',$3)",
+      [lead, pro, "PRIVATE MESSAGE MUST NEVER ENTER PUSH"],
+    );
+    const { rows: queued } = await db.query<{ id: string; event_kind: string; target_path: string }>(
+      "SELECT id,event_kind,target_path FROM public.push_outbox WHERE user_id=$1 ORDER BY created_at DESC LIMIT 1",
+      [buyer],
+    );
+    expect(queued).toHaveLength(1);
+    expect(queued[0]).toMatchObject({ event_kind: "message", target_path: "/app/notifications" });
+    const { rows: batch } = await db.query<{ id: string; lease_id: string }>("SELECT id,lease_id FROM public.claim_push_batch(10)");
+    expect(batch).toHaveLength(1);
+    await db.query("UPDATE public.notification_preferences SET push_messages=false WHERE user_id=$1", [buyer]);
+    const authorized = await db.query<{ allowed: boolean }>(
+      "SELECT public.authorize_push_delivery($1,$2) AS allowed", [batch[0].id, batch[0].lease_id],
+    );
+    expect(authorized.rows[0].allowed).toBe(false);
+    const completed = await db.query<{ completed: boolean }>(
+      "SELECT public.complete_push_delivery($1,$2,'skipped') AS completed", [batch[0].id, batch[0].lease_id],
+    );
+    expect(completed.rows[0].completed).toBe(true);
+    const status = await db.query<{ status: string }>("SELECT status FROM public.push_outbox WHERE id=$1", [queued[0].id]);
+    expect(status.rows[0].status).toBe("skipped");
+  });
+
+  it("queues new matching leads only for opted-in subscribed professionals", async () => {
+    await asRole("service_role");
+    await db.query(
+      "INSERT INTO public.provider_profiles(user_id,company_name,city,province) VALUES($1,'Push test professional','Toronto','ON') ON CONFLICT(user_id) DO UPDATE SET city='Toronto'",
+      [pro],
+    );
+    const category = await scalar(`SELECT category FROM public.leads WHERE id='${lead}'`);
+    await db.query("INSERT INTO public.provider_services(user_id,title) VALUES($1,$2)", [pro, category]);
+    await db.query(
+      "INSERT INTO public.push_subscriptions(user_id,endpoint,p256dh,auth) VALUES($1,$2,$3,$4)",
+      [pro, "https://push.example.test/subscription/pro", "c".repeat(87), "d".repeat(24)],
+    );
+    await db.query(
+      "INSERT INTO public.notification_preferences(user_id,push_new_leads) VALUES($1,true) ON CONFLICT(user_id) DO UPDATE SET push_new_leads=true",
+      [pro],
+    );
+    await asRole("anon");
+    const created = await db.query<{ id: string }>(
+      "SELECT submit_lead($1,'Toronto','Toronto',NULL,'Push test customer','push-test@example.test') AS id",
+      [category],
+    );
+    await asRole("service_role");
+    const rows = await db.query<{ event_kind: string; target_path: string }>(
+      "SELECT event_kind,target_path FROM public.push_outbox WHERE user_id=$1 AND event_key=$2",
+      [pro, created.rows[0].id],
+    );
+    expect(rows.rows).toEqual([{ event_kind: "new_lead", target_path: "/app/leads" }]);
+  });
+});
