@@ -15,7 +15,7 @@
 1. Clear O10 first: the authorized ALKAO Supabase Management PAT and the guarded deployment prerequisites in `POST_DEPLOY_PROOF_RUNBOOK.md`. Never bypass the guarded workflow or paste tokens in chat.
 2. Generate one long-lived VAPID key pair locally and retain the private key only in an approved secret manager. Do not regenerate it on each release. With Node installed, a temporary local install can generate the pair without changing the project manifest: `npm install --no-save --package-lock=false web-push@4.0.0`, then `node -e "const p=require('web-push'); console.log(JSON.stringify(p.generateVAPIDKeys()))"`.
 3. Add the **private** key and public key as Supabase Edge Function secrets for `push-delivery`: `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`; set `VAPID_SUBJECT` to a monitored `mailto:` contact or the FLEXS HTTPS origin. Never commit either key.
-4. Add only the **public** key as the GitHub Actions production environment variable `VITE_WEB_PUSH_PUBLIC_KEY`. The website workflow exposes this variable to Vite; it is not a secret.
+4. Add only the **public** key as a GitHub repository or organization Actions variable named `VITE_WEB_PUSH_PUBLIC_KEY`. The website workflow exposes this variable to Vite; it is public configuration, not a secret. Do not store the private key in GitHub variables.
 5. After reviewing and merging the code PR, run the guarded backend deployment only when O10 is green. Verify migration `20261210010000`, function `push-delivery` ACTIVE, and that missing/invalid VAPID settings return `push_not_configured` without claiming queue rows.
 6. On a real HTTPS browser/device, sign in as a dedicated owner-controlled test professional, set that account's email preference off, explicitly enable push on the device, opt in to each event type separately, create one synthetic generic notification for the test account and verify receipt/open navigation. Switch the event preference off and confirm no further delivery; remove the device subscription and confirm the queue rows cascade away. Do not use a real customer's account or details.
 7. Repeat on supported target browsers. Native Capacitor push is a separate O7 release gate and is not implemented by this Web Push path.
@@ -23,3 +23,8 @@
 ## Delivery semantics and safety
 
 Delivery is at-least-once if the push service accepts a message but the worker cannot acknowledge it; a stable push topic helps collapse duplicates. The worker checks the latest account preference immediately before delivery. A send already in flight cannot be recalled. Do not mark A8/O12 complete until real-device opt-in, delivery, opt-out and revocation evidence is recorded in `WORKLOG.md`.
+
+
+## CI correction log
+
+- 2026-12-10: the first PR CI run failed at TypeScript checking because the generated RPC type was duplicated. The duplicate declaration was removed; the next CI run must be green before A8 code can be called CI-complete.
