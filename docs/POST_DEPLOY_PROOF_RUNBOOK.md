@@ -1,6 +1,6 @@
 # Post-deploy proof runbook (ready to run once O10 is cleared)
 
-Last re-verified read-only: 2026-12-10 (main audit started at 7b8558d): Dec-6 migrations absent online, 11 Edge Functions unchanged, stripe-webhook v9. Main CI #48653801013 passed; Live site check #48652726888 passed on app SHA ce88dca (only running notes changed afterward). Latest Deploy #48652718332 (2026-12-10) failed with Supabase HTTP 403. PR #63 remains the only open PR (draft). Nothing was successfully applied to production.
+Last re-verified read-only: 2026-12-10 (main audit started at 7b8558d): Dec-6 credit/reversal migrations and Dec-10 Web Push migration absent online; 11 pre-push Edge Functions active, stripe-webhook v9. Main CI #48653801013 passed; Live site check #48652726888 passed on app SHA ce88dca (only running notes changed afterward). Latest Deploy #48652718332 (2026-12-10) failed with Supabase HTTP 403. PR #63 remains the only open PR (draft). Nothing was successfully applied to production.
 
 Do not start until the owner has replaced the Supabase token in the GitHub secret of the takatakca organisation and given a backup/PITR proof of 48 h or less. Nothing below was run on production in advance.
 
@@ -13,8 +13,8 @@ Do not start until the owner has replaced the Supabase token in the GitHub secre
 - Expected: success. A 403 again means the token is still wrong: stop and report, do not retry in a loop.
 
 ## 2. Migrations (read-only)
-- Live list now includes `20261206001000` (credit_and_notification_receipts) and `20261206002000` (reconcile_credit_reversal), recorded under their own numbers.
-- Edge Functions: `stripe-webhook` version above 9; the other functions unchanged.
+- Live list now includes `20261206001000` (credit_and_notification_receipts), `20261206002000` (reconcile_credit_reversal), and `20261210010000` (web_push_notifications), recorded under their own numbers.
+- Edge Functions: `stripe-webhook` version above 9; `push-delivery` ACTIVE with `verify_jwt=false` and guarded by the private worker secret; the other functions unchanged.
 - Advisor check: no new security warnings beyond those listed in `docs/MIGRATION_VERIFICATION_2026-12-08.md`.
 
 ## 3. Prove Signaler + ententes online
@@ -44,6 +44,8 @@ Do not start until the owner has replaced the Supabase token in the GitHub secre
 | Migration `20261206001000` online | present | |
 | Migration `20261206002000` online | present | |
 | `stripe-webhook` version | above 9 | |
+| `push-delivery` | ACTIVE; not configured until owner VAPID secrets are supplied | |
+| Push subscription tables | subscriptions account-owned/read-only to clients; outbox not selectable by authenticated | |
 | Other 10 Edge Functions | versions and hashes unchanged | |
 | Advisor security findings | no new item vs `docs/SECURITY_ADVISOR_PLAN_2026-12-10.md` | |
 | Proof script `live-reports-agreements-check.sql` | every value true, `agreements=1`, `reports=2` | |
