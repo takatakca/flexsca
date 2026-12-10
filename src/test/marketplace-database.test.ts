@@ -979,7 +979,7 @@ describe("consented Web Push delivery", () => {
     expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions"))).toBe(0);
     await expect(db.query(
       "INSERT INTO public.push_subscriptions(user_id,endpoint,p256dh,auth) VALUES($1,$2,$3,$4)",
-      [buyer, "https://push.example.test/forged", "a".repeat(87), "b".repeat(24)],
+      [buyer, "https://fcm.googleapis.com/fcm/send/forged", "a".repeat(87), "b".repeat(24)],
     )).rejects.toThrow();
     await asRole("authenticated", buyer);
     expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions"))).toBe(1);
@@ -1045,7 +1045,7 @@ describe("consented Web Push delivery", () => {
 
 
 describe("Web Push account and device ownership", () => {
-  const endpoint = "https://push.example.test/subscription/buyer";
+  const endpoint = "https://fcm.googleapis.com/fcm/send/buyer-test-subscription";
 
   it("transfers one browser endpoint only after the new account explicitly opts in", async () => {
     await asRole("service_role");
@@ -1056,6 +1056,11 @@ describe("Web Push account and device ownership", () => {
     expect(Number(pending.rows[0].total)).toBeGreaterThan(0);
 
     await asRole("authenticated", other);
+    await expect(db.query(
+      "SELECT public.register_push_subscription($1,$2,$3)",
+      ["https://attacker.example/collect", "c".repeat(87), "d".repeat(24)],
+    )).rejects.toThrow("Invalid push subscription");
+
     const refusedRevoke = await db.query<{ revoked: boolean }>(
       "SELECT public.revoke_push_subscription($1) AS revoked", [endpoint],
     );

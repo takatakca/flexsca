@@ -6,7 +6,7 @@
 
 - Standard browser Push API and a root-scoped service worker; no paid push provider.
 - Separate per-account consent switches for new matching leads, messages/quote updates and due reminders. All default to off.
-- Per-device subscriptions are visible only to the account owner. A browser endpoint is unique to one account; a new account can bind it only through an explicit opt-in, which transfers ownership and deletes the former account's queued deliveries. The app revokes the current browser endpoint before signing out.
+- Per-device subscriptions are visible only to the account owner. Registration accepts only official push-service HTTPS hosts (FCM, Mozilla Push and Apple Web Push), not arbitrary URLs, preventing the delivery worker from being turned into an authenticated SSRF proxy. A browser endpoint is unique to one account; a new account can bind it only through an explicit opt-in, which transfers ownership and deletes the former account's queued deliveries. The app revokes the current browser endpoint before signing out.
 - The database queues one event per subscription with a uniqueness key. Push payloads contain only an event kind and one of three fixed internal paths; the service worker supplies generic French/English text. Customer names, phone numbers, email addresses, addresses, quotes, messages and attachments are never included.
 - The worker re-checks event consent immediately before sending, retries temporary failures and removes expired endpoints (HTTP 404/410). The service worker uses exact own-property checks for event kinds and fixed same-origin paths. In-app inbox and email remain independent fallbacks.
 
