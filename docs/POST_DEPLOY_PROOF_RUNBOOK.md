@@ -1,5 +1,7 @@
 # Post-deploy proof runbook (ready to run once O10 is cleared)
 
+Last re-verified read-only: 2026-12-10 (main e556492): Dec-6 migrations absent online, 11 Edge Functions unchanged, Deploy last run 2026-12-06 failure, only PR 63 (draft) open. Nothing was run on production.
+
 Do not start until the owner has replaced the Supabase token in the GitHub secret of the takatakca organisation and given a backup/PITR proof of 48 h or less. Nothing below was run on production in advance.
 
 ## 0. Before
@@ -24,6 +26,16 @@ Do not start until the owner has replaced the Supabase token in the GitHub secre
 - `CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/live-check.mjs` passes.
 - Record in `WORKLOG.md`, `00-FLEXS-START-HERE.md` and the Drive folder: workflow run id, migration list, proof output (no secrets).
 - Send the completion email only on the owner's order.
+
+## Stop rules
+- Deploy fails (403 or any error): stop, record the run id and the error text, do not relaunch in a loop, do not touch production by hand.
+- Proof script shows any `false`, or counts other than `agreements=1`, `reports=2`: stop, record the output, open no fix without reading it.
+- Never print or paste tokens; never use the service key to create live test accounts outside the rolled-back script.
+
+## Exact order of read-only checks (steps 0 and 2)
+1. `gh api repos/takatakca/flexsca/pulls --jq '.[]|"\(.number) \(.draft) \(.title)"'`
+2. `gh api "repos/takatakca/flexsca/actions/runs?branch=main&per_page=2" --jq '.workflow_runs[]|"\(.head_sha[0:7]) \(.status) \(.conclusion) \(.name)"'`
+3. Supabase `list_migrations` and `list_edge_functions` for project `ysghtkallwuoodwqgkjm`; `get_advisors` (security) only to compare with `docs/MIGRATION_VERIFICATION_2026-12-08.md`.
 
 ## Not part of this run
 `rls_auto_enable()` revoke (PR 63) and O5/O2/O6/O7/O8/O11/O12/O13 stay owner decisions.
