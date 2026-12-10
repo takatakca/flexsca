@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -49,10 +50,13 @@ def limited(stream):
 def public_file(path):
     if path != "index.html" and not re.fullmatch(r"assets/[\w-]+\.js", path):
         raise ValueError("Unexpected asset path")
-    url = ORIGIN + ("/" if path == "index.html" else "/" + path)
+    # A unique query prevents an intermediary from replaying a stale HTML or hashed bundle.
+    resource = "/" if path == "index.html" else "/" + path
+    url = ORIGIN + resource + "?__flexs_release_check=" + str(time.time_ns())
     request = urllib.request.Request(url, headers={
         "User-Agent": "FLEXS-Release-Verification/1.0",
-        "Cache-Control": "no-cache", "Accept-Encoding": "identity",
+        "Cache-Control": "no-cache, no-store, max-age=0",
+        "Pragma": "no-cache", "Expires": "0", "Accept-Encoding": "identity",
     })
     with urllib.request.build_opener(NoRedirect).open(request, timeout=15) as response:
         if response.status != 200:
