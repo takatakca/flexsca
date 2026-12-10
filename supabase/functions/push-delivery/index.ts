@@ -6,7 +6,6 @@ import { pushErrorOutcome } from "../_shared/push-delivery.ts";
 interface PushBatchRow {
   id: string;
   lease_id: string;
-  event_key: string;
   endpoint: string;
   p256dh: string;
   auth: string;
@@ -73,10 +72,10 @@ Deno.serve(async (req) => {
     try {
       await webpush.sendNotification(
         { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
-        JSON.stringify({ kind: row.event_kind, path: row.target_path }),
+        JSON.stringify({ id: row.id, kind: row.event_kind, path: row.target_path }),
         {
           TTL: 3600, urgency: "normal", contentEncoding: "aes128gcm",
-          topic: row.event_key.replace(/-/g, "").slice(0, 32), timeout: 10000,
+          topic: row.id.replace(/-/g, "").slice(0, 32), timeout: 10000,
         },
       );
       const { error: completionError } = await admin.rpc("complete_push_delivery", {
