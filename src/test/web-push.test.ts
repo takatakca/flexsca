@@ -19,7 +19,9 @@ describe("Web Push safety and copy", () => {
     for (const byte of bytes) binary += String.fromCharCode(byte);
     const key = btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
     expect([...decodeVapidPublicKey(key)]).toEqual([...bytes]);
-    expect(() => decodeVapidPublicKey("not-a-key")).toThrow("Invalid VAPID public key.");
+    for (const malformed of ["not-a-key", "%%%", "", "A".repeat(86), "A".repeat(88)]) {
+      expect(() => decodeVapidPublicKey(malformed)).toThrow("Invalid VAPID public key.");
+    }
   });
 
   it("uses generic French and English event copy", () => {
