@@ -73,11 +73,13 @@ export default function WebPushPreferences({ userId }: { userId: string }) {
       }
       const keys = result.subscription.toJSON().keys;
       if (!keys?.p256dh || !keys.auth) throw new Error("The browser did not return a valid push subscription.");
-      const { error } = await supabase.from("push_subscriptions").upsert({
-        user_id: userId, endpoint: result.subscription.endpoint,
-        p256dh: keys.p256dh, auth: keys.auth,
-      }, { onConflict: "endpoint" });
+      const { error } = await supabase.rpc("register_push_subscription", {
+        p_endpoint: result.subscription.endpoint,
+        p_p256dh: keys.p256dh,
+        p_auth: keys.auth,
+      });
       if (error) {
+        await supabase.rpc("revoke_push_subscription", { p_endpoint: result.subscription.endpoint });
         await result.subscription.unsubscribe();
         throw error;
       }
@@ -96,8 +98,9 @@ export default function WebPushPreferences({ userId }: { userId: string }) {
     try {
       const subscription = await currentWebPushSubscription();
       if (subscription) {
-        const { error } = await supabase.from("push_subscriptions").delete()
-          .eq("user_id", userId).eq("endpoint", subscription.endpoint);
+        const { error } = await supabase.rpc("revoke_push_subscription", {
+          p_endpoint: subscription.endpoint,
+        });
         if (error) throw error;
         await subscription.unsubscribe();
       }
