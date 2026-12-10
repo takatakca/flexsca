@@ -132,6 +132,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule: migrations 6 dec absentes, 11 fonctions Edge inchangees, live check OK, derniere CI complete verte (c24c089), 1 PR (#63 brouillon non appliquee), Deploy non relance, rien en production; preuve post-O10 prete | attendre Matt (O10, #63)
 2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule: migrations 6 dec absentes, 11 fonctions Edge inchangees, live check OK, CI main verte (c24c089), 1 PR (#63 brouillon non appliquee), Deploy non relance, rien en production; runbook post-O10 garde pret | attendre Matt (O10, #63)
 2026-12-10 | Claude (Claude Code cloud) | main | done | Hourly 15:53 UTC: aucun changement. Site OK, CI main verte (c24c089), 1 PR (#63 brouillon non appliquee), Deploy dernier run 2026-12-06 echec, migrations 6 dec absentes en ligne, rien en production | attendre Matt (O10, #63); runbook pret
 2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule fraiche (migrations 6 dec absentes, 11 fonctions Edge inchangees, live check OK, CI verte, 1 PR #63 brouillon) + runbook post-O10 complete (tableau de resultats, qui execute le script de preuve) | attendre Matt (O10 jeton + sauvegarde 48 h, #63); puis runbook
