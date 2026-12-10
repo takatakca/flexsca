@@ -1548,6 +1548,7 @@ export type Database = {
       set_support_ticket_status: { Args: { p_ticket_id:string; p_status:string }; Returns:undefined }
 
       set_notification_preferences: { Args: { p_messages: boolean; p_reminders: boolean }; Returns: undefined }
+      set_push_notification_preferences: { Args: { p_new_leads: boolean; p_messages: boolean; p_reminders: boolean }; Returns: undefined }
       provider_sales_summary: { Args: { p_since?: string | null }; Returns: Json }
       create_follow_up: { Args: { p_lead_id: string; p_remind_at: string; p_note?: string | null; p_request_id?: string }; Returns: string }
       collect_due_follow_ups: { Args: Record<string, never>; Returns: number }
