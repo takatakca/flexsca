@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.95.3";
 import webpush from "npm:web-push@4.0.0";
 import { sameSignature } from "../_shared/calls.ts";
-import { pushErrorOutcome } from "../_shared/push-delivery.ts";
+import { pushErrorOutcome, trustedPushEndpoint } from "../_shared/push-delivery.ts";
 
 interface PushBatchRow {
   id: string;
@@ -43,32 +43,37 @@ Deno.serve(async (req) => {
     return json(503, { enabled: false, reason: "push_not_configured" });
   }
 
-  const { data: batch, error } = await admin.rpc("claim_push_batch", { p_limit: 50 });
+  const { data: batch, error } = await admin.rpc("claim_push_batch", { p_limit: 10 });
   if (error) {
     console.error("push-delivery claim failed", error.code);
     return json(500, { error: "Unable to claim push deliveries" });
   }
 
-  let sent = 0, retried = 0, failed = 0, expired = 0, skipped = 0;
+  const counts = { sent: 0, retry: 0, failed: 0, expired: 0, skipped: 0 };
+  let unconfirmed = 0;
+  const finish = async (row: PushBatchRow, outcome: keyof typeof counts) => {
+    const result = await admin.rpc("complete_push_delivery", {
+      p_id: row.id, p_lease_id: row.lease_id, p_outcome: outcome,
+    });
+    if (result.error || result.data !== true) {
+      unconfirmed++;
+      return;
+    }
+    counts[outcome]++;
+  };
+
   for (const row of (batch ?? []) as PushBatchRow[]) {
+    if (!trustedPushEndpoint(row.endpoint)) {
+      await finish(row, "failed");
+      continue;
+    }
     const { data: allowed, error: authorizationError } = await admin.rpc("authorize_push_delivery", {
       p_id: row.id, p_lease_id: row.lease_id,
     });
-    if (authorizationError) {
-      await admin.rpc("complete_push_delivery", {
-        p_id: row.id, p_lease_id: row.lease_id, p_outcome: "retry",
-      });
-      retried++;
+    if (authorizationError || allowed !== true) {
+      await finish(row, authorizationError ? "retry" : "skipped");
       continue;
     }
-    if (allowed !== true) {
-      await admin.rpc("complete_push_delivery", {
-        p_id: row.id, p_lease_id: row.lease_id, p_outcome: "skipped",
-      });
-      skipped++;
-      continue;
-    }
-
     try {
       await webpush.sendNotification(
         { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
@@ -78,25 +83,12 @@ Deno.serve(async (req) => {
           topic: row.id.replace(/-/g, "").slice(0, 32), timeout: 10000,
         },
       );
-      const { error: completionError } = await admin.rpc("complete_push_delivery", {
-        p_id: row.id, p_lease_id: row.lease_id, p_outcome: "sent",
-      });
-      if (completionError) {
-        console.error("push-delivery completion failed", completionError.code);
-        failed++;
-      } else sent++;
     } catch (error) {
-      const statusCode = Number((error as { statusCode?: number })?.statusCode ?? 0);
-      const outcome = pushErrorOutcome(statusCode);
-      const { error: completionError } = await admin.rpc("complete_push_delivery", {
-        p_id: row.id, p_lease_id: row.lease_id, p_outcome: outcome,
-      });
-      if (completionError) console.error("push-delivery retry update failed", completionError.code);
-      if (outcome === "expired") expired++;
-      else if (outcome === "retry") retried++;
-      else failed++;
+      await finish(row, pushErrorOutcome(Number((error as { statusCode?: number })?.statusCode ?? 0)));
+      continue;
     }
+    await finish(row, "sent");
   }
-
-  return json(200, { enabled: true, sent, retried, failed, expired, skipped });
+  const { retry, ...totals } = counts;
+  return json(unconfirmed ? 503 : 200, { enabled: true, ...totals, retried: retry, unconfirmed });
 });

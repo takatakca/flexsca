@@ -8,6 +8,14 @@ spec=importlib.util.spec_from_file_location('readiness',Path(__file__).with_name
 r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
 
 class DeploymentGates(unittest.TestCase):
+    def test_every_function_in_the_deploy_loop_is_verified(self):
+        script=Path(__file__).with_name("deploy-backend.sh").read_text()
+        deployed=script.split("for flexs_function in ",1)[1].split("; do",1)[0].split()
+        self.assertEqual(set(deployed), r.FUNCTIONS)
+        for name in deployed:
+            rows=[{'slug':slug,'status':'ACTIVE','verify_jwt':False} for slug in deployed if slug != name]
+            with self.assertRaises(r.ReadinessError):r.check_functions(rows)
+
     def test_history_rejects_drift_and_historical_seeds(self):
         for rows,versions in [([{'version':'unknown'}],['20261007040000']),([],['20250901']),([{'version':None}],[])]:
             with self.assertRaises(r.ReadinessError):r.check_history(rows,versions)

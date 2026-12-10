@@ -10,7 +10,8 @@ import sys
 
 PROJECT = 'ysghtkallwuoodwqgkjm'
 ROOT = Path(__file__).resolve().parents[1]
-FUNCTIONS = {'create-checkout-session', 'stripe-webhook', 'takatak-attribution-worker', 'takatak-opportunity-intake', 'delete-account', 'ai-assist', 'push-delivery'}
+FUNCTIONS = {'create-checkout-session', 'stripe-webhook', 'takatak-attribution-worker', 'takatak-opportunity-intake', 'delete-account', 'ai-assist', 'push-delivery',
+             'lead-call', 'lead-call-status', 'lead-call-inbound', 'account-phone', 'send-emails'}
 SECRETS = {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'}
 # The TAKATAK link is optional for launch (owner item O8): its absence is reported, it does not stop a deployment.
 OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET', 'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT'}

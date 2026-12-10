@@ -968,6 +968,12 @@ describe("consented Web Push delivery", () => {
     );
   });
 
+  it("starts with the outbound worker disabled and rejects non-project URLs", async () => {
+    await asRole("service_role");
+    expect(await scalar("SELECT function_url IS NULL FROM public.push_settings WHERE id")).toBe(true);
+    await expect(db.query("UPDATE public.push_settings SET function_url='https://invalid.example/functions/v1/push-delivery'")).rejects.toThrow();
+  });
+
   it("keeps browser subscriptions private and account-owned", async () => {
     await asRole("authenticated", other);
     expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions"))).toBe(0);

@@ -39,14 +39,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = async () => {
     // Revoke this browser's push endpoint before the auth token is cleared.
-    const pushSubscription = await currentWebPushSubscription();
-    if (pushSubscription) {
-      const { error: revokeError } = await supabase.rpc("revoke_push_subscription", {
-        p_endpoint: pushSubscription.endpoint,
-      });
-      if (revokeError) throw revokeError;
-      await pushSubscription.unsubscribe();
-    }
+    const revoke = async () => {
+      const pushSubscription = await currentWebPushSubscription();
+      if (!pushSubscription) return;
+      await Promise.allSettled([
+        pushSubscription.unsubscribe(),
+        supabase.rpc("revoke_push_subscription", { p_endpoint: pushSubscription.endpoint }),
+      ]);
+    };
+    // Device or server failures must never trap a user in an authenticated session.
+    await Promise.race([revoke().catch(() => undefined), new Promise(resolve => setTimeout(resolve, 2000))]);
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   };
