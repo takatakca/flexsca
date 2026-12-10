@@ -132,6 +132,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-10 | Claude (Claude Code cloud) | main | done | Hourly check 06:55 UTC: nothing changed in code since 05:55 (new notes-only commit 18d07f2 from another agent: Coolify migration read-only verification) - 0 open PRs, main CI green on 18d07f2, live check passes (www.google.com blocked by sandbox proxy), deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
 2026-12-10 | Claude (Claude Code cloud) | main | done | Hourly check 05:55 UTC: nothing changed since 04:55 - 0 open PRs, main CI green on 992d3f4, live check passes (www.google.com blocked by sandbox proxy), deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
 2026-12-10 | Claude (Claude Code cloud) | main | done | Hourly check 04:55 UTC: nothing changed since 03:55 - 0 open PRs, main CI green on 4307026, live check passes (www.google.com blocked by sandbox proxy), deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
 2026-12-10 | Claude (Claude Code cloud) | main | done | Hourly check 03:55 UTC: nothing changed since 02:55 - 0 open PRs, main CI green on 18e48ec, live check passes (sandbox proxy blocked www.google.com again, sandbox limit), deploy workflow last run 2026-12-06 01:02Z failure; lead-call-inbound not re-tested | waiting on owner O5, O10, O2
