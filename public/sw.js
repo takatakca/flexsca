@@ -27,10 +27,10 @@ self.addEventListener("push", (event) => {
   try { data = event.data.json(); } catch { return; }
   const path = data && PUSH_PATHS[data.kind];
   const copy = data && copyFor(data.kind);
-  if (!path || !copy) return;
+  if (!path || !copy || typeof data.id !== "string" || !/^[0-9a-f-]{36}$/i.test(data.id)) return;
   event.waitUntil(self.registration.showNotification(copy[0], {
     body: copy[1], icon: "/icons/icon-192.png", badge: "/icons/icon-192.png",
-    tag: "flexs-" + data.kind, data: { path },
+    tag: "flexs-" + data.kind + "-" + data.id.replace(/-/g, ""), data: { path },
   }));
 });
 
