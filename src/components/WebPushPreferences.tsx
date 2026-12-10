@@ -115,9 +115,9 @@ export default function WebPushPreferences({ userId }: { userId: string }) {
     const next = { ...preferences, [key]: value };
     setBusy(true);
     try {
-      const { error } = await supabase.rpc("set_push_notification_preferences" as never, {
+      const { error } = await supabase.rpc("set_push_notification_preferences", {
         p_new_leads: next.new_leads, p_messages: next.messages, p_reminders: next.reminders,
-      } as never);
+      });
       if (error) throw error;
       setPreferences(next);
       toast.success(french ? "Préférences Web Push enregistrées." : "Web Push preferences saved.");
