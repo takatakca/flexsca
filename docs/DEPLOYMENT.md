@@ -1,5 +1,11 @@
 # FLEXS deployment runbook
 
+## Website redeploy verification — 2026-12-10 22:57 UTC
+
+- Deployment workflow [#48666831840](https://github.com/takatakca/flexsca/actions/runs/48666831840) completed SUCCESS on commit 20beb03 after typecheck, tests, build, sitemap, Apache checks and configured FTPS upload.
+- Post-upload public check: `https://flexs.ca/` answered **HTTP 200**, and `/services/plumbing` passed the HTTP 200 assertion. This verifies the configured publish path and current public routes; it does not by itself decide O13 (Coolify vs FTPS authoritative origin).
+- PR #65 is merged; current main a810b24 is notes-only relative to deployed app code. Backend deploy #48652718332 is still HTTP 403 before SQL; O10 remains blocked.
+
 ## Finalization re-verification — 2026-12-10 (America/Toronto)
 
 - Main CI [#48653801013](https://github.com/takatakca/flexsca/actions/runs/48653801013) passed on app code at HEAD 7b8558d. Live site check [#48652726888](https://github.com/takatakca/flexsca/actions/runs/48652726888) passed on ce88dca; only running notes changed afterward.

@@ -1,5 +1,9 @@
 # FLEXS project status
 
+## Finalization update — December 10, 2026, 22:58 UTC
+
+**Status: PARTIAL; website live deployment re-verified, backend/product not certified 100%.** Website workflow [#48666831840](https://github.com/takatakca/flexsca/actions/runs/48666831840) succeeded on app commit 20beb03 after FTPS upload; homepage and `/services/plumbing` returned HTTP 200. PR #65 is merged and its CI passed. PR #64 remains draft, its corrected latest head 94c0f34 has CI #48667232710 queued; VAPID secrets/device test and deployment remain outstanding. Backend deploy #48652718332 still returns HTTP 403 before SQL; no database/function change. O10/O12/O13/O5/O6/O7/O8/O11/O2 and cutover approval remain open. Google Drive connector unavailable. No payment or completion email.
+
 ## Finalization verification — December 10, 2026 (America/Toronto)
 
 **Status: PARTIAL; not certified 100% LIVE.** See [FINALIZATION_AUDIT_2026-12-10.md](FINALIZATION_AUDIT_2026-12-10.md) for complete evidence and competitor benchmark.
