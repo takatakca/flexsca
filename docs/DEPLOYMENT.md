@@ -1,3 +1,9 @@
+## Direct file check — 2026-12-10 23:17 UTC
+
+At 18:14 HNE on December 10, opening the [entry from the published ZIP](https://flexs.ca/assets/index-BUJIau9F.js) in Chrome returned **404 Not Found** with an nginx footer. At 18:11:22 HNE the [second FTPS log](https://github.com/takatakca/flexsca/actions/runs/48669479079/job/149591379329) reported the same path unchanged on the transfer target. This is a separate failure from the old home page reference. The footer does not identify the host.
+
+On the existing resource, compare the host rule, application revision, image build and served document root. If the image was built independently, it may use different filenames. Use the [current public check](verify_public_release.py) and repeat the French and English keyboard checks below to certify the fix. No DNS change or additional FTPS upload follows from this observation.
+
 ## Post-FTPS release identity check — 10 December 2026, 23:16 UTC
 
 - Two GitHub website deployments succeeded: [#48666831840](https://github.com/takatakca/flexsca/actions/runs/48666831840) on app SHA 20beb03 and [#48669479079](https://github.com/takatakca/flexsca/actions/runs/48669479079) on main SHA 0d0bc3c (workflow/docs-only relative to the app). The second artifact [#16466527588](https://github.com/takatakca/flexsca/actions/runs/48669479079) SHA-256 `8f4f35056c33f2ef910a3f6b99d91867bea7ed8994a513b6ef01f405510a5625` was inspected offline and contains the intended entry `index-BUJIau9F.js` and #65 chunks `Index-D4DLpiar.js`, `ServiceFlowModal-BQRkQ_KI.js`, `LeadDetail-rSqDuIY4.js`; all three release markers are present in the archive.
