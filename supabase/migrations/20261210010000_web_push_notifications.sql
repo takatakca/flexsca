@@ -59,8 +59,8 @@ BEGIN
   IF auth.uid() IS NULL
     OR p_endpoint IS NULL OR length(p_endpoint) NOT BETWEEN 20 AND 2048
     OR p_endpoint !~ '^https://[^[:space:]]+$'
-    OR p_p256dh IS NULL OR p_p256dh !~ '^[A-Za-z0-9_-]{40,256}$'
-    OR p_auth IS NULL OR p_auth !~ '^[A-Za-z0-9_-]{16,256}$' THEN
+    OR p_p256dh IS NULL OR length(p_p256dh) NOT BETWEEN 40 AND 256 OR p_p256dh !~ '^[A-Za-z0-9_-]+$'
+    OR p_auth IS NULL OR length(p_auth) NOT BETWEEN 16 AND 256 OR p_auth !~ '^[A-Za-z0-9_-]+$' THEN
     RAISE EXCEPTION 'Invalid push subscription';
   END IF;
 
