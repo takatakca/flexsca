@@ -225,7 +225,25 @@ try {
   // The home search suggests services while typing, in French as well, and one clear match opens its questions directly.
   await page.getByLabel('What do you need?',{exact:true}).fill('ménage');
   await page.getByRole('option',{name:'House Cleaning'}).waitFor();
-  await page.getByLabel('What do you need?',{exact:true}).fill('House Cleaning');
+  const homeService = page.locator('#home-service');
+  await homeService.press('ArrowDown');
+  const activeService = page.getByRole('option',{name:'House Cleaning',selected:true});
+  await activeService.waitFor();
+  assert.ok(await activeService.getAttribute('id'));
+  assert.equal(await homeService.getAttribute('aria-activedescendant'),await activeService.getAttribute('id'));
+  await homeService.press('Escape');
+  assert.equal(await homeService.getAttribute('aria-expanded'),'false');
+  assert.equal(await homeService.getAttribute('aria-activedescendant'),null);
+  assert.equal(await homeService.inputValue(),'ménage');
+  await homeService.press('ArrowUp');
+  await activeService.waitFor();
+  await homeService.press('Enter');
+  await page.waitForURL('**/post-job/house-cleaning?location=*');
+  assert.equal(new URL(page.url()).searchParams.get('location'),'Toronto, M1A1A1');
+  console.log('PASS keyboard suggestion selection, Escape and location preservation');
+  await page.goto('http://127.0.0.1:4173/?ttclid=dddddddd-dddd-4ddd-8ddd-dddddddddddd');
+  await homeService.fill('House Cleaning');
+  await page.getByLabel('Where is your project?',{exact:true}).fill('Toronto, M1A1A1');
   await page.getByRole('button',{name:'Search',exact:true}).click();
   await page.waitForURL('**/post-job/house-cleaning?location=*');
   // One wizard for both entry points: question, where, nearly ready, email, phone, name, review, details.
@@ -248,11 +266,15 @@ try {
   await postDialog.getByPlaceholder('Phone number',{exact:true}).press('Enter');
   await postDialog.getByPlaceholder('Full name',{exact:true}).fill('Test Customer');
   await postDialog.getByPlaceholder('Full name',{exact:true}).press('Enter');
+  const remoteService = postDialog.getByRole('checkbox',{name:/online or remotely/});
+  await remoteService.waitFor();
+  assert.equal(await remoteService.isChecked(),false);
+  await remoteService.click();
   await postDialog.getByRole('button',{name:'Continue',exact:true}).click();
   await postDialog.getByPlaceholder('Tell professionals exactly what you need...').fill('Two rooms and the kitchen, every second week.');
   await postDialog.getByRole('button',{name:'Submit request',exact:true}).click();
   await page.getByRole('heading',{name:/Request submitted/}).waitFor();
-  assert.deepEqual(submitted.p_answers,{rooms:['Kitchen']});
+  assert.deepEqual(submitted.p_answers,{rooms:['Kitchen'],remote_service_accepted:'Yes'});
   assert.equal(submitted.p_customer_name,'Test Customer');
   assert.equal(submitted.p_attribution_id,'dddddddd-dddd-4ddd-8ddd-dddddddddddd');
   console.log('PASS keyboard-driven wizard → validated intake → success; checkbox answers and opaque attribution preserved');
@@ -276,6 +298,7 @@ try {
   await page.getByRole('heading',{name:/Request submitted/}).waitFor();
   assert.equal(submitted.p_customer_name,'Modal Customer');
   assert.equal(submitted.p_customer_email,'modal@example.test');
+  assert.equal(submitted.p_answers.remote_service_accepted,'No');
   console.log('PASS service-page intake collects required customer details, including categories without questions');
   await page.goto('http://127.0.0.1:4173/app/reminders');
   await page.waitForURL('**/auth/login?next=%2Fapp%2Freminders');
@@ -334,6 +357,9 @@ try {
   await page.goto(`http://127.0.0.1:4173/app/leads/${leadId}`);
   await page.getByRole('button',{name:'Contact C***',exact:true}).waitFor();
   assert.equal(await page.getByRole('link',{name:'customer@example.test',exact:true}).count(),0);
+  const leadLocation = page.getByRole('region',{name:'Location',exact:true});
+  await leadLocation.getByText('Toronto',{exact:true}).waitFor();
+  assert.equal(await leadLocation.getByText('Map view',{exact:true}).count(),0);
   await page.getByRole('button',{name:'Contact C***',exact:true}).click();
   await page.getByRole('link',{name:'customer@example.test',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Private request attachments',exact:true}).waitFor();

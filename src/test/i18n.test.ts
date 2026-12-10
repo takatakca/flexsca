@@ -40,6 +40,23 @@ describe("French version", () => {
       expect(translate("Page 1 of 8,482")).toBe("Page 1 sur 8\u00a0482");
       expect(translate("Find Plumbing professionals near you")).toBe("Trouvez des professionnels en plomberie près de chez vous");
     });
+    it("localizes textarea hints and labels without changing answers or defaults", async () => {
+      const field = document.createElement("textarea");
+      field.placeholder = "Enter your answer...";
+      field.setAttribute("aria-label", "Search");
+      field.defaultValue = "Continue";
+      field.value = "Search";
+      document.body.append(field);
+      try {
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(field.placeholder).toBe("Entrez votre réponse...");
+        expect(field.getAttribute("aria-label")).toBe("Rechercher");
+        expect(field.defaultValue).toBe("Continue");
+        expect(field.value).toBe("Search");
+      } finally {
+        field.remove();
+      }
+    });
     it("translates text added to the page afterwards, and attributes", async () => {
       const button = document.createElement("button");
       button.setAttribute("aria-label", "Open navigation");
