@@ -29,12 +29,22 @@ export function pushNotificationCopy(kind: PushEventKind, language: string): { t
 
 /** VAPID public keys are uncompressed P-256 points; the private key never enters the browser build. */
 export function decodeVapidPublicKey(value: string): Uint8Array {
-  if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new Error("Invalid VAPID public key.");
-  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-  const raw = atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
-  const bytes = Uint8Array.from(raw, character => character.charCodeAt(0));
-  if (bytes.length !== 65 || bytes[0] !== 4) throw new Error("Invalid VAPID public key.");
-  return bytes;
+  const invalid = () => new Error("Invalid VAPID public key.");
+  try {
+    if (typeof value !== "string" || value.length !== 87 || !/^[A-Za-z0-9_-]+$/.test(value)) {
+      throw invalid();
+    }
+    const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
+    const bytes = Uint8Array.from(raw, character => character.charCodeAt(0));
+    let binary = "";
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    const canonical = btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    if (bytes.length !== 65 || bytes[0] !== 4 || canonical !== value) throw invalid();
+    return bytes;
+  } catch {
+    throw invalid();
+  }
 }
 
 export function webPushSupported(): boolean {
@@ -70,8 +80,9 @@ export async function requestWebPushSubscription(publicKey: string): Promise<{
   const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
   await navigator.serviceWorker.ready;
   let subscription = await registration.pushManager.getSubscription();
-  if (subscription?.options.applicationServerKey) {
-    const current = new Uint8Array(subscription.options.applicationServerKey);
+  if (subscription) {
+    const configuredKey = subscription.options.applicationServerKey;
+    const current = configuredKey ? new Uint8Array(configuredKey) : new Uint8Array();
     const sameKey = current.length === applicationServerKey.length
       && current.every((value, index) => value === applicationServerKey[index]);
     if (!sameKey) {
