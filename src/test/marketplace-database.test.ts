@@ -1036,3 +1036,49 @@ describe("consented Web Push delivery", () => {
     expect(rows.rows).toEqual([{ event_kind: "new_lead", target_path: "/app/leads" }]);
   });
 });
+
+
+describe("Web Push account and device ownership", () => {
+  const endpoint = "https://push.example.test/subscription/buyer";
+
+  it("transfers one browser endpoint only after the new account explicitly opts in", async () => {
+    await asRole("service_role");
+    const pending = await db.query<{ total: string }>(
+      "SELECT count(*)::text AS total FROM public.push_outbox WHERE subscription_id=(SELECT id FROM public.push_subscriptions WHERE endpoint=$1)",
+      [endpoint],
+    );
+    expect(Number(pending.rows[0].total)).toBeGreaterThan(0);
+
+    await asRole("authenticated", other);
+    const refusedRevoke = await db.query<{ revoked: boolean }>(
+      "SELECT public.revoke_push_subscription($1) AS revoked", [endpoint],
+    );
+    expect(refusedRevoke.rows[0].revoked).toBe(false);
+
+    const registered = await db.query<{ id: string }>(
+      "SELECT public.register_push_subscription($1,$2,$3) AS id",
+      [endpoint, "c".repeat(87), "d".repeat(24)],
+    );
+    expect(registered.rows[0].id).toMatch(/^[0-9a-f-]{36}$/i);
+
+    await asRole("authenticated", buyer);
+    expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions WHERE endpoint='" + endpoint + "'"))).toBe(0);
+    await expect(db.query(
+      "INSERT INTO public.push_subscriptions(user_id,endpoint,p256dh,auth) VALUES($1,$2,$3,$4)",
+      [buyer, "https://push.example.test/forged", "a".repeat(87), "b".repeat(24)],
+    )).rejects.toThrow();
+
+    await asRole("service_role");
+    expect(Number(await scalar(
+      "SELECT count(*) FROM public.push_outbox WHERE subscription_id IN (SELECT id FROM public.push_subscriptions WHERE endpoint='" + endpoint + "')",
+    ))).toBe(0);
+
+    await asRole("authenticated", other);
+    expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions WHERE endpoint='" + endpoint + "'"))).toBe(1);
+    const revoked = await db.query<{ revoked: boolean }>(
+      "SELECT public.revoke_push_subscription($1) AS revoked", [endpoint],
+    );
+    expect(revoked.rows[0].revoked).toBe(true);
+    expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions WHERE endpoint='" + endpoint + "'"))).toBe(0);
+  });
+});
