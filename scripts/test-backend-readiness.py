@@ -57,4 +57,11 @@ class DeploymentGates(unittest.TestCase):
         with patch.object(r.subprocess,'run',return_value=answer('[]\n201')):
             self.assertEqual(r.api('token','database/query','select 1'),[])
 
+    def test_web_push_is_deployable_but_vapid_material_stays_optional(self):
+        self.assertIn('push-delivery',r.FUNCTIONS)
+        self.assertIn('20261210010000',r.APPROVED_MIGRATIONS)
+        self.assertTrue({'VAPID_PUBLIC_KEY','VAPID_PRIVATE_KEY','VAPID_SUBJECT'}.issubset(r.OPTIONAL_SECRETS))
+        rows=[{'slug':name,'status':'ACTIVE','verify_jwt':False} for name in r.FUNCTIONS]
+        self.assertIn('ACTIVE',r.check_functions(rows))
+
 if __name__=='__main__':unittest.main()
