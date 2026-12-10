@@ -132,6 +132,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-10 | Claude (Claude Code cloud) | main | done | Re-verification lecture seule fraiche (migrations 6 dec absentes, 11 fonctions Edge inchangees, live check OK, CI verte, 1 PR #63 brouillon) + runbook post-O10 complete (tableau de resultats, qui execute le script de preuve) | attendre Matt (O10 jeton + sauvegarde 48 h, #63); puis runbook
 2026-12-10 | Claude (Claude Code cloud) | claude/rls-auto-enable-analysis → PR 63 (draft) | PR 63 | Checklist exacte du geste O10 pour Matt (docs/O10_OWNER_CHECKLIST_2026-12-10.md) + re-verification lecture seule: migrations 6 dec absentes, 11 fonctions Edge inchangees, Deploy non relance, rien en production | Matt: O10 (jeton + sauvegarde 48 h), decision #63; puis runbook
 2026-12-10 | Claude (Claude Code cloud) | claude/rls-auto-enable-analysis → PR 63 (draft) | PR 63 | Plan lecture seule des constats du conseiller de securite (docs/SECURITY_ADVISOR_PLAN_2026-12-10.md): vues SECURITY DEFINER une par une, RLS sans politique documente, rien applique en production | decision de Matt sur #63 et le plan; O10 jeton Supabase
 2026-12-10 | Claude (Claude Code cloud) | main | done | Runbook post-O10 mis a jour (regles d'arret, ordre exact des verifs lecture seule) + re-verification: migrations 6 dec absentes, Deploy non relance, #63 non appliquee, rien en production | attendre Matt (O10 jeton + sauvegarde 48 h, #63); puis executer le runbook

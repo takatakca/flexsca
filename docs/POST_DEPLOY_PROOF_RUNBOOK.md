@@ -37,5 +37,20 @@ Do not start until the owner has replaced the Supabase token in the GitHub secre
 2. `gh api "repos/takatakca/flexsca/actions/runs?branch=main&per_page=2" --jq '.workflow_runs[]|"\(.head_sha[0:7]) \(.status) \(.conclusion) \(.name)"'`
 3. Supabase `list_migrations` and `list_edge_functions` for project `ysghtkallwuoodwqgkjm`; `get_advisors` (security) only to compare with `docs/MIGRATION_VERIFICATION_2026-12-08.md`.
 
+## Result template (fill after the run, no secrets)
+| Check | Expected | Observed |
+|---|---|---|
+| Deploy run id and conclusion | success | |
+| Migration `20261206001000` online | present | |
+| Migration `20261206002000` online | present | |
+| `stripe-webhook` version | above 9 | |
+| Other 10 Edge Functions | versions and hashes unchanged | |
+| Advisor security findings | no new item vs `docs/SECURITY_ADVISOR_PLAN_2026-12-10.md` | |
+| Proof script `live-reports-agreements-check.sql` | every value true, `agreements=1`, `reports=2` | |
+| `scripts/live-check.mjs` | All live checks passed | |
+
+## Who runs the proof script
+The script inserts throw-away `auth.users` rows inside one transaction that always ends with an error, so nothing remains. Run it in the Supabase SQL editor by the owner, or by the agent only through an approved read/write channel for that single script (the Bash `sb.query` path stays refused). No live test account is created through the service key. The receipts scripts (`background-receipt.sql`, `first-credit-receipt.sql`) are read-only reconciliations that need a real reminder id or a real Stripe receipt; skip them unless the owner supplies one.
+
 ## Not part of this run
 `rls_auto_enable()` revoke (PR 63) and O5/O2/O6/O7/O8/O11/O12/O13 stay owner decisions.
