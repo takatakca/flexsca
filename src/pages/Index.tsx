@@ -39,7 +39,29 @@ export default function Index() {
   const requestable = all.filter(c => !all.some(other => other.parent_slug === c.slug));
   const suggestions = service.trim().length >= 2 ? matchServices(requestable, service).slice(0, 6) : [];
   const [suggesting, setSuggesting] = useState(false);
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const expanded = suggesting && suggestions.length > 0;
+  const active = expanded ? suggestions.findIndex(item => item.slug === activeSlug) : -1;
+  const optionId = (index: number) => `home-service-option-${index}`;
+  const dismiss = () => { setSuggesting(false); setActiveSlug(null); };
   const openService = (slug: string) => navigate(`/post-job/${slug}${location.trim() ? `?${new URLSearchParams({ location: location.trim() })}` : ''}`);
+  const onServiceKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'Escape' && expanded) {
+      event.preventDefault();
+      dismiss();
+    } else if (event.key === 'Enter' && active >= 0) {
+      event.preventDefault();
+      openService(suggestions[active].slug);
+    } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && suggestions.length) {
+      event.preventDefault();
+      const last = suggestions.length - 1;
+      const next = event.key === 'ArrowDown' ? (active === last ? 0 : active + 1) : (active <= 0 ? last : active - 1);
+      setSuggesting(true);
+      setActiveSlug(suggestions[next].slug);
+      requestAnimationFrame(() => document.getElementById(optionId(next))?.scrollIntoView({ block: 'nearest' }));
+    }
+  };
   const start = (event: React.FormEvent) => {
     event.preventDefault();
     // One clear match goes straight to its questions; anything else shows the search page.
@@ -67,12 +89,20 @@ export default function Index() {
         <form onSubmit={start} className="mt-5 grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
           <div className="grid grid-cols-[1.85fr_1fr] rounded-fx-xs border border-fx-line shadow-[inset_0_1px_2px_hsl(var(--fx-ink)/0.06)]">
             <div className="relative"><label htmlFor="home-service" className="sr-only">What do you need?</label>
-              <input id="home-service" value={service} onChange={e => { setService(e.target.value); setSuggesting(true); }} onFocus={() => setSuggesting(true)} onBlur={() => window.setTimeout(() => setSuggesting(false), 150)}
-                role="combobox" aria-expanded={suggesting && suggestions.length > 0} aria-controls="home-service-suggestions" aria-autocomplete="list" autoComplete="off"
+              <input id="home-service" value={service} onChange={e => { setService(e.target.value); setActiveSlug(null); setSuggesting(true); }}
+                onFocus={() => setSuggesting(true)} onBlur={dismiss} onKeyDown={onServiceKey}
+                role="combobox" aria-expanded={expanded} aria-controls={expanded ? 'home-service-suggestions' : undefined}
+                aria-activedescendant={active >= 0 ? optionId(active) : undefined} aria-autocomplete="list" autoComplete="off"
                 maxLength={100} placeholder="What do you need?" className="h-9 w-full bg-transparent px-2.5 text-xs text-fx-ink placeholder:text-fx-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-l-fx-xs" />
-              {suggesting && suggestions.length > 0 && (
-                <ul id="home-service-suggestions" role="listbox" aria-label="Matching services" className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-fx-xs border border-fx-line bg-background shadow-fx-card">
-                  {suggestions.map(item => <li key={item.id} role="option" aria-selected="false"><button type="button" onMouseDown={event => event.preventDefault()} onClick={() => openService(item.slug)} className="block w-full px-3 py-2.5 text-left text-sm text-fx-ink hover:bg-fx-soft focus-visible:bg-fx-soft focus-visible:outline-none">{item.name}</button></li>)}
+              {expanded && (
+                <ul id="home-service-suggestions" role="listbox" aria-label="Matching services" className="absolute left-0 right-0 top-full z-30 mt-1 max-h-[45dvh] overflow-y-auto rounded-fx-xs border border-fx-line bg-background shadow-fx-card">
+                  {suggestions.map((item, index) => (
+                    <li key={item.id} id={optionId(index)} role="option" aria-selected={active === index}
+                      onMouseDown={event => event.preventDefault()} onClick={() => openService(item.slug)}
+                      className="cursor-pointer px-3 py-2.5 text-sm text-fx-ink hover:bg-fx-soft aria-selected:bg-fx-soft aria-selected:font-semibold aria-selected:ring-2 aria-selected:ring-inset aria-selected:ring-primary">
+                      {item.name}
+                    </li>
+                  ))}
                 </ul>
               )}</div>
             <div className="relative border-l border-fx-line"><label htmlFor="home-location" className="sr-only">Where is your project?</label>

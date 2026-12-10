@@ -52,24 +52,13 @@ export default function LeadAnswers({
 
       {/* Location section */}
       {locationText && (
-        <div className="border-t border-border px-4 py-4">
-          <h3 className="text-base font-bold text-foreground mb-3">Location</h3>
-
-          {/* Map placeholder */}
-          <div className="rounded-xl bg-muted h-48 flex items-center justify-center mb-3 overflow-hidden relative">
-            <div className="absolute inset-0 bg-gradient-to-b from-muted/80 to-muted" />
-            <div className="relative flex flex-col items-center gap-2">
-              <div className="h-16 w-16 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center">
-                <MapPin className="h-7 w-7 text-primary/60" />
-              </div>
-              <p className="text-xs text-muted-foreground">Map view</p>
-            </div>
-          </div>
-
-          <p className="text-sm font-medium text-foreground">
-            {[city, postalCode].filter(Boolean).join(", ") || locationText}
+        <section aria-labelledby="lead-location-heading" className="border-t border-border px-4 py-4">
+          <h3 id="lead-location-heading" className="mb-2 text-base font-bold text-foreground">Location</h3>
+          <p className="flex items-start gap-2 break-words text-sm font-medium text-foreground">
+            <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <span translate="no" className="min-w-0">{[city, postalCode].filter(Boolean).join(", ") || locationText}</span>
           </p>
-        </div>
+        </section>
       )}
     </div>
   );

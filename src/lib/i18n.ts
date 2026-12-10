@@ -86,7 +86,8 @@ function frenchNumber(english: string): string {
 function skipped(node: Node | null): boolean {
   for (let el = node instanceof Element ? node : node?.parentElement ?? null; el; el = el.parentElement) {
     const tag = el.tagName;
-    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || el.getAttribute("translate") === "no" || (el as HTMLElement).isContentEditable) return true;
+    // Translate textarea labels and hints, never its text nodes or the user's input.
+    if (tag === "SCRIPT" || tag === "STYLE" || (tag === "TEXTAREA" && el !== node) || tag === "CODE" || el.getAttribute("translate") === "no" || (el as HTMLElement).isContentEditable) return true;
   }
   return false;
 }

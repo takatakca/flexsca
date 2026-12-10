@@ -1,3 +1,13 @@
+## 2026-12-10 — A8 Web/PWA Push implementation drafted (PR #64)
+
+- **Scope:** A8 only. No overlap with PR #63 or other project chats. The existing in-app inbox, reminder cron and email outbox remain unchanged as fallbacks.
+- **Branch / PR:** `codex/flexs-web-push`, draft [PR #64](https://github.com/takatakca/flexsca/pull/64). Current head `1d427948e1b2b35ca214b500c75b3f66ce0cc9c1`; branch contains the implementation, generated types, deployment wiring and tests. PR base was `8498dda1c37dbefa0ec63b5c35ce6213e7c8245e`; main is documentation-only relative to that base.
+- **CI:** Marketplace checks run [#48662739344](https://github.com/takatakca/flexsca/actions/runs/48662739344) is in progress on the latest branch SHA. At last check `npm ci` was running; no typecheck, lint, unit/database, browser, CSP or Deno result is claimed yet.
+- **Implementation:** consent switches (all false by default) for matching leads/messages/reminders; account-owned per-device subscriptions; private idempotent outbox and service-role worker; event preference recheck before send; generic EN/FR notifications and fixed internal navigation; transient retry and expired endpoint cleanup. Event matching and titles were checked against existing FLEXS migrations. Provider-facing payload uses only event kind, allowlisted path and opaque random outbox UUID; no lead ID, customer details, quote or message text.
+- **Safety boundary:** changes are only on the draft branch. No migration/function deployed, no VAPID secret/public key configured, no device enrolled, no push sent, no DNS/hosting/origin change, and no production data touched. PR must not be merged or deployed until owner gates are cleared.
+- **External blockers:** O10 remains blocked by Supabase HTTP 403 in deploy run #48652718332 before SQL. O12 needs owner-managed VAPID keys and a real opted-in HTTPS device test. O13 hosting origin decision remains open; O5 Twilio, O6 legal review, O7 mobile/store review, O8 optional provider keys, O11 flex.ca domain decision, O2 independent customer-sale observation, written cutover decision remain open. Native push remains O7.
+- **Continuity:** Google Drive connector unavailable in this session; GitHub is the canonical handoff. No purchase/payment/subscription made. Completion email not sent because FLEXS is not 100% live-verified.
+
 # FLEXS task queue
 
 Updated 2026-12-10. One line per item, in order. **Owner** items need the owner's hands (a key, a setting, a decision); everything else can be picked up by any agent. Tick an item only when it is verified, and say how.

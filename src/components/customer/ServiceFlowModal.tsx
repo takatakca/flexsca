@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { loadCities, matchCities } from "@/lib/location";
 import { servicePhoto } from "@/lib/service-photo";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 import { X, MapPin, Check, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -82,7 +81,13 @@ export default function ServiceFlowModal({
   // Details step
   const [detailsText, setDetailsText] = useState("");
   const [contactAsap, setContactAsap] = useState(true);
-  const [receiveRemotely, setReceiveRemotely] = useState(true);
+  const [receiveRemotely, setReceiveRemotely] = useState(false);
+  const advancing = useRef<number | null>(null);
+  const cancelAdvance = () => {
+    if (advancing.current !== null) window.clearTimeout(advancing.current);
+    advancing.current = null;
+  };
+  useEffect(() => cancelAdvance, []);
 
   // Initial loading
   useEffect(() => {
@@ -111,6 +116,7 @@ export default function ServiceFlowModal({
   }, [step]);
 
   const handleClose = () => {
+    cancelAdvance();
     if (step === "success") {
       onClose();
       return;
@@ -169,18 +175,19 @@ export default function ServiceFlowModal({
   const [towns, setTowns] = useState<string[]>([]);
   useEffect(() => { let active = true; void loadCities().then(list => { if (active) setTowns(list); }); return () => { active = false; }; }, []);
   const townSuggestions = step === "location-step" ? matchCities(towns, location) : [];
-  const advancing = useRef<number | null>(null);
-  useEffect(() => () => { if (advancing.current) window.clearTimeout(advancing.current); }, []);
+  const nextQuestion = () => {
+    // A scheduled and a manual advance from the same question must have one destination.
+    if (currentQ < questions.length - 1) setCurrentQ(currentQ + 1);
+    else setStep("location-step");
+  };
   const handleRadioSelect = (value: string) => {
-    if (!question || advancing.current) return;
-    const next = { ...answers, [question.id]: value };
-    setAnswers(next);
-    setOtherChecked((prev) => ({ ...prev, [question.id]: false }));
-    // A single choice needs no Continue: the answer shows as selected for a moment, then the next step opens.
+    if (!question) return;
+    cancelAdvance();
+    setAnswers(prev => ({ ...prev, [question.id]: value }));
+    setOtherChecked(prev => ({ ...prev, [question.id]: false }));
     advancing.current = window.setTimeout(() => {
       advancing.current = null;
-      setAnswers(next);
-      if (currentQ < questions.length - 1) setCurrentQ((p) => p + 1); else setStep("location-step");
+      nextQuestion();
     }, 240);
   };
 
@@ -200,11 +207,14 @@ export default function ServiceFlowModal({
 
   const handleOtherToggle = () => {
     if (!question) return;
+    cancelAdvance();
+    if (question.type !== "checkbox") setAnswers(prev => ({ ...prev, [question.id]: "" }));
     setOtherChecked((prev) => ({ ...prev, [question.id]: !prev[question.id] }));
   };
 
   const handleQuestionNext = () => {
     if (!question) return;
+    cancelAdvance();
     const finalAnswers = { ...answers };
     if (otherChecked[question.id] && otherText[question.id]?.trim()) {
       if (question.type === "checkbox") {
@@ -216,14 +226,11 @@ export default function ServiceFlowModal({
     }
     setAnswers(finalAnswers);
 
-    if (currentQ < questions.length - 1) {
-      setCurrentQ((p) => p + 1);
-    } else {
-      setStep("location-step");
-    }
+    nextQuestion();
   };
 
   const handleQuestionBack = () => {
+    cancelAdvance();
     if (currentQ > 0) {
       setCurrentQ((p) => p - 1);
     }
@@ -239,7 +246,10 @@ export default function ServiceFlowModal({
     }
     submitting.current = true;
     try {
-      const requestId = await submitLead(categoryName, result.data, answers, contactAsap);
+      const requestId = await submitLead(categoryName, result.data, {
+        ...answers,
+        remote_service_accepted: receiveRemotely ? "Yes" : "No",
+      }, contactAsap);
       // Leaving for the success page unmounts the wizard; calling onClose here would send /post-job users back to the list.
       navigate("/post-job/success", { state: { categoryName, requestId, email: result.data.email } });
     } catch {
@@ -291,6 +301,9 @@ export default function ServiceFlowModal({
           <div className={cn("border-t border-fx-line", otherChecked[question.id] ? "bg-accent" : "")}>
             <div className="flex items-center gap-3 px-4 py-3">
               <button
+                type="button"
+                aria-label="Other"
+                aria-pressed={!!otherChecked[question.id]}
                 onClick={handleOtherToggle}
                 className={cn(
                   "h-5 w-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors",
@@ -301,6 +314,7 @@ export default function ServiceFlowModal({
               </button>
               <input
                 type="text"
+                aria-label="Other"
                 placeholder="Other"
                 value={otherText[question.id] || ""}
                 onChange={(e) => setOtherText((prev) => ({ ...prev, [question.id]: e.target.value }))}
@@ -345,6 +359,9 @@ export default function ServiceFlowModal({
           <div className={cn("border-t border-fx-line", otherChecked[question.id] ? "bg-accent" : "")}>
             <div className="flex items-center gap-3 px-4 py-3">
               <button
+                type="button"
+                aria-label="Other"
+                aria-pressed={!!otherChecked[question.id]}
                 onClick={handleOtherToggle}
                 className={cn(
                   "h-5 w-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors",
@@ -355,6 +372,7 @@ export default function ServiceFlowModal({
               </button>
               <input
                 type="text"
+                aria-label="Other"
                 placeholder="Other"
                 value={otherText[question.id] || ""}
                 onChange={(e) => setOtherText((prev) => ({ ...prev, [question.id]: e.target.value }))}
@@ -375,6 +393,7 @@ export default function ServiceFlowModal({
         <textarea
           value={(answers[question.id] as string) || ""}
           onChange={(e) => handleTextChange(e.target.value)}
+          aria-label={question.label}
           placeholder={question.placeholder || "Enter your answer..."}
           rows={6}
           className="w-full px-4 py-4 text-sm text-fx-ink outline-none resize-none placeholder:text-fx-muted"
@@ -393,6 +412,7 @@ export default function ServiceFlowModal({
             type="text"
             value={(answers[question.id] as string) || ""}
             onChange={(e) => handleTextChange(e.target.value)}
+            aria-label={question.label}
             placeholder={question.placeholder || "Enter postal code or city"}
             className="flex-1 text-sm text-fx-ink outline-none placeholder:text-fx-muted"
           />
