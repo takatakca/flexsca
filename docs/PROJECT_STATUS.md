@@ -1,5 +1,9 @@
 # FLEXS project status
 
+## Finalization update — December 10, 2026, 23:16 UTC
+
+**Status: NOT 100% LIVE.** PR #65 is merged and its build artifact is correct, but two post-FTPS public release checks (#48669949758 and #48670260746) still fetch the old served bundle `index-BuKnDbyb.js`; the latter uses unique per-resource nonce/no-store. 29 general live checks pass, release marker verification fails. O13 now clearly requires owner inspection of the actual Coolify serving resource, source branch and running revision; no DNS, hosting route or database change was made. A8 PR #64 is draft/open but all Marketplace checks #48668994309 passed; no push deployed or real device proof. Backend O10 remains Supabase HTTP 403 before SQL in #48652718332. Owner actions O10/O12/O13/O5/O6/O7/O8/O11/O2/written cutover remain open. No purchases/payments; completion email not sent.
+
 ## Finalization update — December 10, 2026, 22:58 UTC
 
 **Status: PARTIAL; website live deployment re-verified, backend/product not certified 100%.** Website workflow [#48666831840](https://github.com/takatakca/flexsca/actions/runs/48666831840) succeeded on app commit 20beb03 after FTPS upload; homepage and `/services/plumbing` returned HTTP 200. PR #65 is merged and its CI passed. PR #64 remains draft, its corrected latest head 94c0f34 has CI #48667232710 queued; VAPID secrets/device test and deployment remain outstanding. Backend deploy #48652718332 still returns HTTP 403 before SQL; no database/function change. O10/O12/O13/O5/O6/O7/O8/O11/O2 and cutover approval remain open. Google Drive connector unavailable. No payment or completion email.

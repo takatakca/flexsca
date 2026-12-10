@@ -1,3 +1,10 @@
+## Latest verification — 2026-12-10 23:16 UTC
+
+- **Public #65 release still mismatched after 2 successful FTPS uploads.** Website #48666831840 (app SHA 20beb03) and #48669479079 (main 0d0bc3c, workflow/docs-only change) both succeeded; second artifact #16466527588 SHA-256 `8f4f35056c33f2ef910a3f6b99d91867bea7ed8994a513b6ef01f405510a5625` contains all three intended markers. Post-upload live check #48669949758 and anti-cache live check #48670260746 still serve old `index-BuKnDbyb.js`; all 29 general route checks pass but new version identity fails. See DEPLOYMENT.md. **O13:** owner must inspect actual Coolify serving resource/revision and confirm origin; do not change DNS, routes, DB or repeat FTP pushes until origin is identified.
+- **A8 PR #64:** draft/open, head a35deb3, mergeable; Marketplace checks #48668994309 SUCCESS including Deno push worker tests. No migration/function deployment, VAPID secret or device test; O12 still open.
+- **O10:** backend deploy #48652718332 remains Supabase Management HTTP 403 before SQL. Owner must set authorized ALKAO `sbp_…` in GitHub production `SUPABASE_ACCESS_TOKEN` and confirm recovery point ≤48 h before one guarded deploy. No production DB/function change.
+- Main Marketplace checks #48670260529 were still running browser tests at last read. PR #65 merged at 20beb03; PR #63 separate draft owner decision.
+
 ## Latest verification — 2026-12-10 22:58 UTC
 
 - Website deployment [#48666831840](https://github.com/takatakca/flexsca/actions/runs/48666831840) completed SUCCESS on app commit 20beb03: FTPS upload succeeded; homepage HTTP 200 and `/services/plumbing` HTTP 200 after upload. Main HEAD a810b24 is notes-only relative to deployed app code.
@@ -44,7 +51,7 @@ O2 is a read-only observation after the first independent customer purchase. Mat
 | --- | --- | --- |
 | A6 | Service guides at `/guides`: fourteen articles live (PR #55, #56, #58 merged, verified live 5 Dec) | Owner reads the French and the points of law (with O6) and merges |
 | A7 | Desktop wizard frames between 19:828 and 24:5974 | **DONE 2026-12-05:** 14 middle nodes found through the Figma connector and compared (table in `docs/FIGMA_PARITY.md`); one fix (consent line on the name step) |
-| A8 | Web/PWA push: draft PR [#64](https://github.com/takatakca/flexsca/pull/64), branch `codex/flexs-web-push`, head `94c0f349fa3b5980bc78028e46570c46219f8aec`. Consent defaults off; private subscriptions/outbox; secure register/revoke RPCs; sign-out revocation; generic payloads and fixed destinations. CI #48667232710 queued after correcting the PostgreSQL regex-bound test failure in #48666452756. **Not deployed.** | Marketplace CI green on final branch; O10 cleared; VAPID secrets set by owner; guarded migration/function deployment; real HTTPS device receives opt-in event and is silent after opt-out/revocation. Native push requires O7. No customer data in payloads. |
+| A8 | Web/PWA push: draft PR [#64](https://github.com/takatakca/flexsca/pull/64), branch `codex/flexs-web-push`, head `a35deb3df119939e189329bd2d45c16efe381a8c`; CI [#48668994309](https://github.com/takatakca/flexsca/actions/runs/48668994309) SUCCESS for unit/database/readiness, browser, CSP, built-browser, visual audit and Deno. Default-off consent, private device subscriptions/outbox, register/revoke RPC, sign-out revocation, fixed payload/path, official push endpoint allowlist. **Not merged/deployed.** | O10 cleared, owner VAPID secrets/build public key, guarded backend migration/function deployment, real HTTPS device opt-in/delivery/opt-out/revocation. Native push follows O7. |
 
 ## Done and verified (most recent first)
 

@@ -1,3 +1,9 @@
+## Website public release mismatch — 2026-12-10 23:16 UTC
+
+- After two successful FTPS website runs (#48666831840 and #48669479079), the generated release ZIP #16466527588 was verified offline with all three PR #65 feature markers.
+- Public Live checks #48669949758 and #48670260746 passed all 29 generic URL/security/content checks but failed the release-bundle identity check. The anti-cache run #48670260746 uses unique query parameters and no-store headers and still sees `index-BuKnDbyb.js`, not the artifact entry `index-BUJIau9F.js`. See DEPLOYMENT.md for exact old/new chunks and hashes.
+- This is an O13 serving-origin blocker. Owner must inspect the active Coolify resource/revision and verify public DNS/origin; do not change DNS, host routes or DB settings from this runbook. A successful HTTP 200 is not release proof unless marker check passes.
+
 # Post-deploy proof runbook (ready to run once O10 is cleared)
 
 Last re-verified read-only: 2026-12-10 (main audit started at 7b8558d): Dec-6 migrations absent online, 11 Edge Functions unchanged, stripe-webhook v9. Main CI #48653801013 passed; Live site check #48652726888 passed on app SHA ce88dca (only running notes changed afterward). Latest Deploy #48652718332 (2026-12-10) failed with Supabase HTTP 403. PR #63 and draft PR #64 are open; PR #65 was merged at 20beb03. Nothing was successfully applied to the backend production database/functions. **Website is separate:** deployment #48666831840 succeeded via FTPS on app SHA 20beb03 and post-upload public HTTP checks returned 200 for the homepage and `/services/plumbing`.
