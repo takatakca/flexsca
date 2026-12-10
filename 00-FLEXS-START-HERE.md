@@ -2,6 +2,16 @@
 
 Signed: **Claude (Claude Code cloud session on `takatakca/flexsca`)**. First written 2026-11-13 03:17 EST. Every agent updates this file on `main` before, during and after work.
 
+## 2026-12-10 EST (2) — Coolify migration, 2e passe lecture seule + liste de bascule (signé Claude, session de Matt)
+
+- **BEFORE :** relu les notes Drive (dont la note takatak.ca du 16 h 23 UTC) et ce dépôt à jour (main 484ec93 : DEPLOYMENT, OWNER_ITEMS_READONLY_CHECK, POST_DEPLOY_PROOF_RUNBOOK, ma note du matin).
+- **Vérifié :** flexs.ca, emploidirect.ca, globesecure.ca, actionavocat.ca, takatak.ca (et www, api, dashboard.takatak.ca) : 200. Connecteur Supabase rétabli : cloud ALKAO = 11 fonctions ACTIVE, 75 migrations (inchangé, 2 en attente). `create-checkout-session` v9 et `send-emails` v10 sont plus récentes que mes lectures du matin : la source à installer est ce dépôt.
+- **Préparé :** `docs/FLEXS_CUTOVER_CHECKLIST_2026-12-10.md` (préalables P1 à P8, ordre d'exécution, retour arrière). **Rien exécuté.**
+- **Aucune modification :** pas de bascule de flexs.ca, pas d'installation de fonction, pas de secret, pas de webhook Stripe, pas de rotation, pas de suppression ni pause de projet, pas de fusion, aucune ressource ni conversation ALKAO touchée.
+- **Prochaine étape :** accord écrit de Matt avec date et heure (P1), O13, preuve de sauvegarde O10.
+
+— signé : Claude
+
 ## 2026-12-10 EST — Coolify migration, lecture seule (signé Claude, session de Matt)
 
 - **BEFORE :** relu notes Drive (ALKAO 12-08, CUBAFOOD, INNTIME, NUTRISHAKE) et ce dépôt (AGENTS, ce fichier, WORKLOG, DEPLOYMENT, MIGRATION_VERIFICATION, TASK_QUEUE).
