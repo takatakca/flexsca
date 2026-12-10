@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { currentWebPushSubscription } from "@/lib/web-push";
 
 interface AuthContextType {
   session: Session | null;
@@ -37,6 +38,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = async () => {
+    // Revoke this browser's push endpoint before the auth token is cleared.
+    const pushSubscription = await currentWebPushSubscription();
+    if (pushSubscription) {
+      const { error: revokeError } = await supabase.rpc("revoke_push_subscription", {
+        p_endpoint: pushSubscription.endpoint,
+      });
+      if (revokeError) throw revokeError;
+      await pushSubscription.unsubscribe();
+    }
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   };
