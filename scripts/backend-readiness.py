@@ -133,8 +133,20 @@ def main():
           (has_function_privilege('service_role','public.reconcile_credit_reversal(text,text,text)','EXECUTE')
            AND NOT has_function_privilege('authenticated','public.reconcile_credit_reversal(text,text,text)','EXECUTE')
            AND NOT has_function_privilege('anon','public.reconcile_credit_reversal(text,text,text)','EXECUTE')) AS reversal_service_only,
-          NOT has_function_privilege('anon','public.admin_attribution_health()','EXECUTE') AS health_private""")
-        if not isinstance(checks, list) or len(checks) != 1 or set(checks[0]) != {'integration_health','integration_retry','support','search','outbox_private','payment_private','reversal_service_only','health_private'} or not all(value is True for value in checks[0].values()):
+          NOT has_function_privilege('anon','public.admin_attribution_health()','EXECUTE') AS health_private,
+          to_regprocedure('public.register_push_subscription(text,text,text)') IS NOT NULL AS push_register,
+          to_regprocedure('public.revoke_push_subscription(text)') IS NOT NULL AS push_revoke,
+          (has_function_privilege('authenticated','public.register_push_subscription(text,text,text)','EXECUTE')
+           AND NOT has_function_privilege('anon','public.register_push_subscription(text,text,text)','EXECUTE')
+           AND has_function_privilege('authenticated','public.revoke_push_subscription(text)','EXECUTE')
+           AND NOT has_function_privilege('anon','public.revoke_push_subscription(text)','EXECUTE')) AS push_rpc_auth_only,
+          (has_table_privilege('authenticated','public.push_subscriptions','SELECT')
+           AND NOT has_table_privilege('authenticated','public.push_subscriptions','INSERT')
+           AND NOT has_table_privilege('authenticated','public.push_subscriptions','UPDATE')
+           AND NOT has_table_privilege('authenticated','public.push_subscriptions','DELETE')) AS push_subscriptions_read_only,
+          NOT has_table_privilege('authenticated','public.push_outbox','SELECT') AS push_outbox_private""")
+        expected = {'integration_health','integration_retry','support','search','outbox_private','payment_private','reversal_service_only','health_private','push_register','push_revoke','push_rpc_auth_only','push_subscriptions_read_only','push_outbox_private'}
+        if not isinstance(checks, list) or len(checks) != 1 or set(checks[0]) != expected or not all(value is True for value in checks[0].values()):
             raise ReadinessError('Remote RPC or privilege checks failed. Keep the current frontend until resolved.')
         print('Critical RPCs and privilege boundaries verified. Real Auth, Stripe, worker scheduling, and TakaTak delivery still require staging checks.')
     else:
