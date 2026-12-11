@@ -31,3 +31,6 @@ verify_jwt = false
 
 [functions.lead-call-inbound]
 verify_jwt = false
+
+[functions.push-delivery]
+verify_jwt = false
