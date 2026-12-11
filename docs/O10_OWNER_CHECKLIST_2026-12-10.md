@@ -12,14 +12,14 @@ The last "Deploy FLEXS backend" run (2026-12-06) failed with Supabase HTTP 403. 
 
 ## Steps (owner)
 1. In Supabase (account that owns project ALKAO `ysghtkallwuoodwqgkjm`): Account, Access Tokens, create a new personal access token. Give it a clear name (for example `flexs-github-deploy-2026-12`). Copy it once; do not paste it in chat, email, notes or an issue.
-2. Backup first: confirm a backup or point-in-time recovery (PITR) point of 48 h or less exists for the project (Dashboard, Database, Backups). Send the agent only the date and time of the latest backup or PITR window, not any credential.
+2. No manual timestamp handoff is required before the guarded run: `scripts/backend-readiness.py` queries Supabase Management API `database/backups` itself and refuses schema changes unless it sees either a COMPLETED backup or PITR recovery point within 48 hours. If that automatic check fails, stop and inspect Dashboard › Database › Backups before doing anything else.
 3. In GitHub: organisation takatakca, repository `flexsca`, Settings, Environments, `production`, Environment secrets: update `SUPABASE_ACCESS_TOKEN` with the new token. If the secret also exists at repository or organisation level, update it there too, or delete the stale copy, so nothing old remains.
 4. Check that `SUPABASE_DB_PASSWORD` exists in the same place (name only; its value is not needed).
 5. Revoke the old token in Supabase.
-6. Tell the agent: "O10 done, backup of <date and time>". Nothing else.
+6. Tell the agent only: "O10 ready". Do not send the token or database password. The guarded workflow will prove the recovery point itself before any schema change.
 
 ## What the agent does next (no further input)
-Follows `docs/POST_DEPLOY_PROOF_RUNBOOK.md`: read-only baseline, one "Deploy FLEXS backend" run, read-only check that both December-6 migrations and the new `stripe-webhook` version are online, rolled-back proof `scripts/live-reports-agreements-check.sql` (expected: every value true, `agreements=1`, `reports=2`), live-site check, signed notes. On any failure it stops and reports; it does not retry in a loop.
+Follows `docs/POST_DEPLOY_PROOF_RUNBOOK.md`: read-only baseline, one "Deploy FLEXS backend" run. The readiness step first proves a backup/PITR recovery point <=48 h via the Management API and stops before SQL if it cannot. After success, read-only check that both December-6 migrations and the new `stripe-webhook` version are online, rolled-back proof `scripts/live-reports-agreements-check.sql` (expected: every value true, `agreements=1`, `reports=2`), live-site check, signed notes. On any failure it stops and reports; it does not retry in a loop.
 
 ## Not part of O10
 PR 63 (`rls_auto_enable()` revoke) and the plan in `docs/SECURITY_ADVISOR_PLAN_2026-12-10.md` stay separate owner decisions. O5, O2, O6, O7, O8, O11, O12, O13 are unchanged.
