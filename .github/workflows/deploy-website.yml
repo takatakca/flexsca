@@ -18,6 +18,7 @@ jobs:
       FTP_SERVER: ${{ secrets.MOCHAHOST_FTP_SERVER }}
       FTP_USERNAME: ${{ secrets.MOCHAHOST_FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.MOCHAHOST_FTP_PASSWORD }}
+      VITE_WEB_PUSH_PUBLIC_KEY: ${{ vars.VITE_WEB_PUSH_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
