@@ -28,15 +28,21 @@ export type Database = {
       }
 
       notification_preferences: {
-        Row: { user_id: string; messages: boolean; reminders: boolean; email: boolean }
-        Insert: { user_id: string; messages?: boolean; reminders?: boolean; email?: boolean }
-        Update: { messages?: boolean; reminders?: boolean; email?: boolean }
+        Row: { user_id: string; messages: boolean; reminders: boolean; email: boolean; push_new_leads: boolean; push_messages: boolean; push_reminders: boolean }
+        Insert: { user_id: string; messages?: boolean; reminders?: boolean; email?: boolean; push_new_leads?: boolean; push_messages?: boolean; push_reminders?: boolean }
+        Update: { messages?: boolean; reminders?: boolean; email?: boolean; push_new_leads?: boolean; push_messages?: boolean; push_reminders?: boolean }
         Relationships: []
       }
       notifications: {
         Row: { id: string; user_id: string; lead_id: string | null; support_ticket_id: string | null; title: string; read_at: string | null; created_at: string }
         Insert: { user_id: string; lead_id?: string | null; title: string }
         Update: { read_at?: string | null }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: { id: string; user_id: string; endpoint: string; p256dh: string; auth: string; created_at: string }
+        Insert: { id?: string; user_id: string; endpoint: string; p256dh: string; auth: string; created_at?: string }
+        Update: { endpoint?: string; p256dh?: string; auth?: string }
         Relationships: []
       }
       lead_refund_requests: {
@@ -1542,6 +1548,9 @@ export type Database = {
       set_support_ticket_status: { Args: { p_ticket_id:string; p_status:string }; Returns:undefined }
 
       set_notification_preferences: { Args: { p_messages: boolean; p_reminders: boolean }; Returns: undefined }
+      set_push_notification_preferences: { Args: { p_new_leads: boolean; p_messages: boolean; p_reminders: boolean }; Returns: undefined }
+      register_push_subscription: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string }; Returns: string }
+      revoke_push_subscription: { Args: { p_endpoint: string }; Returns: boolean }
       provider_sales_summary: { Args: { p_since?: string | null }; Returns: Json }
       create_follow_up: { Args: { p_lead_id: string; p_remind_at: string; p_note?: string | null; p_request_id?: string }; Returns: string }
       collect_due_follow_ups: { Args: Record<string, never>; Returns: number }
