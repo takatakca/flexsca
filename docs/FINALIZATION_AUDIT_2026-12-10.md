@@ -1,3 +1,13 @@
+## Second-pass closeout — 2026-12-11 UTC
+
+- **Public application LIVE:** verified by the third attempt of Live site check #48670260746: every route/auth/security/SEO/directory/wizard check passed; entry asset is `index-BUJIau9F.js`; all three #65 release markers pass. The earlier serving mismatch is no longer an active incident.
+- **A8 Web/PWA Push:** old draft #64 was closed unmerged and superseded by clean synced draft #66. Final Marketplace checks #48683260832 succeeded on head `6ae41c1918a25405a14d72a179bc239c4df60d6e`, including browser-built coverage plus Deno checks/tests for `push-delivery`. Nothing is deployed; no VAPID key or device subscription exists.
+- **Backend production:** unchanged. ALKAO still ends at migration `20261201030000`; Dec-6 credit/reversal migrations are absent; 11 Edge Functions are ACTIVE and `stripe-webhook` remains v9; `credit_purchases=0`.
+- **O10 exact owner gesture reduced to one secret update:** store a Supabase Management PAT that can access ALKAO in GitHub environment `production` secret `SUPABASE_ACCESS_TOKEN`, then say **O10 ready**. `scripts/backend-readiness.py` itself queries `database/backups` and stops before SQL unless a completed backup or PITR recovery point within 48 hours is proven, so no manual backup timestamp handoff is required.
+- **Still unavoidable owner/external gates:** O12 VAPID secret/public build key + real HTTPS device delivery and revoke proof; O5 real two-phone Twilio flow; O6 legal/lawyer approval; O7 Android/iOS physical-device/store work; O11 decision on `flex.ca`/deployment governance; O2 remains observation of the first independent customer credit purchase and cannot be manufactured by the operator.
+- The rollback reports/agreements SQL proof was not executed because the connected SQL tool blocked it before execution; no write occurred. Existing tables/functions and privileges were verified read-only.
+- No purchase, payment, DNS change, secret exposure, sign-out, Drive reconnection, production DB mutation or completion email occurred in this pass.
+
 # FLEXS finalization audit — 2026-12-10 (America/Toronto)
 
 **Result: NOT 100% finalized.** The public website has a successful automated live check and the current main branch CI is green. Backend release, origin ownership, phone/SMS, full push, and mobile-store/device verification remain incomplete or owner-gated. No production mutation was made during this audit.
