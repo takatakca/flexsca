@@ -217,6 +217,7 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 
 ## Log (newest first; signed; one line per step)
 
+2026-12-11 | Claude (Claude Code cloud) | main | done | Passe 21:35 EST lecture seule: main 648868d, Deploy non relancé (dernier 48652718332 échec 403), migrations en ligne finissent à 20261201030000 (20261206001000/002000 absentes), live-check OK, rien fusionné/déployé/payé, aucun reset | O10 (jeton Supabase, Matt), oui/non #63 et #67
 2026-12-11 | Claude (Claude Code cloud) | main | done | Passe horaire 02:55 UTC: main a0784eb, aucun nouveau run Deploy (dernier 48652718332 échec 403), #67 (5b3cf4eb) et #63 (1f0d4e85) brouillons inchangées, migrations en ligne finissent à 20261201030000, live-check OK, rien fusionné/déployé | O10 (jeton Supabase, Matt), oui/non #63 et #67
 2026-12-11 | Claude (Claude Code cloud) | main | done | Passe 21:25 EST lecture seule: main a0198a1, Deploy non relancé (dernier 48652718332 échec 403), migrations en ligne finissent à 20261201030000 (20261206001000/002000 absentes), live-check OK, rien fusionné/déployé/payé, aucun reset | O10 (jeton Supabase, Matt), oui/non #63 et #67
 2026-12-11 | Claude (Claude Code cloud) | main | done | Passe 21:15 EST lecture seule: main 42b2b90, Deploy non relancé (dernier 48652718332 échec 403), migrations en ligne finissent à 20261201030000 (20261206001000/002000 absentes), live-check OK, rien fusionné/déployé/payé, aucun reset | O10 (jeton Supabase, Matt), oui/non #63 et #67
