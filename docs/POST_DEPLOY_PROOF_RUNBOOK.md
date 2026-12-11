@@ -1,3 +1,9 @@
+## 2026-12-10 23:57 UTC — public release recovered and verified
+
+- Third read-only attempt of [Live site check #48670260746](https://github.com/takatakca/flexsca/actions/runs/48670260746) completed **SUCCESS**. All public routes, signed-out auth gates, reminder return, security headers, first-HTML EN/FR metadata, directory lookup and request wizard passed.
+- The release identity step now serves `assets/index-BUJIau9F.js` and all three PR #65 markers pass: `home-service-option-`, `remote_service_accepted`, `lead-location-heading`.
+- This closes the active #65 serving mismatch: the intended application release is publicly served. The earlier two failed/mismatched attempts remain useful evidence of propagation/origin instability. O13 still has a separate owner governance decision only if Matt wants one deployment path formally retired; do not remove FTPS/Coolify credentials or routes without that decision.
+
 ## 2026-12-10 23:17 UTC — Direct public asset 404 after second FTPS upload
 
 - The second deployment job log [#48669479079](https://github.com/takatakca/flexsca/actions/runs/48669479079/job/149591379329) built the correct asset `dist/assets/index-BUJIau9F.js`, uploaded 216 files / 6,387,703 bytes and stated `File content is the same, doing nothing: assets/index-BUJIau9F.js` at 23:11:22Z. The resulting public URL `https://flexs.ca/assets/index-BUJIau9F.js` was directly checked at 23:14 HNE and returned **404 Not Found with an nginx footer** (recorded in the latest master note and DEPLOYMENT.md).
