@@ -24,7 +24,7 @@
 ## Latest verification — after 2026-12-10 23:57 UTC
 
 - **Public release recovered and verified:** third attempt of Live site check [#48670260746](https://github.com/takatakca/flexsca/actions/runs/48670260746) completed SUCCESS. All route/auth/security/SEO/directory/wizard checks passed; public entry is `assets/index-BUJIau9F.js`; all three #65 release markers pass. The earlier O13 serving mismatch is closed as an active LIVE incident.
-- **A8 replacement PR:** old draft #64 was closed without merge and superseded by clean draft [#66](https://github.com/takatakca/flexsca/pull/66), based on current main with the same 22 Web Push files. #66 is mergeable; Marketplace checks [#48682842173](https://github.com/takatakca/flexsca/actions/runs/48682842173) are running. Nothing is deployed; O10/O12 remain.
+- **A8 final clean PR:** drafts #64 and #66 are closed unmerged; clean draft [#67](https://github.com/takatakca/flexsca/pull/67) contains exactly the 22 Web Push implementation/deployment/test files and no running-note files. Exact-head Marketplace checks [#48685624877](https://github.com/takatakca/flexsca/actions/runs/48685624877) completed SUCCESS on `5b3cf4e`. Nothing is deployed; O10/O12 remain.
 - **Backend unchanged:** ALKAO migration history still ends at `20261201030000`; the two Dec-6 migrations are absent; 11 Edge Functions remain ACTIVE and `stripe-webhook` remains v9.
 
 Updated 2026-12-10. One line per item, in order. **Owner** items need the owner's hands (a key, a setting, a decision); everything else can be picked up by any agent. Tick an item only when it is verified, and say how.
