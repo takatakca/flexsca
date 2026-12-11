@@ -50,3 +50,30 @@ Chaque étape a un test d'arrêt. En cas d'échec : stop, retour arrière (secti
 - Matt écrit son accord par projet avant toute suppression de projet cloud. **Le projet cloud ALKAO ne peut pas être supprimé** tant que la billetterie et les fonctions takatak-* l'utilisent.
 - Autres projets (pas commencés) : isexy.ca et rentauto.ca (« TAKATAK User Official Dashboard V1 »), ahmverdun.ca (« TAKATAK STAGING »), promohavana.ca (projet `rdyjpaisqnguqvcpgskj`, invisible pour moi), takatak.ca (reste sur Supabase cloud, seulement la base).
 - Mettre à jour `00-FLEXS-START-HERE.md`, `WORKLOG.md`, `docs/DEPLOYMENT.md` (origine unique) et la note Drive.
+
+## Mise à jour du 2026-12-11 01:05 EST (3e passe, lecture seule, signée Claude)
+
+**Rien n'a été exécuté. Aucune décision écrite de Matt n'a été trouvée dans GitHub (main d6527fb) ni dans le Drive (aucune note nouvelle depuis le 10 décembre 11 h 31 EST).** Aucun courriel envoyé, par ordre de Matt.
+
+État relu à 06:05 UTC :
+
+- Sites : flexs.ca, emploidirect.ca, globesecure.ca, actionavocat.ca, takatak.ca (et www, api, dashboard.takatak.ca, alkao.ca) : 200. Passerelle `sb-alkao.takatak.ca` : 401 sur `/`, `/rest/v1/` et `/auth/v1/health`, 400 sur `/functions/v1/` (en ligne, aucune fonction installée).
+- Cloud ALKAO (ACTIVE_HEALTHY) : 11 fonctions aux mêmes versions qu'hier (create-checkout-session v9, send-emails v10, stripe-webhook v9, etc.) ; 75 migrations, dernière `20261201030000` ; les deux migrations du 6 décembre toujours absentes.
+- Connecteur Supabase : 5 projets visibles (FESTI ICE, takatak-foodhub, TAKATAK STAGING, TAKATAK User Official Dashboard V1, ALKAO). Le projet `rdyjpaisqnguqvcpgskj` n'est toujours pas listé.
+- O13, partie technique : flexs.ca et www.flexs.ca résolvent vers 209.145.49.63 (serveur vps2 de Coolify), réponse nginx, la page d'accueil charge `assets/index-BUJIau9F.js` (le build de la PR #65), cet asset répond 200 et `/healthz` répond `ok`. L'écart signalé hier soir est donc résolu (confirmé aussi par le Live site check #48670260746). Il reste la décision de gouvernance de Matt : Coolify seule origine, et sort du workflow FTPS `deploy-website.yml` (garder ou retirer). Rien n'est à retirer sans son accord.
+
+État des préalables dans les notes :
+
+| Préalable | Dans les notes ? |
+|---|---|
+| P1 Accord écrit de bascule avec date et heure | Non trouvé |
+| P2 O13 origine unique | Écart public résolu ; décision de gouvernance de Matt non enregistrée |
+| P3 O10 jeton et sauvegarde/PITR de moins de 48 h | Non fourni ; le déploiement gardé #48652718332 reste en HTTP 403 avant tout SQL |
+| P4 Projet cloud ALKAO laissé intact | Non confirmé |
+| P5 à P7 Secrets, nouveau webhook Stripe, variables de build | Non faits (réservés à Matt) |
+| Accès au sixième projet `rdyjpaisqnguqvcpgskj` | Non fourni |
+
+Deux points à décider, apparus avec les notes des autres agents :
+
+- **D1 : chemin de déploiement du backend après la bascule.** `scripts/deploy-backend.sh` ne sait déployer que sur le projet cloud (`link --project-ref ysghtkallwuoodwqgkjm`, `db push --linked`, `functions deploy --use-api`, jeton `SUPABASE_ACCESS_TOKEN`) ; il ne peut pas viser l'instance auto-hébergée. Option (a) : régler O10, déployer d'abord les deux migrations du 6 décembre sur le cloud, puis refaire la copie finale et basculer. Option (b) : basculer sur l'état à 75 migrations et appliquer ensuite les migrations du 6 décembre directement sur l'instance par un nouveau chemin (psql ou `db push --db-url`, fonctions copiées dans le volume), à écrire et à faire approuver. Ma recommandation est (a) : le chemin gardé existe déjà, la copie finale n'est faite qu'une fois, et O10 sert aussi de preuve de sauvegarde. La décision revient à Matt.
+- **D2 : PR #67 (notifications Web Push, brouillon, 22 fichiers) et PR #63 (analyse RLS, brouillon).** Elles ne sont pas fusionnées. Si #67 est déployée, elle ajoute une migration et des fonctions : elle doit suivre le même chemin que D1, et ses secrets VAPID (O12) sont à saisir par Matt. Ne pas basculer pendant un déploiement de #67.

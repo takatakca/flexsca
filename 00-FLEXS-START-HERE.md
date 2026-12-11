@@ -40,6 +40,17 @@ Current `main` Marketplace checks [#48670260529](https://github.com/takatakca/fl
 
 # 00 — FLEXS — READ FIRST
 
+## 2026-12-11 01:05 EST — Coolify migration, 3e passe en lecture seule (signé Claude, session de Matt)
+
+- **BEFORE :** relu `AGENTS.md`, ce fichier, `WORKLOG.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, `docs/AGENT_HANDOFF.md` et ma liste de bascule, sur `main` d6527fb, ainsi que les notes du Drive modifiées depuis le 10 décembre 11 h 31 EST (aucune nouvelle note, ni dans le dossier de coordination ni ailleurs dans le Drive).
+- **Vérifié à 06:05 UTC, lecture seule :** flexs.ca, emploidirect.ca, globesecure.ca, actionavocat.ca, takatak.ca (et www, api, dashboard.takatak.ca, alkao.ca) répondent 200. `sb-alkao.takatak.ca` : 401 sans clé, 400 sur `/functions/v1/` (aucune fonction installée). flexs.ca et www résolvent vers 209.145.49.63 (vps2, Coolify), nginx, la page d'accueil charge `index-BUJIau9F.js` (build de la PR #65), l'asset répond 200, `/healthz` répond ok. Cloud ALKAO : 11 fonctions aux mêmes versions qu'hier, 75 migrations (dernière `20261201030000`), les deux migrations du 6 décembre toujours absentes. Le connecteur Supabase liste 5 projets ; `rdyjpaisqnguqvcpgskj` n'y est pas.
+- **Décisions de Matt trouvées dans les notes :** aucune. Pas d'accord écrit de bascule avec date et heure, pas de décision de gouvernance O13 (l'écart public est résolu, reste le choix Coolify seule origine et sort du workflow FTPS), pas de jeton ni de preuve de sauvegarde O10, pas d'accès au sixième projet.
+- **Ajouté :** mise à jour du 2026-12-11 dans `docs/FLEXS_CUTOVER_CHECKLIST_2026-12-10.md`, avec deux points à décider : D1 (le script `deploy-backend.sh` ne déploie que sur le projet cloud ; choisir entre régler O10 puis déployer les migrations du 6 décembre avant la bascule, ou créer un chemin de déploiement pour l'instance) et D2 (PR #67 Web Push et PR #63 non fusionnées).
+- **Aucune modification de production :** pas de bascule de flexs.ca, d'installation de fonction, de secret, de webhook Stripe, de rotation de mot de passe, de suppression ni de pause de projet, de fusion de PR ; aucune ressource ni conversation ALKAO touchée. Aucun courriel envoyé, par ordre de Matt.
+- **Prochaine étape :** accord écrit de Matt pour la bascule (date, heure, option D1), décision O13, jeton et preuve de sauvegarde O10, accès au projet `rdyjpaisqnguqvcpgskj`.
+
+Signé : Claude (session de Matt), 2026-12-11 01:05 EST.
+
 ## 2026-12-10 17:11 EST — A8 Web Push code-only work (BEFORE, signed ChatGPT)
 
 - **BEFORE / main:** resumed from current `main` HEAD `6f016fe801a796110eaf256e64c0ef39f53d030e`. Re-read `AGENTS.md`, this master note, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/TASK_QUEUE.md`, `docs/PROJECT_STATUS.md`, `docs/DEPLOYMENT.md`, `docs/POST_DEPLOY_PROOF_RUNBOOK.md`, `docs/FINALIZATION_AUDIT_2026-12-10.md`, `docs/COMPETITOR_BARK_REVIEW.md`, open PR #63 and its diff, open issues, branches, current workflow runs and the relevant notification migrations/source.
