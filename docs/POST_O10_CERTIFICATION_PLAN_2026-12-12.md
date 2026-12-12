@@ -1,0 +1,27 @@
+# FLEXS — Post-O10 certification plan (prepared 2026-12-12)
+Signed: ChatGPT. Preparation only. Every production deployment, PR merge, access/secret change, payment, device enrollment, transaction write, and owner decision remains reserved to Matt. No session email; no reset, purchase or account change.
+
+## Stage A — owner authorization and preflight
+- Owner privately sets ALKAO-authorized management PAT in GitHub production SUPABASE_ACCESS_TOKEN, confirms O10 ready and explicitly authorizes one guarded release. No token in chat or logs.
+- Pin reviewed main SHA and exact successful CI; inventory all PRs, including #63 and #67 independently. Confirm no active conflicting deployment, no unrelated changes and expected project ALKAO. Capture baseline migration ledger, function metadata and normalized source/dependency hashes, security advisor findings and public release identity. Never log secrets or user identifiers.
+- Guard must independently prove completed recovery point <=48h before any mutation, validate migration history and required secret names; secret names are not evidence of runtime validity. Dry-run must show only authorized pending migrations. Stop on drift, unexpected migrations, 401/403, missing recovery evidence or failed tests. No retry loop or manual bypass.
+
+## Stage B — main-only backend release (O10, owner)
+- Keep #67 and #63 unmerged. Record the exact authorized workflow run ID/SHA; avoid duplicate dispatch if an authorized run already exists. Observe readiness, dry-run, database push, deployment loop and post-deploy verification.
+- Expect both 20261206001000 and 20261206002000 on the ledger; Web Push migration 20261210010000 is not expected in this stage. Compare full local/remote migration history; no unexplained changes.
+- Expect 11 existing functions ACTIVE and matching application-managed auth configuration. Stripe webhook above v9 and source/dependency parity with reviewed reconciliation implementation; checkout and all other functions must match intended source. Record versions before/after but permit redeployment increments. Verify exact normalized file content (relative paths, line endings, encoding, SHA-256) against release; compare bundle hash only with like-for-like bundle hash. Missing source evidence = UNVERIFIED.
+- Verify reconciliation RPC exists, service_role only, not anon/authenticated; check payment fulfillment privilege, RLS, and advisor delta against baseline. Known warnings remain explicitly open; new errors stop certification. Do not invoke a live payment.
+- Re-run public read-only browser checks and compare served asset identity/feature markers to intended build, not just HTTP status.
+
+## Stage C — separate owner-authorized functional evidence
+- Reports/agreements/phone database proof: only with explicit separate write approval, inspect transactional test for external side effects and confirm rollback safety. Run reviewed scripts/live-reports-agreements-check.sql; expected intentional rollback result every boolean true, agreements=1, reports=2; prove no residual rows. No real phone call or email authorized. If side effects cannot be excluded, stop.
+- O2: observe an independent real customer purchase, never create or simulate a charge. Read-only scripts/first-credit-receipt.sql uses authorized existing receipt; ledger_ok=true, exactly one posting. Record aggregate result only. Background receipt query likewise read-only and existing identifier only; do not send email. Refund/reversal runtime evidence requires an approved existing event or approved isolated test, not a live charge/refund.
+- O5 Twilio real-device/phone evidence, O6 legal review FR/EN, O7 native stores/device, O11 domain, O13 origin governance, O8 integration/cutover if applicable, #63 RLS decision: owner only; record evidence individually without acting.
+
+## Stage D — separate Web Push release (O12, owner)
+- Confirm O10 stage B verified; review #67 exact head CI and corrected documentation branch; owner approves merge and guarded release window. Merge changes workflow and frontend paths and can automatically trigger both website and backend deployments. Never dispatch duplicate; no merge just for green CI.
+- Verify 20261210010000 and 12 expected ACTIVE functions, source parity, push-delivery verify_jwt=false with private worker auth, RLS/privilege restrictions, private outbox, authenticated registration/revoke, pg_net/pg_cron. Owner controls VAPID secret/public build key and same-project dispatch URL; confirm safe disabled state before activation. No key in journal.
+- With separate approval and owner-controlled HTTPS test device only: verify three consent switches default off and independently enabled, generic notification and allowlisted navigation, retry/expiry, deduplication, opt-out/revoke and no cross-account delivery; no production customer data. Shared-device logout test only owner and explicitly approved; no session sign-out by agent.
+
+## GO / NO-GO evidence register
+Each row must include UTC timestamp, authorized SHA/run ID, sanitized observation, expected result, PASS/FAIL/UNVERIFIED, and evidence link. Rows: authorization, backup, exact CI, ledger, function source parity (all), RPC/RLS/advisors, public bundle/route check, reports/agreements, receipt/reversal, Web Push real device, O2/O5/O6/O7/O8/O11/O12/O13/#63 and cutover decisions. All unresolved rows stay NO-GO; do not equate merge or CI with production. No completion email.
