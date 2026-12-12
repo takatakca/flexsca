@@ -20,30 +20,30 @@
 
 Last re-verified read-only: 2026-12-10: Dec-6 credit/reversal migrations and Dec-10 Web Push migration absent online; 11 pre-push Edge Functions active, stripe-webhook v9. Main CI #48653801013 passed; Live site check #48652726888 passed on app SHA ce88dca (only running notes changed afterward). Latest Deploy #48652718332 (2026-12-10) failed with Supabase HTTP 403. PR #63 and draft PR #64 are open; PR #65 was merged at 20beb03. Nothing was successfully applied to the backend production database/functions. **Website is separate:** deployment #48666831840 succeeded via FTPS on app SHA 20beb03 and post-upload public HTTP checks returned 200 for the homepage and `/services/plumbing`.
 
-Do not start until the owner has replaced the Supabase token in the GitHub secret of the takatakca organisation and given a backup/PITR proof of 48 h or less. Nothing below was run on production in advance.
+Do not start until the owner privately replaces the ALKAO-authorized PAT in GitHub environment `production` (`SUPABASE_ACCESS_TOKEN`), confirms O10 ready and explicitly authorizes this deployment. The guarded readiness check must verify a completed backup or recovery point no older than 48 hours before schema changes. A Pro plan alone is not recovery evidence. Nothing below was run on production in advance.
 
 ## 0. Before
-- `gh api repos/takatakca/flexsca/pulls` shows at most one open PR; main CI green.
+- Inventory all open PRs and record number, draft status, head SHA, base SHA and merge status. The known independent drafts #63 (RLS decision) and #67 (Web Push) may coexist; an arbitrary PR count is not a deployment gate. Investigate unexpected or overlapping changes; never close or merge a PR just to meet a count. Verify CI on the exact authorized release SHA.
 - Baseline (read-only): live migrations list has the 3 December-1 migrations and not the 2 December-6 ones; 11 Edge Functions active (`stripe-webhook` v9, `lead-call-inbound` v1).
 
 ## 1. Deploy
-- `gh workflow run "Deploy FLEXS backend" --repo takatakca/flexsca --ref main`, then poll `gh api repos/takatakca/flexsca/actions/workflows/377124607/runs?per_page=1`.
+- Owner coordinates #67 merge only after O10 and separate authorization. The merge can trigger both deployments. Capture the exact authorized SHA and automatic run ID; do not dispatch a second deployment if one already exists. Otherwise the owner may authorize a single guarded run on main; poll that exact run ID.
 - Expected: success. A 403 again means the token is still wrong: stop and report, do not retry in a loop.
 
 ## 2. Migrations (read-only)
 - Live list now includes `20261206001000` (credit_and_notification_receipts), `20261206002000` (reconcile_credit_reversal), and `20261210010000` (web_push_notifications), recorded under their own numbers.
-- Edge Functions: `stripe-webhook` version above 9; `push-delivery` ACTIVE with `verify_jwt=false` and guarded by the private worker secret; the other functions unchanged.
+- Edge Functions: 12 expected after the separately authorized #67 release, including `push-delivery` ACTIVE with `verify_jwt=false` and its private worker-secret guard. Require `stripe-webhook` above baseline v9 with exact deployed source parity including the reconciliation handler and bundled dependencies. The deploy loop redeploys all expected functions: version increments alone are not regressions or proof of parity. Record per-function before/after versions, status, auth configuration and normalized source-file hashes against the authorized release, including shared dependencies; explain every intentional source change, investigate unexpected drift and run approved non-mutating regression checks. If deployed source cannot be retrieved, mark parity unverified rather than passing from metadata alone.
 - Advisor check: no new security warnings beyond those listed in `docs/MIGRATION_VERIFICATION_2026-12-08.md`.
 
 ## 3. Prove Signaler + ententes online
 - Run `scripts/live-reports-agreements-check.sql` in the Supabase SQL editor (or with the management API if approved). It creates throw-away users and data and always ends with an error that rolls everything back; the error text carries the result.
 - Pass criteria from the script header: every `=true`, `agreements=1`, `reports=2`.
-- Optional receipts proof: `scripts/background-receipt.sql` and `scripts/first-credit-receipt.sql` follow the same rolled-back pattern; read their headers first.
+- Optional receipts proof: `scripts/background-receipt.sql` and `scripts/first-credit-receipt.sql` are read-only queries, not rollback-based writes. Use only existing authorized receipt identifiers, minimize recorded data, and do not send email or manufacture a payment.
 
 ## 4. After
 - `CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/live-check.mjs` passes.
 - Record in `WORKLOG.md`, `00-FLEXS-START-HERE.md` and the Drive folder: workflow run id, migration list, proof output (no secrets).
-- Send the completion email only on the owner's order.
+- No session or completion email is authorized in this tranche.
 
 ## Stop rules
 - Deploy fails (403 or any error): stop, record the run id and the error text, do not relaunch in a loop, do not touch production by hand.
@@ -64,7 +64,7 @@ Do not start until the owner has replaced the Supabase token in the GitHub secre
 | `stripe-webhook` version | above 9 | |
 | `push-delivery` | ACTIVE; not configured until owner VAPID secrets are supplied | |
 | Push subscription tables | subscriptions account-owned/read-only to clients; outbox not selectable by authenticated | |
-| Other 10 Edge Functions | versions and hashes unchanged | |
+| Other 10 existing Edge Functions | ACTIVE; expected auth settings; source/dependency hashes match authorized SHA; version changes explained; regression evidence recorded | |
 | Advisor security findings | no new item vs `docs/SECURITY_ADVISOR_PLAN_2026-12-10.md` | |
 | Proof script `live-reports-agreements-check.sql` | every value true, `agreements=1`, `reports=2` | |
 | `scripts/live-check.mjs` | All live checks passed | |
