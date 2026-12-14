@@ -136,7 +136,7 @@ Checks: typecheck, lint (0 errors), 103 tests, build, 29 browser scenarios, scre
 
 ## Departures for readability (2026-11-21)
 
-An automated accessibility audit (WCAG 2 A and AA) runs on every public page and every signed-in screen. To pass it, three colours are darker than in the frames: the blue (`#2D7AF1` → `#0F5FD6`, so white text on it reaches 4.5:1), secondary text (`#6C7191` → `#545978`) and muted text (`#A0A3B8` → `#666A85`). The danger red is darker for the same reason. Layout and type are unchanged.
+The automated axe-core audit previously covered only 13 signed-in route templates at 440 px and 1440 px, failing critical/serious violations tagged WCAG 2 A/AA. Public routes had keyboard/visual smoke coverage but were not included in that axe scan; the older statement that every public page was audited was too broad. The current draft adds 21 representative public route templates at 390 px and 1440 px, plus six French phone routes. The check still filters to critical/serious impacts and is not a full WCAG conformance claim: manual keyboard review, screen-reader testing, text scaling/zoom, reduced motion, and native TalkBack/VoiceOver acceptance remain required. To pass, three colours are darker than in the frames: the blue (`#2D7AF1` → `#0F5FD6`, so white text on it reaches 4.5:1), secondary text (`#6C7191` → `#545978`) and muted text (`#A0A3B8` → `#666A85`). The danger red is darker for the same reason. Layout and type are unchanged.
 
 ## A7 — Desktop wizard, all 16 frames (2026-12-05, Claude, Figma connector)
 
