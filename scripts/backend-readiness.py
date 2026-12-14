@@ -31,6 +31,7 @@ OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FL
 # Exact reviewed O10 release set. Future releases must update this set after separate review.
 RELEASE_MIGRATIONS = ('20261206001000', '20261206002000')
 BASELINE_MIGRATION = '20261201030000'
+EXPECTED_MIGRATION_COUNT = 77
 
 class ReadinessError(Exception):
     pass
@@ -64,6 +65,8 @@ def check_history(rows, versions, deployed=False):
         raise ReadinessError('Invalid local migration version; expected a 14-digit timestamp.')
     if len(set(versions)) != len(versions):
         raise ReadinessError('Duplicate local migration versions detected.')
+    if len(versions) != EXPECTED_MIGRATION_COUNT:
+        raise ReadinessError(f'Expected exactly {EXPECTED_MIGRATION_COUNT} local migration files for this release.')
 
     local = set(versions)
     release = set(RELEASE_MIGRATIONS)
