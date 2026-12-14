@@ -682,7 +682,7 @@ try {
     '/', '/pro', '/services', '/services/house-cleaning', '/post-job/house-cleaning',
     '/directory', '/about', '/press', '/affiliates', '/cookies', '/terms', '/privacy',
     '/support', '/guides', '/guides/hire-a-plumber', '/help', '/help/contact-support',
-    '/auth/login', '/auth/forgot-password', '/open-in-app',
+    '/auth/login', '/auth/forgot-password', '/open-in-app', '/profile/' + userId,
   ];
   for (const width of [390, 1440]) {
     await page.setViewportSize({width, height: width > 500 ? 900 : 844});
@@ -693,7 +693,7 @@ try {
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at ${width}px`);
       assert.ok((await page.locator('body').innerText()).trim().length > 40, `${route} is almost empty at ${width}px`);
-      if (process.env.SWEEP_DIR) await page.screenshot({path:`${process.env.SWEEP_DIR}/public-${width}${route.replace(/\\//g,'_')}.png`,fullPage:true});
+      if (process.env.SWEEP_DIR) await page.screenshot({path:`${process.env.SWEEP_DIR}/public-${width}${route.replaceAll('/','_')}.png`,fullPage:true});
       await page.evaluate(axeSource);
       for (const failure of await page.evaluate(async () => (await window.axe.run(document, {runOnly:['wcag2a','wcag2aa']})).violations.filter(v => v.impact === 'critical' || v.impact === 'serious').map(v => `${v.id}: ${v.nodes[0].html.slice(0,140)}`))) {
         publicAccessibility.add(`${route} @${width} ${failure}`);
@@ -708,6 +708,9 @@ try {
     await page.waitForLoadState('networkidle').catch(() => {});
     await page.waitForTimeout(300);
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr-CA', `${route} is not in French`);
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at 390px in French`);
+    assert.ok((await page.locator('body').innerText()).trim().length > 40, `${route} is almost empty in French`);
     await page.evaluate(axeSource);
     for (const failure of await page.evaluate(async () => (await window.axe.run(document, {runOnly:['wcag2a','wcag2aa']})).violations.filter(v => v.impact === 'critical' || v.impact === 'serious').map(v => `${v.id}: ${v.nodes[0].html.slice(0,140)}`))) {
       publicAccessibility.add(`${route} @390 fr-CA ${failure}`);
