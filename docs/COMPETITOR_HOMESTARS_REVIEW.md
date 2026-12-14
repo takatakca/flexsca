@@ -52,3 +52,24 @@ FLEXS already has guided Quebec-focused intake, side-by-side quotes, professiona
 4. Keep A8 opt-in push as the immediate feature gap versus mobile lead alerts, but do not call it live until O10 deployment, owner-managed VAPID configuration and real-device opt-in/delivery/opt-out/revocation are proven.
 
 No HomeStars account was created, no lead or service purchased, and no competitor guarantee, rating or review count was copied.
+
+
+## 2026-12-13 — Québec direct competitor re-verification: RénoAssistance
+
+Official pages checked:
+- Consumer flow: free/no-obligation intake, advisor helps define needs and budget, up to 3 verified contractor quotes, assisted comparison, and follow-up after selection.
+- Their public 360° screening describes criminal-record checks, current insurance, required licences, solvency, customer experience/feedback, a verification report, and ongoing checks; the page says RBQ licence checks may be daily.
+- Contractor economics: no membership or annual fee; payment only when a contractor wins a project, as a percentage of that project; up to 3 contractors may bid on one project, and contractors may bid on as many projects as they wish.
+
+FLEXS comparison and action:
+- FLEXS is self-service, guided intake with side-by-side quotes, profiles, relationship-based reviews, public-register sourcing and a credit wallet charged at lead unlock.
+- PR #69 adds an explicit credit-use/no-guaranteed-job disclosure beside the final unlock action; pricing, wallet logic and Stripe are unchanged.
+- Best next trust improvement: expose the source, scope and checked-at date for each public-register/credential datum. Do not label a provider "verified" based only on a public registry entry; O6 legal review and evidence are required.
+- Customer project photos remain gated by private storage, malware scanning, access controls, quotas, retention and consent.
+
+Sources:
+- https://www.renoassistance.ca/fr/residentiel/comment-ca-fonctionne/renoassistance-en-detail
+- https://www.renoassistance.ca/fr/entrepreneur/faq
+- https://www.homestars.com/how-it-works
+- https://www.homestars.com/pro/register
+- https://www.homestars.com/quality-check

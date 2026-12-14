@@ -1,3 +1,17 @@
+## FLEXS task queue — final checkpoint 2026-12-13 21:20 HNE
+
+- PR #70: exact 11-function O10 readiness guard, fail-closed metadata and deploy-loop parity tests; CI #49196835921 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +2/-3 vs main; owner approval and O10 prerequisites before merge/release.
+- PR #69: credit/no-guaranteed-job disclosure at final unlock, FR translation regression assertion; CI #49196302116 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +3/-5 vs main.
+- PR #63: OPEN/DRAFT/UNMERGED; +5/-178; owner decision on proposed `rls_auto_enable()` privilege change.
+- PR #67: OPEN/DRAFT/UNMERGED; +24/-19; O12 Web Push. Do not merge/cherry-pick wholesale; requires O10, VAPID and real-device proof.
+- O10 owner gate: ALKAO-authorized PAT privately in GitHub production environment; O10 READY; completed/PITR recovery point <=48 h; explicit written approval for one guarded release.
+- O10 post-deploy: prove 77/77 migrations, webhook source/version parity, 11 functions and approved post-deploy evidence.
+- Other owner gates: O12 VAPID/device; O5 two phones/Twilio; O6 legal FR/EN; O7 devices/stores/iOS; O2 first independent sale; O11 flex.ca; O13 Coolify vs FTPS; O8 optional keys; PR #63 decision; written cutover approval.
+- Public SEO remaining: sitemap_index soft-404 and missing robots meta on plumbing page; only repair after O13 publish-path decision.
+- No email, purchase/payment, disconnect, secret/account change, workflow dispatch, production write, merge, deployment or inntime.ca action.
+
+---
+
 ## Latest verification — 2026-12-13 evening HNE (ChatGPT; read-only)
 - Application baseline `12f9c405`: Marketplace #48864564636/job 150264381970 SUCCESS 24/24. Final current main is the documentation-only note commit containing this checkpoint; no application-code changes were made.
 - Scheduled public check #49059091122/job 150906167151 SUCCESS 10/10, all three #65 release markers pass. Latest direct HTTP evidence in Drive is 16:36 HNE: homepage, /healthz, /services/plumbing, robots, sitemap and five child sitemaps 200. /sitemap_index.xml remains a soft-404. Current-session direct re-fetch unavailable; no outage inferred.
