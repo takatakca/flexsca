@@ -11,12 +11,11 @@ r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
 class DeploymentGates(unittest.TestCase):
     def test_history_requires_the_exact_o10_release_set(self):
         versions = [
-            '20260207141004',
-            '20261007040000',
-            '20261010090000',
-            '20261201030000',
+            *[f'2026010100{i:04d}' for i in range(74)],
+            r.BASELINE_MIGRATION,
             *r.RELEASE_MIGRATIONS,
         ]
+        self.assertEqual(len(versions), r.EXPECTED_MIGRATION_COUNT)
         release = set(r.RELEASE_MIGRATIONS)
         applied = [version for version in versions if version not in release]
         rows = [{'version': version} for version in applied]
@@ -25,7 +24,7 @@ class DeploymentGates(unittest.TestCase):
 
         rejected = [
             (rows[:-1], versions, False),  # expected pre-release baseline missing
-            ([row for row in rows if row['version'] != '20261010090000'], versions, False),  # extra historical migration pending
+            ([row for row in rows if row['version'] != versions[0]], versions, False),  # extra historical migration pending
             (rows + [{'version': r.RELEASE_MIGRATIONS[0]}], versions, False),  # only one O10 migration pending
             ([{'version': version} for version in versions], versions, False),  # no O10 release work pending
             (rows, versions, True),  # post-deploy proof cannot pass before both migrations
@@ -38,11 +37,13 @@ class DeploymentGates(unittest.TestCase):
             (rows, versions + ['20261007'], False),  # malformed local version
             (rows, [], False),  # empty local inventory
             (rows, [v for v in versions if v not in release], False),  # O10 migration files missing
+            (rows, versions + ['20260102000000'], False),  # unexpected 78th local migration
         ]
         for bad_rows, bad_versions, deployed in rejected:
             with self.subTest(rows=bad_rows, versions=bad_versions, deployed=deployed):
                 with self.assertRaises(r.ReadinessError):
                     r.check_history(bad_rows, bad_versions, deployed)
+
 
     def test_backups_must_be_completed_recent_and_timezone_aware(self):
         now=datetime(2026,10,7,tzinfo=timezone.utc)
