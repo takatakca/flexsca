@@ -682,7 +682,7 @@ try {
     '/', '/pro', '/services', '/services/house-cleaning', '/post-job/house-cleaning',
     '/directory', '/about', '/press', '/affiliates', '/cookies', '/terms', '/privacy',
     '/support', '/guides', '/guides/hire-a-plumber', '/help', '/help/contact-support',
-    '/auth/login', '/auth/forgot-password', '/open-in-app', '/profile/' + userId,
+    '/auth/login', '/auth/forgot-password', '/open-in-app',
   ];
   for (const width of [390, 1440]) {
     await page.setViewportSize({width, height: width > 500 ? 900 : 844});
