@@ -1,6 +1,6 @@
 # FLEXS mobile apps (Google Play and App Store)
 
-Added 2026-11-13. The Android and iOS apps are the same React app packaged with [Capacitor](https://capacitorjs.com) 8. They ship the built website inside the app and use the same Supabase backend as flexs.ca. **Nothing has been built, signed or submitted yet**: this repository now contains the native projects and everything below is what remains.
+Added 2026-11-13. The Android and iOS apps are the same React app packaged with [Capacitor](https://capacitorjs.com) 8. They ship the built website inside the app and use the same Supabase backend as flexs.ca. **Verified status on 2026-12-14:** Android debug APK and unsigned AAB builds exist from GitHub Actions; neither is signed or store-submitted. No Android real-device test, native accessibility acceptance, or iOS build is evidenced. Store availability is not certified.
 
 | Item | Value |
 | --- | --- |
@@ -20,6 +20,13 @@ npm run mobile:ios       # opens Xcode (macOS only)
 ```
 
 Run `npm run mobile:sync` after every website change before building a store package. Node 22 or newer is required.
+
+## Verified build and release state — 2026-12-14
+
+- Latest Android workflow run reviewed: [#46377849156](https://github.com/takatakca/flexsca/actions/runs/46377849156), completed SUCCESS on 2026-11-30. It produced the `flexs-android` artifact containing `app-debug.apk` and `app-release.aab`.
+- The exact build log states **“No signing secrets: the bundle is unsigned and Play Console will refuse it.”** This is a build artifact, not a signed release. No Play upload, internal-testing release, store review, or public availability is evidenced.
+- `.github/workflows/android-build.yml` is manual `workflow_dispatch` only. The repository has no iOS build workflow; iOS still requires an owner-controlled Mac/Xcode build and signing.
+- No real Android device/emulator acceptance or iOS compile/device acceptance is recorded. Do not call the native apps LIVE based on CI compilation or the website smoke test.
 
 ## What the app does differently from the website
 
@@ -135,3 +142,16 @@ Not done yet: cloud sessions cannot run a phone or an emulator. Do it once on th
 | 15 | Settings › Account details › Delete my account (test account) | Account gone; sign-in refused afterwards |
 
 Write the phone model, Android version and any failing step number in `WORKLOG.md`.
+
+## Native accessibility acceptance — owner/device gate
+
+The browser axe-core suite is not a substitute for native assistive-technology testing. On a real Android phone and a real iPhone, record the device model, OS version and result for each item before store submission:
+
+- TalkBack / VoiceOver: every control has a meaningful spoken name, role and state; focus order follows the visual task order.
+- Dialogs, menus and navigation: focus enters the opened surface, stays within modal surfaces, returns to the invoking control on close, and the Android Back action does not silently discard entered data.
+- Forms: required/invalid states and server errors are announced; errors are associated with fields; successful actions and loading states are announced without relying on colour alone.
+- Text scaling and display zoom: increase system text to 200% (or the platform maximum) and enlarge display size; content remains readable and actions remain reachable without clipping.
+- Orientation and motion: portrait/landscape layouts remain usable; reduced-motion settings are respected; no essential information depends on animation or gesture alone.
+- External keyboard / switch access: visible focus, logical tab order, activation and dismissal work without touch.
+
+**Status:** all native TalkBack/VoiceOver and device checks above remain NOT TESTED. A successful browser/axe CI run cannot close this owner/device gate.
