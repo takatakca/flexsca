@@ -1,6 +1,6 @@
 # FLEXS mobile apps (Google Play and App Store)
 
-Added 2026-11-13. The Android and iOS apps are the same React app packaged with [Capacitor](https://capacitorjs.com) 8. They ship the built website inside the app and use the same Supabase backend as flexs.ca. **Verified status on 2026-12-14:** Android debug APK and unsigned AAB builds exist from GitHub Actions; neither is signed or store-submitted. No Android real-device test, native accessibility acceptance, or iOS build is evidenced. Store availability is not certified.
+Added 2026-11-13. The Android and iOS apps are the same React app packaged with [Capacitor](https://capacitorjs.com) 8. They ship the built website inside the app and use the same Supabase backend as flexs.ca. **Verified status on 2026-12-14:** an Android debug APK (debug-key signed) and an unsigned release AAB exist from GitHub Actions; no upload-key-signed release AAB or store-submitted build is evidenced. No Android real-device test, native accessibility acceptance, or iOS build is evidenced. Store availability is not certified.
 
 | Item | Value |
 | --- | --- |
