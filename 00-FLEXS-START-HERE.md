@@ -963,3 +963,25 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 - **Aucune modification** de code, CI, déploiement, base, fonction, secret, Stripe, DNS ou hébergement; aucun courriel, SMS, appel, achat ou abonnement. État NON FINALISÉ.
 
 — signé : Taktak
+
+
+## FINALISATION FLEXS — BEFORE / DURING — 2026-12-13 22:43 HNE — ChatGPT
+
+**Conclusion provisoire : NO-GO 100 % LIVE.** Périmètre FLEXS uniquement. Aucun accès/modification sur inntime.ca ou Délices d'Aden.
+
+### BEFORE — sources de vérité relues
+- Relus sur main : `00-FLEXS-START-HERE.md`, `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, `docs/TASK_QUEUE.md`, `docs/PROJECT_STATUS.md`, `docs/O10_FREE_ONLY_RECOVERY_DECISION.md`, `docs/COMPETITOR_BARK_REVIEW.md`; Drive : dossier FLEXS et document de relève O10 (ID `1pEZnbegIuRYbXdh0DFDxSiWZ6FLOZtKhqQS_nxxHXnw`). Pas de reset.
+- HEAD main courant au début : `d01c047f2db7c6f9988be3a854d609fd979d55f4`, dernier commit documentaire. Marketplace checks #49206693426 est maintenant COMPLETED/SUCCESS, job validate terminé; toutes les étapes retournées sont SUCCESS. La note Drive précédente marquait encore ce run IN_PROGRESS : cette vérification corrige cet état.
+
+### DURING — vérifications fraîches
+- Supabase lu directement en lecture seule : organisation `takatakca` plan `pro`; projet ALKAO `ysghtkallwuoodwqgkjm`, `ACTIVE_HEALTHY`, PostgreSQL `17.11.0.003`. Historique exact retourné : 75 migrations, dernière `20261201030000`; `20261206001000` et `20261206002000` absentes. 11 fonctions Edge ACTIVE, toutes `verify_jwt=false`; `stripe-webhook` v9; `push-delivery` absent. Projet ALKAO partagé; aucune écriture.
+- PR #63/#67/#69/#70/#71 : OPEN, DRAFT, UNMERGED. Mergeable retourné : #63 true; #67/#69/#70/#71 false. PR #70 head `86751ac3591a539f6fcee56c1a7370fae17af7e6`; comparaison au main courant : DIVERGED, 6 commits ahead / 23 behind, merge-base `fc8ef5d6c1383bc96c6e3c96172b4eb64c85fdd2`. Son CI 24/24 historique ne prouve pas l'intégration au main courant. #67/#70 conservent un chevauchement de fichiers backend/workflow documenté; aucun rebase, merge ou cherry-pick effectué.
+- Site : consultation Web directe de `https://flexs.ca/` et `/healthz` inaccessible au niveau outil; aucun code HTTP serveur observé. Ne pas conclure à une panne ni revendiquer un nouveau contrôle HTTP. La dernière preuve publique disponible demeure le contrôle automatisé antérieur documenté.
+- Concurrent direct actualisé : Bark Canada. Sources officielles relues : [fonctionnement client](https://www.bark.com/en/ca/how-it-works/), [centre d'aide Bark](https://help.bark.com/hc/en-ca/articles/13342669635484-What-is-Bark-and-how-does-it-work), [tarification Canada](https://www.bark.com/en/ca/sellers/pricing/). Bark décrit le questionnaire client, la comparaison des profils/avis/sites, puis un coût en crédits connu avant contact; suivi ultérieur sans frais, aucune commission, et offre publicitaire de retour des crédits du premier pack si aucun contrat n'est gagné. FLEXS partage le modèle d'achat/déblocage par crédits, mais PR #69 (OPEN/DRAFT) apporte la divulgation « coût en crédits / aucun emploi garanti » au dernier clic et n'est pas LIVE. Amélioration sûre à conserver : transparence explicite avant déblocage, solde et coût visibles, provenance/date des données de confiance. Ne pas copier la garantie de remboursement Bark sans décision commerciale/anti-fraude du propriétaire. Web Push complet PR #67 reste bloqué par O10/O12; ne pas annoncer push natif ou Web Push actif.
+- O10 demeure NO-GO : exigence propriétaire Free-only, mais organisation existante Pro et ALKAO partagé; aucune récupération complète, authentifiée, restaurée, privée, sans coût nouveau et compatible PG17.11 n'est prouvée. Le test synthétique PR #71 PostgreSQL 16 n'est pas une preuve de restauration ALKAO. PAT Management autorisé, preuve <=48 h, approbation d'un SHA et autorisation d'une release restent absents. Ne pas affaiblir le garde, exporter des données réelles, changer le plan, acheter PITR, merger ou déployer.
+
+### AFTER — à compléter après synchronisation des notes
+- CI main #49206693426 SUCCESS; ALKAO 75 migrations/11 fonctions; PR #70 divergence; site direct non vérifiable; concurrent Bark analysé avec sources officielles ci-dessus.
+- Aucun courriel, achat, paiement, envoi externe, secret consulté/modifié, SQL, migration, déploiement, dispatch manuel, merge, reset, restauration, DNS/hébergement modifié ou données client manipulées.
+
+Signature textuelle ChatGPT — journal opérationnel, aucune approbation propriétaire implicite.
