@@ -1,8 +1,20 @@
+## Fresh continuation — 2026-12-13 23:40 HNE
+
+- Main HEAD `ed2c1a0b29e5f463835d21a4866368a69ff5fc5d`; exact-head Marketplace #49213106462 SUCCESS 24/24.
+- PR #70 head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; exact-head CI #49212805488 SUCCESS 24/24; OPEN/DRAFT/UNMERGED. Candidate includes exact 77-file migration gate, baseline, exact two pending O10 migrations, 77/77 post-deploy parity, malformed backup timestamp rejection and exact 11-function inventory. Do not merge before separate owner approval.
+- Public check #49198826349 SUCCESS 10/10; live bundle `index-BUJIau9F.js`, three release markers PASS, plumbing and forgot-password journeys pass, 20 Laval plumbing businesses returned. This is frontend smoke evidence, not complete business acceptance.
+- Fresh Supabase read: ALKAO ACTIVE_HEALTHY PG17.11, 75/77 migrations, 11/11 ACTIVE with verify_jwt=false, webhook v9, push-delivery absent; organization Pro/shared. Free-only isolation and authenticated restore proof <=48h remain absent.
+- Québec competitor comparison: SoumissionRenovation, RénoAssistance and HomeStars. FLEXS review migration proves confirmed-email customer ownership plus accepted quote, one review per request and no provider self-review; it does not prove completed work. O6 review needed for precise FR/EN labels.
+- SEO false positive corrected: referenced `/sitemap.xml` works; unreferenced aliases 404; no robots meta means default index/follow. No code fix.
+- Owner blockers unchanged: O10 isolation/recovery/PAT/release; O13 hosting authority; O2/O5/O6/O7/O8/O11/O12/#63/cutover.
+
+---
+
 ## Fresh continuation — 2026-12-13 23:23 HNE
 
 - Current main `f3c167f2f822b4c6cbfc4556624981d94cf558a2`: Marketplace #49211955200 SUCCESS 24/24. This is a green CI check on exact current main, not production deployment.
 - PR #69 exact head CI #49196302116 SUCCESS 24/24; point-of-action disclosure is ready but remains OPEN/DRAFT/UNMERGED.
-- O10 exact-release preflight: 16 synthetic fixture behaviors recorded in `docs/O10_FREE_ONLY_RECOVERY_DECISION.md`; duplicate/malformed/empty migration inventories and broader historical allowlist can be accepted by the current pure guard; numeric backup timestamp throws AttributeError. Require nonempty canonical unique migration sets and exact pending set `{20261206001000,20261206002000}`; do not change guard without separate approval.
+- O10 exact-release preflight: PR #70 draft head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c` now implements exact 77 canonical/unique migration files, baseline `20261201030000`, exact pending set `{20261206001000,20261206002000}`, 77/77 post-deploy parity and safe rejection of non-string backup timestamps. Exact-head CI #49212805488 SUCCESS 24/24. Candidate only: OPEN/DRAFT/UNMERGED; separate owner approval required before merge/release. The Free-only backup/recovery gate is unchanged.
 - Fresh public audit: homepage/Plumbing EN/FR, /healthz body ok, robots.txt points to valid /sitemap.xml with 5 child maps (pages 186; directory shards 40,000/40,000/40,000/35,634). Output cap 5,000 per directory shard; no full crawl/dedupe. /sitemap_index.xml is an unreferenced alias, and no robots meta defaults to index/follow; previous SEO blocker was a false positive. O13 still gates hosting/DNS/SEO changes.
 - Bark Canada competitor update: $2.70 standard per-credit list rate (package-dependent), 3-month expiry for post-2025-11-01 purchases, unused non-refundable, optional auto top-up; first Starter Pack return is conditional and one-time. FLEXS has cost before unlock, individual wallet credit refunds and no expiry rule found in reviewed Help/Pro Terms. Keep FLEXS model/#69; confirm actual expiry/refund rule with Matt/O6 before commercial changes.
 - Owner blockers remain O10 Free-only isolation/recovery/PAT/release and O13 hosting authority; other gates O2/O5/O6/O7/O8/O11/O12/#63/cutover unchanged.
@@ -23,7 +35,7 @@
 
 ## FLEXS task queue — final checkpoint 2026-12-13 21:20 HNE
 
-- PR #70: exact 11-function O10 readiness guard, fail-closed metadata and deploy-loop parity tests; CI #49196835921 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +2/-3 vs main; owner approval and O10 prerequisites before merge/release.
+- PR #70: exact 11-function O10 readiness guard plus exact 77-migration release inventory and fail-closed backup timestamp parsing; head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; CI #49212805488 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; no production effect; separate owner approval and O10 prerequisites before merge/release.
 - PR #69: credit/no-guaranteed-job disclosure at final unlock, FR translation regression assertion; CI #49196302116 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +3/-5 vs main.
 - PR #63: OPEN/DRAFT/UNMERGED; +5/-178; owner decision on proposed `rls_auto_enable()` privilege change.
 - PR #67: OPEN/DRAFT/UNMERGED; +24/-19; O12 Web Push. Do not merge/cherry-pick wholesale; requires O10, VAPID and real-device proof.

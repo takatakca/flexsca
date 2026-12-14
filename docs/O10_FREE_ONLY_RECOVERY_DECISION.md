@@ -126,3 +126,16 @@ All **16/16 observations matched the expected current code behavior**. This does
 **Required independent stop condition before any future authorized O10 release:** verify nonempty, canonical 14-digit migration inventories, unique identities, exact repository/remote version sets, no unknown versions, and pending set exactly {20261206001000, 20261206002000} for this reviewed SHA. Stop on an empty inventory, malformed version, duplicate, unexpected or other historically allowed pending migration. Post-deploy require exact identity equality and 77/77 versions for that reviewed release; do not substitute a count. A fresh, authentic, actually restored, private recovery point within 48 hours remains a separate requirement; an API timestamp or a synthetic manifest is not proof of real restoration. The deploy script currently runs a dry-run followed by push, but does not itself compare dry-run output to a separately approved exact pending-set artifact. Recheck that output and resolve a safe, separately authorized enforcement design before release. No guard change or relaxation was made; a future stricter implementation and tests require approval. Keep all drafts intact.
 
 Fresh production metadata corroborates previous baseline: ALKAO ACTIVE_HEALTHY PG17.11.0.003, 75 migrations, 11 active functions, webhook v9, push-delivery absent, organization Pro pre-existing. Main initial `5de850a618dd5ba5abd7a65544a23e1677a8f001` Marketplace #49210378578/job 151388560000 SUCCESS 24/24. This is CI on that exact SHA, not live publication. #70 remains draft/unmerged and reported mergeable=true at read time; this is not a merge test. Direct public GET still inaccessible from web reader. No production change.
+
+
+## Draft enforcement candidate — 2026-12-13 23:40 HNE
+
+The exact-release preflight design above now has a tested, draft-only implementation on the existing [PR #70](https://github.com/takatakca/flexsca/pull/70), head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`. Exact-head Marketplace CI [#49212805488](https://github.com/takatakca/flexsca/actions/runs/49212805488) completed SUCCESS 24/24.
+
+- Requires exactly 77 canonical, unique 14-digit migration files.
+- Requires baseline `20261201030000` and exactly the two pending O10 migrations `20261206001000` and `20261206002000` before release.
+- Post-deploy verification requires the full 77/77 inventory.
+- Rejects empty/malformed/duplicate local or remote inventories, unknown remote versions, missing baseline, additional historical pending migrations, partial O10 pairs and unexpected extra local migrations.
+- Non-string backup timestamps now fail closed as a controlled readiness rejection rather than an unhandled AttributeError.
+
+This is a candidate on an OPEN/DRAFT/UNMERGED PR only. It has not changed main, the deployed guard, the database, backups, secrets or production. It does not weaken or replace the Free-only recovery requirement: no owner-approved isolation boundary, complete authenticated restore-tested recovery point <=48h, authorized PAT or exact release approval has been verified. Separate owner approval remains required before merge; no deployment is authorized.
