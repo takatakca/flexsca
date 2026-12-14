@@ -1,3 +1,14 @@
+## CONTINUE FLEXS — AFTER — 2026-12-14 09:12 HNE — ChatGPT successor
+
+**NO-GO for 100% LIVE.** The public frontend smoke and exact-main CI pass, but the live backend is not in source/schema parity and owner gates remain closed. Full evidence: [docs/O10_LIVE_PARITY_AUDIT_2026-12-14.md](docs/O10_LIVE_PARITY_AUDIT_2026-12-14.md).
+
+- Main HEAD at this note: b1ba189298a9500c6809c30c51cc88046bfc0d9b; exact Marketplace run [#49304805323](https://github.com/takatakca/flexsca/actions/runs/49304805323) COMPLETED/SUCCESS. This is CI, not deployment.
+- Public Live site check [#49198826349](https://github.com/takatakca/flexsca/actions/runs/49198826349), attempt 3 / job 151668347157, SUCCESS: 20 public routes, auth gating, CSP/security headers, EN/FR canonical/title, 20 Laval plumbing businesses, wizard opening and three release markers. No exact hosting-origin/image digest or real transaction is certified. Local direct curl DNS failed; no outage is inferred.
+- ALKAO is ACTIVE_HEALTHY / PG17.11.0.003 but only 75/77 migrations are applied; the exact missing pair is 20261206001000 and 20261206002000. 11 functions ACTIVE, push-delivery absent, stripe-webhook v9. Deployed bundle uses reverse_credit_purchase; main handler requires reconcile_credit_reversal, which is absent in production. Backend attempt #48813625919 failed HTTP 403 before SQL; not retried.
+- O10: strict Free-only conflicts with the existing Pro/shared organization; complete authenticated zero-cost <=48h PG17.11 restore proof and owner release approval are absent. O13: owner must choose Coolify vs FTPS/MochaHost, origin and rollback authority. PR #67/#73 remain draft/non-mergeable; #73 has no exact-head CI.
+- No app code, secrets, SQL, migrations, merge, deployment, workflow dispatch, purchase, email, external send, reset or logout. No action on BesoinAvocat or Revenu Québec.
+- Next: owner approves Free-only FLEXS isolation + existing private zero-cost runner/storage + complete authenticated restore-tested <=48h PG17.11 path; then private authorized PAT and one exact release SHA/trigger/stop/rollback approval; resolve O13. Other gates O2/O5/O6/O7/O8/O11/O12/#63/cutover remain.
+
 ## CONTINUE FLEXS — AFTER — 2026-12-14 00:47 HNE — ChatGPT successor
 
 **Conclusion: NO-GO — FLEXS is not certified 100% LIVE.** This pass completed source reconciliation, read-only CI/public verification and documentation only. No application code or production state was changed.
