@@ -98,3 +98,31 @@ Static review at main `8d73d9e1c0e3d8e905bf6a64dd45f8e96b55fc95`. This is prepar
 
 **Decision status:** the ownership classification of real rows, acceptable existing private runner/storage, authorized recovery scope, authentication of the recovery proof and PG17.11-compatible restoration remain unapproved and unverified. Do not simply remove shared-product tables from a copy and assume identity deletion remains safe. No SQL, customer-data access, export, production backup/restore, new service, plan change or guard modification was performed. A future acceptance proof must verify the complete dependency closure and exclude unauthorized data, and cannot be satisfied by the PostgreSQL 16 synthetic rehearsal alone.
 
+## Exact-release preflight: offline boundary cases — 2026-12-13 HNE
+
+Review of PR #70 head `86751ac3591a539f6fcee56c1a7370fae17af7e6`, readiness blob `fc0e2ee62247e6d711054c97d98b422f1dddeb05`. Executed verbatim excerpts of its pure Python `check_history()` and `check_backup()` functions and migration allowlist in an isolated local Python process, with synthetic arguments only and a fixed UTC clock. No invocation of main(), CLI, subprocess/network in the excerpts, Supabase API, credentials, SQL, workflow or deployment. This is an observation of the current contract, not a full repository test, production proof, new guard or authorization.
+
+| Fixture | Observed behavior |
+| --- | --- |
+| H01 Expected two pending release versions | Accepted: 20261206001000 and 20261206002000 |
+| H02 Unknown remote version | Controlled rejection |
+| H03 Pending versions in post-deploy mode | Controlled rejection |
+| H04 Duplicate remote version | Accepted; set conversion masks duplicate |
+| H05 Duplicate local pending version | Accepted; duplicate remains in pending list |
+| H06 Additional historically approved pending version | Accepted; historical allowlist is broader than this release |
+| H07 Malformed pending string with 20261007 prefix | Accepted by prefix condition in the pure function |
+| H08 Empty remote and local version lists | Accepted by pure function |
+| H09 Unapproved pending version | Controlled rejection |
+| B01 Completed backup exactly 48h old | Accepted |
+| B02 Completed backup 48h + 1s old | Controlled rejection |
+| B03 Completed timestamp 5min in future | Accepted within explicit clock tolerance |
+| B04 Completed timestamp 5min + 1s in future | Controlled rejection |
+| B05 Logical manifest only, restored=true | Controlled rejection; existing guard does not recognize it |
+| B06 Numeric inserted_at on completed backup | Unhandled AttributeError; operation stops, not an acceptance |
+| B07 PITR enabled without recovery timestamp | Controlled rejection |
+
+All **16/16 observations matched the expected current code behavior**. This does not mean all 16 are safe to accept for an exact release. H04/H05/H06/H07/H08 are intentionally adverse input observations, not evidence of a malformed live database. B06 stops the process but should eventually become a controlled, sanitized rejection. B03 reflects the existing explicit five-minute clock tolerance; it is not evidence of an actual restore.
+
+**Required independent stop condition before any future authorized O10 release:** verify nonempty, canonical 14-digit migration inventories, unique identities, exact repository/remote version sets, no unknown versions, and pending set exactly {20261206001000, 20261206002000} for this reviewed SHA. Stop on an empty inventory, malformed version, duplicate, unexpected or other historically allowed pending migration. Post-deploy require exact identity equality and 77/77 versions for that reviewed release; do not substitute a count. A fresh, authentic, actually restored, private recovery point within 48 hours remains a separate requirement; an API timestamp or a synthetic manifest is not proof of real restoration. The deploy script currently runs a dry-run followed by push, but does not itself compare dry-run output to a separately approved exact pending-set artifact. Recheck that output and resolve a safe, separately authorized enforcement design before release. No guard change or relaxation was made; a future stricter implementation and tests require approval. Keep all drafts intact.
+
+Fresh production metadata corroborates previous baseline: ALKAO ACTIVE_HEALTHY PG17.11.0.003, 75 migrations, 11 active functions, webhook v9, push-delivery absent, organization Pro pre-existing. Main initial `5de850a618dd5ba5abd7a65544a23e1677a8f001` Marketplace #49210378578/job 151388560000 SUCCESS 24/24. This is CI on that exact SHA, not live publication. #70 remains draft/unmerged and reported mergeable=true at read time; this is not a merge test. Direct public GET still inaccessible from web reader. No production change.
