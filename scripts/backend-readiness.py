@@ -28,12 +28,9 @@ FUNCTIONS = (
 SECRETS = {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'}
 # The TAKATAK link is optional for launch (owner item O8): its absence is reported, it does not stop a deployment.
 OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET'}
-# Migrations the owner approved for release, by version. Anything else pending stops the deployment.
-APPROVED_MIGRATIONS = {'20261010090000', '20261014194000', '20261015093000', '20261016190000', '20261113080000', '20261113090000', '20261113100000',
-                       # 2026-12-01, pull request 51: account phone and call codes, reports, agreements. Dry-run on the live database the same day.
-                       '20261201010000', '20261201020000', '20261201030000',
-                       # Credit ledger links and notification receipts. Reviewed with this release.
-                       '20261206001000', '20261206002000'}
+# Exact reviewed O10 release set. Future releases must update this set after separate review.
+RELEASE_MIGRATIONS = ('20261206001000', '20261206002000')
+BASELINE_MIGRATION = '20261201030000'
 
 class ReadinessError(Exception):
     pass
@@ -61,18 +58,48 @@ def api(token, path, query=None):
         raise ReadinessError('Unexpected management response; readiness is unverified.') from None
 
 def check_history(rows, versions, deployed=False):
-    if not isinstance(rows, list) or any(not isinstance(row, dict) or not isinstance(row.get('version'), str) for row in rows):
-        raise ReadinessError('Invalid migration history response.')
-    applied = {row['version'] for row in rows}
-    unknown = applied - set(versions)
+    if not isinstance(versions, list) or not versions:
+        raise ReadinessError('Invalid or empty local migration inventory.')
+    if any(not isinstance(version, str) or len(version) != 14 or not version.isdigit() for version in versions):
+        raise ReadinessError('Invalid local migration version; expected a 14-digit timestamp.')
+    if len(set(versions)) != len(versions):
+        raise ReadinessError('Duplicate local migration versions detected.')
+
+    local = set(versions)
+    release = set(RELEASE_MIGRATIONS)
+    if not release.issubset(local):
+        raise ReadinessError('The exact O10 release migration files are missing from this checkout.')
+    if not isinstance(rows, list) or not rows:
+        raise ReadinessError('Invalid or empty remote migration history response.')
+
+    remote_versions = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get('version'), str):
+            raise ReadinessError('Invalid migration history response.')
+        version = row['version']
+        if len(version) != 14 or not version.isdigit():
+            raise ReadinessError('Invalid remote migration version; expected a 14-digit timestamp.')
+        remote_versions.append(version)
+    if len(set(remote_versions)) != len(remote_versions):
+        raise ReadinessError('Duplicate remote migration versions detected.')
+
+    applied = set(remote_versions)
+    unknown = applied - local
     if unknown:
         raise ReadinessError('Remote migration versions are absent from this checkout. Reconcile remote changes before deployment.')
-    pending = [version for version in versions if version not in applied]
-    if any(not (version.startswith('20261007') or version in APPROVED_MIGRATIONS) for version in pending):
-        raise ReadinessError('Historical or unapproved migrations are missing. Reconcile history before applying release migrations.')
-    if deployed and pending:
-        raise ReadinessError('Release migrations remain unapplied after deployment.')
+    if BASELINE_MIGRATION not in applied:
+        raise ReadinessError('Remote migration history does not contain the expected pre-release baseline.')
+
+    pending = sorted(local - applied)
+    if deployed:
+        if pending:
+            raise ReadinessError('Release migrations remain unapplied after deployment.')
+        if not release.issubset(applied):
+            raise ReadinessError('The exact O10 release migrations are not recorded as applied.')
+    elif set(pending) != release:
+        raise ReadinessError('Pending migration set differs from the exact approved O10 release. Stop and reconcile history before deployment.')
     return pending
+
 
 def check_backup(payload, now):
     # Contract verified from Supabase CLI v2.75.0 generated Management API types.
