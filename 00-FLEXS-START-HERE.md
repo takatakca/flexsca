@@ -1,3 +1,17 @@
+## CONTINUE — 2026-12-13 21:00 HNE — ChatGPT — ACTIVE
+
+Reprise sans reset. Main HEAD avant cette note : `4c7d3fe5e14fcb1eb737bda08bdbdf81dd91e819`; base applicative `12f9c405128a11e8eec9402093fa878e4265bf35`. Quatre commits de documentation seulement entre les deux; aucun code applicatif changé dans cette synchronisation.
+
+- Notes relues : AGENTS.md, AGENT_HANDOFF.md, TASK_QUEUE.md, WORKLOG.md, PR #63/#67 et note Drive de coordination.
+- CI main #48864564636 : 24/24 SUCCESS sur la base applicative. PR #67 #48848065278 : 24/24 SUCCESS sur 873f974; PR #67 OPEN/DRAFT/UNMERGED, Web Push non déployé. PR #63 OPEN/DRAFT/UNMERGED.
+- Contrôle public #49059091122 : 10/10 SUCCESS, bundle index-BUJIau9F.js et trois marqueurs #65 PASS. Dernière preuve HTTP directe Drive : 13 déc. 16:36 HNE; nouveau fetch direct impossible dans cette session, aucune panne inférée.
+- ALKAO : 75/77 migrations, 11 fonctions ACTIVE, webhook v9, push-delivery absente; #48813625919 HTTP 403 avant SQL. O10 reste NO-GO.
+- HomeStars : publication client gratuite, photos, comparaison; prix pro affiché avant engagement, frais au shortlist/contact. FLEXS possède déjà aperçu gratuit, coût affiché avant déblocage, comparaison et mention « une demande ne garantit pas un contrat ». Pas de changement au modèle de crédits/Stripe.
+- Tranche applicative bornée : ajouter au paywall de déblocage la mention déjà existante « Contact access uses credits. A customer request does not guarantee a job. » et tester sa traduction française. Branche/PR brouillon seulement, aucune fusion ni publication.
+
+Holds : O10, O12, O5, O6, O7, O2, O11, O13, O8, PR #63 et approbation écrite de bascule. Aucun courriel, paiement, achat, déconnexion, secret, compte, migration, écriture production, fusion ou déploiement. inntime.ca exclu.
+
+---
 # FLEXS — current live status and handoff
 **Checkpoint: 2026-12-13, evening HNE. Status: NOT 100% LIVE; owner-gated.** Reprise from the existing project record; no reset.
 
