@@ -177,7 +177,7 @@ def main():
             # Restored identity sequence must continue at the next value.
             assert sql(destination, "INSERT INTO fixture.purchase(tenant,cents) VALUES ('fixture_reader',300) RETURNING id") == "3"
             print("SYNTHETIC ONLY — PostgreSQL " + sql(destination, "SHOW server_version"))
-            print("PASS: 10 source/restore SQL checks; attachment SHA-256; sequence next value; 5 invalid bundles rejected.")
+            print("PASS: 10 source/restore SQL checks; attachment SHA-256; sequence next value; 8 invalid bundles rejected.")
             print("No production backup, no customer records, no external notifications. O10 remains gated.")
         finally:
             for data in reversed(started):
