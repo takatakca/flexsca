@@ -7,7 +7,7 @@ Open PRs are only #63 (draft RLS/security documentation, exact-head CI green) an
 
 **Next exact step:** Matt privately configures an ALKAO-authorized Management API PAT in GitHub production `SUPABASE_ACCESS_TOKEN` and says “O10 ready”. The guarded workflow must prove a completed/PITR-valid recovery point <=48 h before SQL. Do not request/read the secret or retry deployment before owner readiness. After O10, separately approve post-deploy proof and O12 VAPID/device delivery/opt-out/revocation. Remaining owner gates: O5 two phones, O6 legal review, O7 app stores/devices/iOS, O2 first independent customer sale observation, O11 flex.ca domain decision, O13 Coolify-vs-FTPS authority decision, O8 optional keys, PR #63 RLS decision and written cutover approval.
 
-No code/branch/PR edit, merge, migration, deploy, workflow dispatch, production write, secret access, backup/restore, payment, email, external send, reset, sign-out or account change occurred in this pass. No completion claim.
+No application-code, feature-branch or PR edit occurred; the only GitHub write was the requested documentation-only main commit `2ab8abab6f8d2aa2280e79f4f7097e583b0fbb68`. No merge, migration, deploy, workflow dispatch, production write, secret access, backup/restore, payment, email, external send, reset, sign-out or account change occurred in this pass. No completion claim.
 
 ---
 

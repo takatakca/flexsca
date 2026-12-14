@@ -6,7 +6,7 @@
 - O10 remains NO-GO: #48813625919/job 150083323550 stopped at HTTP 403 before SQL. No newer backend deploy run is listed; no <=48h recovery proof verified.
 - Current Supabase security/performance scan is shared-project-wide, not FLEXS-only. It reports 3 critical SECURITY DEFINER views, 5 anon-callable and 44 authenticated-callable SECURITY DEFINER functions, 1 public pg_net extension, 40 RLS/no-policy info findings; performance findings include 67 auth-RLS initplan, 17 multiple permissive policies, 85 unindexed foreign keys, 84 unused indexes. No changes applied.
 - HomeStars competitor research refreshed and recorded in `docs/COMPETITOR_HOMESTARS_REVIEW.md`.
-- No code/PR/branch changes, merges, migrations, deploys, workflow dispatches, production writes, secrets, payments, emails, external sends or resets.
+- No application-code/feature-branch/PR changes; only the requested documentation-only main commit `2ab8abab6f8d2aa2280e79f4f7097e583b0fbb68`; no merges, migrations, deploys, workflow dispatches, production writes, secret changes, payments, emails, external sends or resets.
 
 ## Exact owner follow-up
 O10: privately replace GitHub production `SUPABASE_ACCESS_TOKEN` with a PAT authorized for ALKAO and confirm “O10 ready”; the guarded workflow must validate <=48h recovery before SQL. Then separately authorize the post-deploy proof. O12: VAPID secrets + real HTTPS device delivery/opt-out/revocation. O5 two-phone test; O6 legal review; O7 stores/devices/iOS; O2 first independent sale observation; O11 flex.ca decision; O13 hosting-path governance; O8 optional keys; PR #63 RLS decision; written cutover approval. No agent should bypass these gates.
