@@ -1,7 +1,7 @@
 # CURRENT HANDOFF — FLEXS — 2026-12-13 evening HNE
 **Project is NOT 100% LIVE.** Continue from the existing main/Drive checkpoint; do not reset or redo completed work.
 
-Main is `12f9c405128a11e8eec9402093fa878e4265bf35`. Main Marketplace CI #48864564636 is 24/24. Scheduled live check #49059091122 is 10/10 and validates the #65 public bundle markers. Latest direct public verification recorded in Drive is 16:36 HNE: homepage, /healthz, plumbing, robots and sitemap children HTTP 200; /sitemap_index.xml is a soft-404. Current ChatGPT runtime could not make a newer direct fetch, so 16:36 is the last direct evidence.
+Application verification baseline before documentation-only synchronization was `12f9c405128a11e8eec9402093fa878e4265bf35`; final current main after documentation-only synchronization is `4e6e4670fd7468a2536e7507d3ef74d50ff05936`. Main Marketplace CI #48864564636 is 24/24. Scheduled live check #49059091122 is 10/10 and validates the #65 public bundle markers. Latest direct public verification recorded in Drive is 16:36 HNE: homepage, /healthz, plumbing, robots and sitemap children HTTP 200; /sitemap_index.xml is a soft-404. Current ChatGPT runtime could not make a newer direct fetch, so 16:36 is the last direct evidence.
 
 Open PRs are only #63 (draft RLS/security documentation, exact-head CI green) and #67 (draft Web Push, exact-head CI green). Neither is merged or deployed. ALKAO is shared with ticketing: 75/77 migrations, two Dec-6 migrations missing, 11 functions ACTIVE, webhook v9, push-delivery absent. Latest backend run #48813625919 failed HTTP 403 before SQL; O10 NO-GO. Fresh Supabase security/performance advisories are shared-project-wide; no blanket fix.
 

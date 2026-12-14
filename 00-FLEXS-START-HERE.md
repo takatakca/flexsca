@@ -2,7 +2,7 @@
 **Checkpoint: 2026-12-13, evening HNE. Status: NOT 100% LIVE; owner-gated.** Reprise from the existing project record; no reset.
 
 ## Verified in this pass
-- Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca), default branch `main`, exact current main SHA `12f9c405128a11e8eec9402093fa878e4265bf35` (read from Git ref).
+- Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca), default branch `main`; application verification baseline before note synchronization was `12f9c405128a11e8eec9402093fa878e4265bf35`; final current main after documentation-only synchronization is `4e6e4670fd7468a2536e7507d3ef74d50ff05936` (verified from Git ref).
 - Main Marketplace checks [#48864564636](https://github.com/takatakca/flexsca/actions/runs/48864564636), job `150264381970`: SUCCESS, 24/24 steps.
 - Scheduled public Live check [#49059091122](https://github.com/takatakca/flexsca/actions/runs/49059091122), job `150906167151`: SUCCESS, 10/10 steps; `scripts/live-check.mjs` and all three #65 release markers passed. Run time: 2026-12-13 02:58 UTC.
 - Latest direct public evidence in the Drive handoff (2026-12-13 16:36 HNE): `https://flexs.ca/`, `/healthz`, `/services/plumbing`, `robots.txt`, `sitemap.xml` and all five child sitemaps returned HTTP 200. The canonical `sitemap.xml` is correct. `/sitemap_index.xml` is a soft-404 (HTTP 200 with the app's 404 page); the plumbing page had no robots meta/X-Robots header. A fresh direct fetch from this session was unavailable (web fetch internal error; local runtime DNS resolution failed); this is not evidence of a site outage. Do not claim a newer HTTP check than 16:36 HNE.

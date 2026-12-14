@@ -1,5 +1,5 @@
 ## Latest verification — 2026-12-13 evening HNE (ChatGPT; read-only)
-- Main `12f9c405`: Marketplace #48864564636/job 150264381970 SUCCESS 24/24.
+- Application baseline `12f9c405`: Marketplace #48864564636/job 150264381970 SUCCESS 24/24. Final current main after documentation-only synchronization: `4e6e4670fd7468a2536e7507d3ef74d50ff05936`.
 - Scheduled public check #49059091122/job 150906167151 SUCCESS 10/10, all three #65 release markers pass. Latest direct HTTP evidence in Drive is 16:36 HNE: homepage, /healthz, /services/plumbing, robots, sitemap and five child sitemaps 200. /sitemap_index.xml remains a soft-404. Current-session direct re-fetch unavailable; no outage inferred.
 - #63 OPEN/DRAFT/UNMERGED head 1f0d4e85; exact-head CI #48683366103 24/24. #67 OPEN/DRAFT/UNMERGED head 873f9745; exact-head CI #48848065278 24/24. Neither merged or deployed.
 - Shared ALKAO project ACTIVE_HEALTHY, PG17.11; 75 live migrations through 20261201030000 vs 77 in main; missing 20261206001000 and 20261206002000. 11 Edge Functions ACTIVE; stripe-webhook v9; push-delivery absent.
