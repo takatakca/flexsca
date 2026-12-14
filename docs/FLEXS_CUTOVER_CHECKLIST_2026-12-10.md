@@ -1,5 +1,18 @@
 # FLEXS : liste de contrôle de bascule vers la base auto-hébergée (préparée le 2026-12-10)
 
+## Addendum prioritaire — 2026-12-13 HNE — NO-GO, aucun geste autorisé
+
+Le runbook [POST_DEPLOY_PROOF_RUNBOOK.md](POST_DEPLOY_PROOF_RUNBOOK.md) est la référence actuelle. Cette liste de bascule du 10 décembre reste une proposition historique, **pas un ordre d'exécution**. O10, l'origine O13 et l'accord écrit distinct de Matt sur la bascule restent non prouvés. Les PR #70/#71 sont vertes en CI, non fusionnées. #71 ne teste que des données synthétiques PostgreSQL 16.
+
+- La base cloud ALKAO est partagée; ne pas exporter/copier les comptes Auth, tables, objets ou données d'autres projets sans autorisation explicite et vérification des dépendances. Déterminer le périmètre exact avant toute copie. Aucun dump réel dans GitHub, CI ou notes Drive. Utiliser exclusivement une infrastructure privée existante sans nouveau coût, avec récupération réelle prouvée et point <=48h. Ne pas contourner la garde O10.
+- La fusion #70 ou #67 peut lancer à la fois le backend et le site, et #71 peut lancer le site; ne jamais combiner ces déclenchements automatiques avec une relance manuelle de la même release. Vérifier le SHA et les jobs associés et obtenir une approbation explicite sur les deux voies et les éventuels hooks Coolify.
+- La validation financière O2 est **l'observation en lecture seule de la première vente indépendante**, jamais un achat de l'opérateur, ni un paiement/remboursement de test. Aucun courriel, SMS, notification ou événement externe ne doit être provoqué par cet agent. Les preuves qui nécessitent une écriture ou un effet externe restent réservées et bloquées tant qu'elles ne sont pas spécifiquement approuvées; ne pas les improviser.
+- Un retour au cloud n'est pas garanti sans perte si des écritures ont eu lieu sur la copie. Avant toute bascule autorisée, prévoir gel des écritures, inventaire des événements et réconciliation/rejeu validé, sans double crédit ni double traitement de webhook. En cas d'échec, arrêter et faire décider Matt; aucune restauration, désactivation de webhook, rotation de secret, modification DNS ou changement d'hôte unilatéral. Aucun changement de plan Supabase, achat ou service payant.
+- Le dernier état vérifié est 75/77 migrations et 11 fonctions ACTIVE, webhook v9; le manifeste synthétique n'est pas une preuve de production. Ne pas exécuter une procédure historique qui contredit ces restrictions.
+
+---
+
+
 Signé : Claude (session de Matt). **Rien de ce document n'a été exécuté.** Il sert à obtenir l'accord écrit de Matt. Aucune bascule, installation de fonction, secret, webhook Stripe, rotation de mot de passe, suppression, pause ni fusion n'est faite sans son oui écrit.
 
 **Date et heure de la bascule : à fixer par Matt** (proposition : fenêtre de faible trafic, 60 à 90 minutes, jamais pendant un paiement en cours). Date de l'accord écrit : ____ Heure de début : ____ Responsable du retour arrière : ____
@@ -36,10 +49,10 @@ Chaque étape a un test d'arrêt. En cas d'échec : stop, retour arrière (secti
 6. **Base vers fonctions** : mettre à jour `public.email_settings.function_url` (valeur par défaut actuelle : `https://ysghtkallwuoodwqgkjm.supabase.co/functions/v1/send-emails`) et le secret `worker_secret` (en-tête `x-flexs-worker`) pour l'instance ; recréer les cron `flexs-due-reminders` et `flexs-email-retries` (`*/5 * * * *`) ; vérifier que `pg_cron` et `pg_net` existent sur l'instance.
 7. **Webhooks externes** : Twilio (appel entrant `lead-call-inbound` et statut `lead-call-status`) vers l'instance seulement si Matt le décide (O5) ; sinon laisser sur le cloud.
 8. **Build** : Matt vérifie P7, puis redéploiement de flexs.ca dans Coolify (Dockerfile, port 80, `/healthz`).
-9. **Vérification fonctionnelle (Matt présent)** : `/` et `/healthz` en 200 ; `npm run check:live` complet ; inscription et connexion avec un compte de test créé puis supprimé (`delete-account`) ; publication d'une demande, réception du courriel (SMTP), déblocage ; paiement Stripe réel de la plus petite offre uniquement avec l'accord explicite de Matt, avec remboursement ensuite ; le nouveau webhook reçoit l'événement (`stripe-webhook` répond 200, crédits ajoutés une seule fois) ; une fonction `ai-assist` : `status` répond activé ; aucun achat inattendu.
+9. **Vérification fonctionnelle (Matt présent)** : `/` et `/healthz` en 200 ; `npm run check:live` complet ; inscription et connexion avec un compte de test créé puis supprimé (`delete-account`) ; publication d'une demande, réception du courriel (SMTP), déblocage ; O2 : observer uniquement la première vente indépendante et réconcilier en lecture seule le reçu autorisé avec le registre ; aucun achat, paiement, remboursement ou webhook de test par l'opérateur ; une fonction `ai-assist` : `status` répond activé ; aucun achat inattendu.
 10. **T+24 h** : surveiller journaux de fonctions et courriels ; compteurs égaux ; seulement alors, proposer à Matt de retirer l'ancien webhook Stripe.
 
-## Retour arrière (rapide, sans perte)
+## Retour arrière proposé (risque de perte ou de réconciliation si nouvelles écritures)
 
 - Remettre `VITE_SUPABASE_URL` et la clé du cloud dans Coolify et redéployer (environ 5 minutes). Le cloud n'a jamais été modifié : il reste la source de vérité jusqu'à la fin du T+24 h.
 - Réactiver l'ancien webhook Stripe (il n'est pas retiré avant T+24 h) et désactiver le nouveau.
