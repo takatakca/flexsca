@@ -1,3 +1,14 @@
+## Fresh continuation — 2026-12-13 23:23 HNE
+
+- Current main `f3c167f2f822b4c6cbfc4556624981d94cf558a2`: Marketplace #49211955200 SUCCESS 24/24. This is a green CI check on exact current main, not production deployment.
+- PR #69 exact head CI #49196302116 SUCCESS 24/24; point-of-action disclosure is ready but remains OPEN/DRAFT/UNMERGED.
+- O10 exact-release preflight: 16 synthetic fixture behaviors recorded in `docs/O10_FREE_ONLY_RECOVERY_DECISION.md`; duplicate/malformed/empty migration inventories and broader historical allowlist can be accepted by the current pure guard; numeric backup timestamp throws AttributeError. Require nonempty canonical unique migration sets and exact pending set `{20261206001000,20261206002000}`; do not change guard without separate approval.
+- Fresh public audit: homepage/Plumbing EN/FR, /healthz body ok, robots.txt points to valid /sitemap.xml with 5 child maps (pages 186; directory shards 40,000/40,000/40,000/35,634). Output cap 5,000 per directory shard; no full crawl/dedupe. /sitemap_index.xml is an unreferenced alias, and no robots meta defaults to index/follow; previous SEO blocker was a false positive. O13 still gates hosting/DNS/SEO changes.
+- Bark Canada competitor update: $2.70 standard per-credit list rate (package-dependent), 3-month expiry for post-2025-11-01 purchases, unused non-refundable, optional auto top-up; first Starter Pack return is conditional and one-time. FLEXS has cost before unlock, individual wallet credit refunds and no expiry rule found in reviewed Help/Pro Terms. Keep FLEXS model/#69; confirm actual expiry/refund rule with Matt/O6 before commercial changes.
+- Owner blockers remain O10 Free-only isolation/recovery/PAT/release and O13 hosting authority; other gates O2/O5/O6/O7/O8/O11/O12/#63/cutover unchanged.
+
+---
+
 ## O10 — Free-only recovery blocker (2026-12-13 HNE; supersedes older Pro-backup guidance)
 
 - The current owner requirement is Supabase Free only. Live organization `takatakca` is already Pro and ALKAO is shared with other products; this pre-existing state is not Free-compliant. No plan change, downgrade, transfer, new project or paid PITR is authorized.
@@ -19,7 +30,7 @@
 - O10 owner gate: ALKAO-authorized PAT privately in GitHub production environment; O10 READY; completed/PITR recovery point <=48 h; explicit written approval for one guarded release.
 - O10 post-deploy: prove 77/77 migrations, webhook source/version parity, 11 functions and approved post-deploy evidence.
 - Other owner gates: O12 VAPID/device; O5 two phones/Twilio; O6 legal FR/EN; O7 devices/stores/iOS; O2 first independent sale; O11 flex.ca; O13 Coolify vs FTPS; O8 optional keys; PR #63 decision; written cutover approval.
-- Public SEO remaining: sitemap_index soft-404 and missing robots meta on plumbing page; only repair after O13 publish-path decision.
+- Public SEO recheck: robots.txt points to valid /sitemap.xml (five children); /sitemap_index.xml is an unreferenced alias; missing explicit robots meta on Plumbing defaults to index/follow. No repair needed on this evidence. O13 still gates any hosting/DNS/SEO-output change.
 - No email, purchase/payment, disconnect, secret/account change, workflow dispatch, production write, merge, deployment or inntime.ca action.
 
 ---

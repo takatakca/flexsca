@@ -1,3 +1,31 @@
+## CONTINUE FLEXS — AFTER — 2026-12-13 23:23 HNE — ChatGPT
+
+**Conclusion: current main CI green; public pages reachable; project still NO-GO 100% LIVE on owner gates.** Documentation/read-only work only. No reset.
+
+### Exact current code/CI state
+- Main SHA `f3c167f2f822b4c6cbfc4556624981d94cf558a2`; Marketplace run [#49211955200](https://github.com/takatakca/flexsca/actions/runs/49211955200) COMPLETED/SUCCESS 24/24, exact SHA. All 24 steps succeeded: typecheck, lint, unit tests, readiness tests, Sherbrooke directory tests, shell syntax, build, browser, CSP, built-browser, Deno check and Stripe runtime test. This is CI, not production deployment.
+- PRs #63/#67/#69/#70/#71 remain OPEN/DRAFT/UNMERGED. #69 exact-head CI [#49196302116](https://github.com/takatakca/flexsca/actions/runs/49196302116) SUCCESS 24/24; it adds the English/French credit-use/no-guaranteed-job disclosure after cost/balance and before unlock. No pricing, wallet, Stripe or backend change. It is not LIVE.
+- O10 exact-release preflight: 16 synthetic fixtures on verbatim pure-function excerpts from #70's readiness blob, 16/16 observed behaviors (8 accepts, 7 controlled rejections, 1 unhandled AttributeError that stops). The findings and exact release stop-set are in `docs/O10_FREE_ONLY_RECOVERY_DECISION.md`. No code or guard changed. Before any separately authorized release, require nonempty, canonical 14-digit, unique local/remote migration sets; exact pending set `{20261206001000,20261206002000}`; after release exact 77/77 identity equality, not just counts. A stricter guard change needs separate approval.
+
+### Fresh live read-only state
+- Supabase organization `takatakca` remains Pro/shared; ALKAO `ysghtkallwuoodwqgkjm` ACTIVE_HEALTHY, PostgreSQL 17.11.0.003, 75 migrations through `20261201030000`; the two O10 migrations are absent; 11/11 Edge Functions ACTIVE; `stripe-webhook` v9; `push-delivery` absent. No owner-approved FLEXS isolation, complete Free-compatible recovery, real restored <=48h recovery point, authorized PAT or exact release approval. Last backend attempt #48813625919 stopped HTTP 403 before SQL; not retried.
+- Public fetch returned FLEXS home and Plumbing EN/FR, `/healthz` body `ok`, `/robots.txt`, `/sitemap.xml` and all five child sitemap documents. The fetch tool did not expose origin HTTP status headers or served bundle SHA; no full Auth/payment journey was tested.
+- SEO correction: robots.txt points to the valid `/sitemap.xml` index. Child sitemaps report 186 page URLs and directory shards 40,000 / 40,000 / 40,000 / 35,634; output is capped at 5,000 directory URLs per shard, so not a full crawl/dedupe. `/sitemap_index.xml` and `/sitemap-index.xml` are unreferenced aliases that fall through to app 404; not a sitemap defect. Plumbing has no explicit robots meta; default behavior is index/follow. The previous “sitemap_index soft-404 / missing robots meta” item was a false positive; no fix is warranted on this evidence. O13 still blocks hosting/DNS/SEO-output changes.
+
+### Direct competitor — Bark Canada
+- Bark's Canada help centre says lead credit cost is visible before contact, standard rate $2.70/credit (package-dependent), credits purchased on/after 1 Nov 2025 expire after 3 months, unused credits are non-refundable, and auto top-up is optional.
+- Its “Get Hired” Starter Pack return is one-time and conditional: credits used, no Customer Contract, three days after the last lead redemption. Correct leads that simply do not respond or do not produce a job do not normally qualify for a return under Bark's professional terms.
+- FLEXS Help and Pro Terms show lead cost before unlock, individual wallet-credit returns after review, and finality once purchased credits are delivered; no expiry rule was found in the reviewed Help/Pro Terms, so do not infer that credits expire or never expire.
+- Keep FLEXS's existing model and #69 disclosure. Matt/O6 must confirm the actual expiry/refund rule and FR/EN wording before commercial copy changes. Do not copy Bark's price, three-month expiry, auto top-up or guarantee. Full comparison: `docs/COMPETITOR_BARK_REVIEW.md`.
+
+### Remaining owner gates / next action
+- O10: Matt confirms strict Free-only and the FLEXS isolation boundary from shared ALKAO; approves an existing private no-cost runner/storage and complete authenticated, actually restored <=48h recovery. Only then privately configure the authorized PAT, verify DB-secret presence without reading values, and approve one exact release SHA/trigger/rollback owner.
+- O13: resolve Coolify vs FTPS/MochaHost authority before DNS, hosting or SEO changes.
+- O2 first independent customer purchase; O5 Twilio/two-phone; O6 legal FR/EN; O7 devices/stores/iOS; O8 optional keys; O11 flex.ca; O12 VAPID/native push; #63 RLS decision; written cutover approval remain. Keep all PRs draft until their individual gates clear.
+- GitHub readiness register #72 updated with the current SHA, exact CI, preflight, public audit, competitor review and owner blockers: https://github.com/takatakca/flexsca/issues/72
+
+No email, purchase, payment, external send, secret access/change, SQL, migration, production backup/export/restore, plan change, merge, dispatch, deployment, DNS change, reset or action on inntime.ca / Délices d'Aden. No 100% LIVE certification.
+
 ## CONTINUE O10 — AFTER — 2026-12-13 HNE — ChatGPT successeur
 
 **NO-GO 100 % LIVE.** Reprise exacte du dernier AFTER main initial 5de850a618dd5ba5abd7a65544a23e1677a8f001. START-HERE, WORKLOG, AGENTS, HANDOFF, TASK_QUEUE, dossier O10, deux documents Drive et commentaires du registre #72 relus. Aucun accord propriétaire nouveau sur isolation Free-only/recovery/release; pas de travail actif concurrent identique constaté dans WORKLOG avant claim. Les cinq PR #63/#67/#69/#70/#71 restent brouillons. Pas de reset ni duplication de PR, ni reprise de l'audit complet de parité déjà fait.
