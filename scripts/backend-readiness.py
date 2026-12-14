@@ -10,7 +10,21 @@ import sys
 
 PROJECT = 'ysghtkallwuoodwqgkjm'
 ROOT = Path(__file__).resolve().parents[1]
-FUNCTIONS = {'create-checkout-session', 'stripe-webhook', 'takatak-attribution-worker', 'takatak-opportunity-intake', 'delete-account', 'ai-assist'}
+# Keep this ordered tuple exactly in sync with the FLEXS deployment loop in deploy-backend.sh.
+# Do not include push-delivery here: it belongs to the separate O12/Web Push release.
+FUNCTIONS = (
+    'create-checkout-session',
+    'stripe-webhook',
+    'takatak-attribution-worker',
+    'takatak-opportunity-intake',
+    'delete-account',
+    'ai-assist',
+    'lead-call',
+    'lead-call-status',
+    'lead-call-inbound',
+    'account-phone',
+    'send-emails',
+)
 SECRETS = {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'}
 # The TAKATAK link is optional for launch (owner item O8): its absence is reported, it does not stop a deployment.
 OPTIONAL_SECRETS = {'ADS_FLEXS_SERVICE_TOKEN', 'FLEXS_WORKER_TOKEN', 'TAKATAK_FLEXS_INTEGRATION_ID', 'TAKATAK_FLEXS_OPPORTUNITY_SECRET'}
@@ -102,12 +116,26 @@ def check_secrets(rows):
 def check_functions(rows):
     if not isinstance(rows, list):
         raise ReadinessError('Invalid function metadata response.')
-    deployed = {row.get('slug'): row for row in rows if isinstance(row, dict)}
-    for name in FUNCTIONS:
-        row = deployed.get(name)
-        if not row or row.get('status') != 'ACTIVE' or row.get('verify_jwt') is not False:
-            raise ReadinessError('Missing, inactive, or mismatched authentication settings for function: ' + name)
-    return 'Expected functions are ACTIVE with application-managed authentication'
+
+    deployed = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ReadinessError('Invalid function metadata row.')
+        slug = row.get('slug')
+        if not isinstance(slug, str) or not slug or slug != slug.strip():
+            raise ReadinessError('Invalid function metadata slug.')
+        if slug in deployed:
+            raise ReadinessError('Duplicate function metadata row for function: ' + slug)
+        if slug not in FUNCTIONS:
+            raise ReadinessError('Unexpected function in project inventory: ' + slug)
+        deployed.add(slug)
+        if row.get('status') != 'ACTIVE' or row.get('verify_jwt') is not False:
+            raise ReadinessError('Inactive or mismatched authentication settings for function: ' + slug)
+
+    missing = [name for name in FUNCTIONS if name not in deployed]
+    if missing:
+        raise ReadinessError('Missing expected function(s): ' + ', '.join(missing))
+    return f'All {len(FUNCTIONS)} expected functions are ACTIVE with verify_jwt=false'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
