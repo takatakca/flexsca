@@ -136,3 +136,24 @@ O7 peut être déclaré terminé uniquement après : Android physique PASS sur l
 - Workflow Android : .github/workflows/android-build.yml (blob a90a88ee6b9809e7d9cb1cb60d019c959a8ccaa2).
 - Capacitor config : capacitor.config.ts (blob 0b5b3d069c4229e5742d7a7d7cdd874598e2cb2e).
 
+
+
+## SUPERVISOR CHECKPOINT — 2026-12-14 02:05 EST
+### Exact CI result
+- Commit under test: b34c611a6fc2b5710edc01da8fb8199b6d1b0c35 (documentation checkpoint).
+- Marketplace checks run #49225615741 / run number 931: COMPLETED / SUCCESS. Exact run job validate ID 151437219678 completed successfully; all 20 numbered validation steps completed, including npm ci, typecheck, lint, Vitest, backend-readiness tests, directory tests, build, browser smoke, CSP, built-browser smoke, artifact upload, Deno check and Deno test.
+- Run: https://github.com/takatakca/flexsca/actions/runs/49225615741
+
+### Public-site revalidation status
+- A fresh browser-visible open of https://flexs.ca/ returned the FLEXS public homepage title, but the web retrieval reported its page crawl as 2 days old. This is not a fresh HTTP/route test.
+- Prior Live site check #49198826349 remains SUCCESS; job logs explicitly report all tested public routes and checks passing, including the wizard, CSP, host security headers, directory and public bundle markers. It is historical evidence, not a new 02:05 EST 10/10.
+- This Chat-mode GitHub connector exposes read/rerun-failed-job operations but no workflow-dispatch action for the live-check workflow. No workflow was dispatched and no successful job was misrepresented as rerun. Fresh 10/10 remains UNVERIFIED in this pass. Do not claim new live certification.
+
+### O7 preparation
+- Added a detailed O7 protocol in this report: physical Android and iOS device matrices; exact build/device evidence fields; safe non-mutating tests; production-backend safety gate; Android upload-key and Play signing checklist; iOS Team ID/certificate/provisioning checklist; store listing, privacy/data-safety, account deletion and Apple credits review checklist; exit criteria.
+- Critical safety constraint: docs/MOBILE_APPS.md and the Android workflow state the test APK uses the LIVE backend. Transactional tests (create request, unlock lead, send quote/message, upload real files, checkout, delete account) are BLOCKED until an isolated backend and disposable test accounts are verified. No email may be sent.
+- No APK/AAB/IPA built, no signing key or secret inspected/created, no store account created, no submission, no workflow dispatch, no deployment.
+
+### Scope controls
+- PR Drafts #63/#67/#69/#70/#71 remain untouched and unmerged.
+- No reset, purchase, email, external message, secret mutation, backend mutation, DNS or hosting change.
