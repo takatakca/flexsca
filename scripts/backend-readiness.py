@@ -123,11 +123,14 @@ def check_backup(payload, now):
     for backup in backups:
         if not isinstance(backup, dict) or backup.get('status') != 'COMPLETED':
             continue
+        inserted_at = backup.get('inserted_at')
+        if not isinstance(inserted_at, str):
+            continue
         try:
-            timestamp = datetime.fromisoformat(backup['inserted_at'].replace('Z', '+00:00'))
+            timestamp = datetime.fromisoformat(inserted_at.replace('Z', '+00:00'))
             if timestamp.tzinfo is not None and now-timedelta(hours=48) <= timestamp <= now+timedelta(minutes=5):
                 return 'Completed backup within 48 hours recorded'
-        except (KeyError, TypeError, ValueError):
+        except (TypeError, ValueError):
             pass
     raise ReadinessError('No recent completed backup or PITR recovery point was verified. Create and verify recoverability before schema changes.')
 
