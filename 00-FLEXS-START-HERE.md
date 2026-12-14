@@ -985,3 +985,12 @@ Do not alter or drop `ticketing_*`, `alkao_private`, `alkao_meta`, or the Auth s
 - Aucun courriel, achat, paiement, envoi externe, secret consulté/modifié, SQL, migration, déploiement, dispatch manuel, merge, reset, restauration, DNS/hébergement modifié ou données client manipulées.
 
 Signature textuelle ChatGPT — journal opérationnel, aucune approbation propriétaire implicite.
+
+
+### AFTER — synchronisation documentaire — 2026-12-13 22:44 HNE
+- BEFORE/DURING ajouté à START-HERE et au début de WORKLOG; le dossier Drive de coordination reçoit le même checkpoint. Commits GitHub : START-HERE `9dd1930a43f173f7d493c99ff2ce2370519e18a9`; WORKLOG `b8732ac6bc3f18337ffbb482c406b06cd96c9609`. Les changements sont documentaires uniquement.
+- État final de cette tranche : NO-GO 100 % LIVE. Le main de code n'a pas été modifié; aucun PR n'a été intégré. O10 et les gates O2/O5/O6/O7/O8/O11/O12/O13, #63 et cutover restent ouverts selon leur périmètre respectif. #70 doit être réconciliée avec main dans une branche isolée et revalidée avant tout examen d'intégration; aucune fusion n'est autorisée par ce journal.
+- Prochaine action propriétaire prioritaire : confirmer la séparation FLEXS/ALKAO partagé et approuver un chemin de récupération Free-only privé, sans frais, complet, authentifié et réellement restauré sur cible PostgreSQL 17.11 compatible. Ensuite seulement : PAT ALKAO autorisé configuré en privé, présence de SUPABASE_DB_PASSWORD confirmée sans lecture de valeur, puis approbation explicite d'un SHA, d'une seule release, de la fenêtre et du responsable d'arrêt/rollback. O13 autorité d'hébergement doit être résolue avant toute modification de publication/DNS/SEO.
+- Aucun courriel, achat, paiement, envoi externe, service payant, accès/rotation de secret, export/restauration de données, SQL, migration, déploiement, dispatch, merge, reset, DNS ou hébergement modifié. Sites exclus intacts.
+
+Signature textuelle ChatGPT — clôture de la tranche, pas certification globale ni approbation propriétaire.
