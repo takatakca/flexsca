@@ -1,3 +1,23 @@
+## CONTINUE FLEXS — AFTER — 2026-12-13 23:58 HNE — ChatGPT successor
+
+**Conclusion: NO-GO — not 100% LIVE.** Fresh public frontend retrieval succeeds, but backend O10 and owner acceptance gates still block certification. Read-only verification and documentation only.
+
+### Exact verified state
+- Main HEAD `3dff7cf5f871a39102e918b793d481a7d3a5bd6d`; exact-head Marketplace run [#49214140543](https://github.com/takatakca/flexsca/actions/runs/49214140543) completed SUCCESS, 24/24 steps. This is CI, not deployment.
+- Existing PR #70 head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; exact-head CI [#49212805488](https://github.com/takatakca/flexsca/actions/runs/49212805488) SUCCESS 24/24. PR remains OPEN/DRAFT/UNMERGED. #63/#67/#69/#71 also remain open drafts; no new branch or PR.
+- Compare from last scheduled live-smoke SHA `d6e9c34790ff166194b8ff23c15ed8579f1cdee3` to current main: 39 commits, 13 changed paths, all documentation. No application source path changed since live smoke [#49198826349](https://github.com/takatakca/flexsca/actions/runs/49198826349), which passed 10/10.
+- Fresh public fetch returned the homepage on flexs.ca and www.flexs.ca, /healthz body `ok`, /services/plumbing, /auth/forgot-password, /robots.txt and /sitemap.xml (five child sitemaps). The fetch did not expose HTTP status headers or current served bundle SHA; no login, form submission or transaction was performed.
+- Supabase organization `takatakca` is plan Pro and contains five projects; ALKAO is therefore not isolated from the organization. ALKAO `ysghtkallwuoodwqgkjm` is ACTIVE_HEALTHY, PostgreSQL 17.11.0.003.
+- Exact migration comparison: 77 canonical unique local files; 75 unique remote versions; missing exactly `20261206001000` and `20261206002000`; no unexpected remote versions. 11/11 Edge Functions ACTIVE with `verify_jwt=false`; `stripe-webhook` v9; `push-delivery` absent.
+- Only backend deployment run in the latest 100-run listing remains [#48813625919](https://github.com/takatakca/flexsca/actions/runs/48813625919), failed at the Management API step with HTTP 403 before SQL. No new backend run or retry. No complete authenticated <=48-hour restore proof is available.
+
+### Exact blockers / next owner actions
+- O10: strict Free-only requirement conflicts with the existing Pro organization and shared ALKAO project. Matt must approve the FLEXS isolation boundary and an existing private no-cost runner/storage plus a complete authenticated recovery method actually restored and verified within 48 hours on a PostgreSQL 17.11-compatible target. Only then: privately configure an ALKAO-authorized PAT and separately approve one exact release SHA, trigger/window, stop condition and rollback owner. Do not weaken the guard, downgrade/transfer the organization, buy PITR, retry or deploy.
+- O13: resolve hosting/deployment authority (Coolify vs FTPS/MochaHost), origin, trigger and rollback proof before any hosting/DNS change.
+- Other independent owner gates remain O2 first independent sale, O5 Twilio/two-phone proof, O6 legal FR/EN review, O7 real Android/iOS device and store acceptance, O8 optional keys, O11 flex.ca decision, O12 VAPID and real-device push, PR #63 RLS decision and written cutover approval. Existing competitor review is retained; no duplicate research or commercial change.
+
+No code change, branch/PR creation, merge, rebase, SQL, migration, backup/export/restore, secret access/change, workflow dispatch, deployment, DNS/hosting change, email, purchase/payment, reset or external send. No action on inntime.ca or Délices d'Aden.
+
 ## CONTINUE FLEXS — AFTER — 2026-12-13 23:40 HNE — ChatGPT successor
 
 **Conclusion: public frontend has recent passing live evidence; FLEXS is still NO-GO for 100% LIVE because O10 and owner acceptance gates remain.** This note supersedes earlier statements that the #70 guard was unchanged: a tested candidate now exists on the existing draft PR branch only. No reset and no duplicate PR.

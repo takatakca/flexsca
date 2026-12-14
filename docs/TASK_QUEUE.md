@@ -1,3 +1,13 @@
+## Fresh continuation — 2026-12-13 23:58 HNE
+
+- Main HEAD `3dff7cf5f871a39102e918b793d481a7d3a5bd6d`; exact-head Marketplace #49214140543 SUCCESS 24/24. CI success is not deployment.
+- PR #70 head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; exact-head CI #49212805488 SUCCESS 24/24; still OPEN/DRAFT/UNMERGED. #63/#67/#69/#71 remain drafts; no duplicate PR.
+- Since live-smoke SHA `d6e9c34790ff166194b8ff23c15ed8579f1cdee3`, 39 commits/13 changed paths are documentation-only. Fresh public fetch returned flexs.ca + www, /healthz `ok`, Plumbing, forgot-password, robots and sitemap index (5 children); no HTTP status or served SHA was exposed. Historical Live site check #49198826349 remains 10/10.
+- Supabase: organization takatakca Pro with five projects; ALKAO ACTIVE_HEALTHY PG17.11.0.003. Exact inventory 77 local unique / 75 remote unique; only pending versions are 20261206001000 and 20261206002000. 11/11 Edge Functions ACTIVE, verify_jwt=false; stripe-webhook v9; push-delivery absent.
+- Last/only backend deployment run in latest 100 runs: #48813625919, HTTP 403 before SQL. No authenticated complete restore proof <=48h; no backup/restore action.
+- **NO-GO 100% LIVE.** O10 owner decision: Free-only isolation from shared Pro organization, existing private no-cost runner/storage, complete authenticated restore verified <=48h on PG17.11-compatible target; only afterward private authorized PAT and exact SHA/trigger/rollback approval. O13 hosting authority remains unresolved. Other owner gates: O2/O5/O6/O7/O8/O11/O12/#63/cutover.
+- No code/PR/merge/deploy/SQL/migration/secret/workflow/DNS change, email, purchase/payment, reset or external send. Existing competitor review reused; no duplicate research.
+
 ## Fresh continuation — 2026-12-13 23:40 HNE
 
 - Main HEAD `ed2c1a0b29e5f463835d21a4866368a69ff5fc5d`; exact-head Marketplace #49213106462 SUCCESS 24/24.
