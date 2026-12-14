@@ -1,4 +1,5 @@
 import importlib.util
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 import unittest
@@ -36,11 +37,26 @@ class DeploymentGates(unittest.TestCase):
         self.assertIn('optional names not set',r.check_secrets(rows))
         self.assertIn('STRIPE_SECRET_KEY',r.SECRETS)
         with self.assertRaises(r.ReadinessError):r.check_secrets(rows[:-1])
-    def test_deployed_functions_require_active_and_explicit_auth_settings(self):
+    def test_deployed_functions_require_exact_unique_inventory_and_explicit_auth_settings(self):
         rows=[{'slug':name,'status':'ACTIVE','verify_jwt':False} for name in r.FUNCTIONS]
         self.assertIn('ACTIVE',r.check_functions(rows))
-        rows[0]['verify_jwt']=True
-        with self.assertRaises(r.ReadinessError):r.check_functions(rows)
+        for invalid in (rows[:-1], rows + [dict(rows[0])], rows + [None],
+                        rows + [{'slug':'','status':'ACTIVE','verify_jwt':False}],
+                        rows + [{'slug':'   ','status':'ACTIVE','verify_jwt':False}],
+                        rows + [{'slug':'push-delivery','status':'ACTIVE','verify_jwt':False}]):
+            with self.assertRaises(r.ReadinessError):r.check_functions(invalid)
+        for field,value in (('status','PAUSED'),('verify_jwt',True),('verify_jwt',None)):
+            invalid=[dict(row) for row in rows]
+            invalid[0][field]=value
+            with self.assertRaises(r.ReadinessError):r.check_functions(invalid)
+
+    def test_function_inventory_matches_deploy_loop_exactly_and_in_order(self):
+        script=Path(__file__).with_name('deploy-backend.sh').read_text()
+        match=re.search(r'for flexs_function in (.+?); do',script,re.S)
+        self.assertIsNotNone(match, 'deployment loop must remain explicit and testable')
+        deployed=tuple(match.group(1).split())
+        self.assertEqual(deployed,r.FUNCTIONS)
+        self.assertEqual(len(deployed),len(set(deployed)))
     def test_management_errors_do_not_leak_tokens_or_response_bodies(self):
         with patch.object(r.subprocess,'run',return_value=type('Result',(),{'returncode':22,'stdout':'private body','stderr':'private token'})()):
             with self.assertRaises(r.ReadinessError) as error:r.api('private-token','secrets')
