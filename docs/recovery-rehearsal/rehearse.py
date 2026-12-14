@@ -57,9 +57,15 @@ def sha256(path):
 
 
 def verify_bundle(directory, manifest, now):
-    if manifest.get("scope") != SCOPE or set(manifest.get("sha256", {})) != FILES:
+    if not isinstance(manifest, dict):
+        raise ValueError("invalid manifest object")
+    checksums = manifest.get("sha256")
+    if manifest.get("scope") != SCOPE or not isinstance(checksums, dict) or set(checksums) != FILES:
         raise ValueError("wrong scope or incomplete bundle")
-    stamp = datetime.fromisoformat(manifest["created_at"])
+    created_at = manifest.get("created_at")
+    if not isinstance(created_at, str):
+        raise ValueError("invalid manifest timestamp")
+    stamp = datetime.fromisoformat(created_at)
     if stamp.tzinfo is None or not now - timedelta(hours=48) <= stamp <= now:
         raise ValueError("stale or invalid fixture timestamp")
     for name in sorted(FILES):
@@ -144,6 +150,9 @@ def main():
             manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
             verify_bundle(bundle, manifest, datetime.now(timezone.utc))
 
+            expect_rejected(bundle, [], now)
+            expect_rejected(bundle, dict(manifest, sha256=[]), now)
+            expect_rejected(bundle, dict(manifest, created_at=None), now)
             expect_rejected(bundle, dict(manifest, scope="production"), now)
             expect_rejected(bundle, dict(manifest, created_at=(now-timedelta(hours=49)).isoformat()), now)
             expect_rejected(bundle, dict(manifest, created_at=(now+timedelta(minutes=1)).isoformat()), now)
