@@ -1,3 +1,16 @@
+## CONTINUE — 2026-12-13 21:10 HNE — ChatGPT — DURING
+
+La lecture complète de la note de coordination Drive (91 554 caractères, 293 paragraphes) confirme un défaut de vérification de code déjà identifié dans la passe précédente, encore non corrigé : `scripts/backend-readiness.py` vérifie seulement 6 fonctions alors que `scripts/deploy-backend.sh` en déploie 11. La note Drive avait réservé le correctif à une autorisation explicite; la demande actuelle de finalisation et d'implémentation constitue l'autorisation pour un correctif de code isolé et une PR/CI, pas pour une mutation de production.
+
+Portée exacte du correctif candidat O10 : ensemble ordonné des 11 fonctions déployées par le script principal — `create-checkout-session`, `stripe-webhook`, `takatak-attribution-worker`, `takatak-opportunity-intake`, `delete-account`, `ai-assist`, `lead-call`, `lead-call-status`, `lead-call-inbound`, `account-phone`, `send-emails`. Vérification fail-closed : inventaire bien formé, aucun slug vide/inattendu/manquant/dupliqué, chaque fonction ACTIVE, `verify_jwt` strictement false; test de parité ordre/uniqueness avec la boucle de déploiement. `push-delivery` reste hors O10; PR #67 est O12 et ne doit pas être fusionnée/cherry-pickée en bloc.
+
+État de la tranche UI concurrentielle : PR brouillon #69 sur `codex/flexs-unlock-disclosure-2026-12-13`, deux fichiers seulement (`UnlockPaywall.tsx`, `i18n.test.ts`); CI #49196302116 en cours, typecheck/lint/tests et readiness tests déjà réussis, build/browser/Deno encore en attente. Aucun merge/déploiement.
+
+RénoAssistance est le concurrent québécois le plus direct : son site décrit une demande client sans frais ni obligation, un conseiller, jusqu'à 3 soumissions et une vérification à 360° (dossier judiciaire, assurance, licence, solvabilité, expérience). Son FAQ entrepreneur indique aucun frais d'adhésion/annuel et un paiement seulement lorsqu'un projet est gagné. Sources publiques : https://www.renoassistance.ca/fr/residentiel/comment-ca-fonctionne/renoassistance-en-detail et https://www.renoassistance.ca/fr/entrepreneur/faq. Opportunité utile mais non implémentée sans preuve/validation O6 : afficher sur FLEXS la provenance et la date de vérification de chaque donnée de registre; ne jamais appeler un entrepreneur « vérifié » sur la seule présence d'une inscription publique. Les photos de demande restent conditionnées au scan malware, quotas, rétention, contrôle d'accès et consentement.
+
+Aucun changement à Stripe, au prix des crédits, aux données, au backend, aux secrets ou à la production. O10 demeure NO-GO tant que le propriétaire n'a pas configuré en privé le PAT autorisé ALKAO et que le workflow gardé n'a pas prouvé un point de récupération <=48 h.
+---
+
 ## CONTINUE — 2026-12-13 21:00 HNE — ChatGPT — ACTIVE
 
 Reprise sans reset. Main HEAD avant cette note : `4c7d3fe5e14fcb1eb737bda08bdbdf81dd91e819`; base applicative `12f9c405128a11e8eec9402093fa878e4265bf35`. Quatre commits de documentation seulement entre les deux; aucun code applicatif changé dans cette synchronisation.
