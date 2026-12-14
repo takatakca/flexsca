@@ -57,6 +57,39 @@ class DeploymentGates(unittest.TestCase):
         deployed=tuple(match.group(1).split())
         self.assertEqual(deployed,r.FUNCTIONS)
         self.assertEqual(len(deployed),len(set(deployed)))
+    def test_both_workflows_typecheck_every_deployed_function_in_order(self):
+        root=Path(__file__).resolve().parents[1]
+        expected=[f'supabase/functions/{name}/index.ts' for name in r.FUNCTIONS]
+        for path in expected:
+            self.assertTrue((root/path).is_file(), f'missing function entrypoint: {path}')
+        for filename in ('marketplace-checks.yml', 'deploy-backend.yml'):
+            workflow=(root/'.github'/'workflows'/filename).read_text()
+            with self.subTest(workflow=filename):
+                checks=re.findall(r'^\s*- run: deno check ([^\n]+)
+        with patch.object(r.subprocess,'run',return_value=type('Result',(),{'returncode':22,'stdout':'private body','stderr':'private token'})()):
+            with self.assertRaises(r.ReadinessError) as error:r.api('private-token','secrets')
+            self.assertNotIn('private-token',str(error.exception));self.assertNotIn('private body',str(error.exception))
+        with self.assertRaises(r.ReadinessError):r.api('token\ninjected','secrets')
+    def test_management_errors_name_the_http_status_and_successes_are_parsed(self):
+        def answer(stdout,code=0):return type('Result',(),{'returncode':code,'stdout':stdout,'stderr':''})()
+        for status,words in [('401','does not accept the access token'),('403','refuses this project'),('404','does not find this project'),('500','HTTP status 500'),('000','No answer')]:
+            with patch.object(r.subprocess,'run',return_value=answer('{"message":"private body"}\n'+status)):
+                with self.assertRaises(r.ReadinessError) as error:r.api('private-token','secrets')
+                self.assertIn(words,str(error.exception));self.assertNotIn('private',str(error.exception))
+        with patch.object(r.subprocess,'run',return_value=answer('[{"name":"A"}]\n200')):
+            self.assertEqual(r.api('token','secrets'),[{'name':'A'}])
+        with patch.object(r.subprocess,'run',return_value=answer('[]\n201')):
+            self.assertEqual(r.api('token','database/query','select 1'),[])
+
+if __name__=='__main__':unittest.main()
+,workflow,re.M)
+                self.assertEqual(len(checks),1, 'expected one explicit Deno check step')
+                args=checks[0].split()
+                self.assertEqual(args[:2], ['--node-modules-dir=none', '--no-lock'])
+                self.assertEqual(args[2:], expected)
+                self.assertEqual(len(args[2:]),len(set(args[2:])))
+                self.assertNotIn('supabase/functions/push-delivery/index.ts',args)
+
     def test_management_errors_do_not_leak_tokens_or_response_bodies(self):
         with patch.object(r.subprocess,'run',return_value=type('Result',(),{'returncode':22,'stdout':'private body','stderr':'private token'})()):
             with self.assertRaises(r.ReadinessError) as error:r.api('private-token','secrets')
