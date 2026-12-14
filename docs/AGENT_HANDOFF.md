@@ -1,3 +1,16 @@
+# CURRENT HANDOFF — FLEXS — 2026-12-13 evening HNE
+**Project is NOT 100% LIVE.** Continue from the existing main/Drive checkpoint; do not reset or redo completed work.
+
+Main is `12f9c405128a11e8eec9402093fa878e4265bf35`. Main Marketplace CI #48864564636 is 24/24. Scheduled live check #49059091122 is 10/10 and validates the #65 public bundle markers. Latest direct public verification recorded in Drive is 16:36 HNE: homepage, /healthz, plumbing, robots and sitemap children HTTP 200; /sitemap_index.xml is a soft-404. Current ChatGPT runtime could not make a newer direct fetch, so 16:36 is the last direct evidence.
+
+Open PRs are only #63 (draft RLS/security documentation, exact-head CI green) and #67 (draft Web Push, exact-head CI green). Neither is merged or deployed. ALKAO is shared with ticketing: 75/77 migrations, two Dec-6 migrations missing, 11 functions ACTIVE, webhook v9, push-delivery absent. Latest backend run #48813625919 failed HTTP 403 before SQL; O10 NO-GO. Fresh Supabase security/performance advisories are shared-project-wide; no blanket fix.
+
+**Next exact step:** Matt privately configures an ALKAO-authorized Management API PAT in GitHub production `SUPABASE_ACCESS_TOKEN` and says “O10 ready”. The guarded workflow must prove a completed/PITR-valid recovery point <=48 h before SQL. Do not request/read the secret or retry deployment before owner readiness. After O10, separately approve post-deploy proof and O12 VAPID/device delivery/opt-out/revocation. Remaining owner gates: O5 two phones, O6 legal review, O7 app stores/devices/iOS, O2 first independent customer sale observation, O11 flex.ca domain decision, O13 Coolify-vs-FTPS authority decision, O8 optional keys, PR #63 RLS decision and written cutover approval.
+
+No code/branch/PR edit, merge, migration, deploy, workflow dispatch, production write, secret access, backup/restore, payment, email, external send, reset, sign-out or account change occurred in this pass. No completion claim.
+
+---
+
 ## 2026-12-10 23:17 UTC — Direct public asset 404 after second FTPS upload
 
 - The second deployment job log [#48669479079](https://github.com/takatakca/flexsca/actions/runs/48669479079/job/149591379329) built the correct asset `dist/assets/index-BUJIau9F.js`, uploaded 216 files / 6,387,703 bytes and stated `File content is the same, doing nothing: assets/index-BUJIau9F.js` at 23:11:22Z. The resulting public URL `https://flexs.ca/assets/index-BUJIau9F.js` was directly checked at 23:14 HNE and returned **404 Not Found with an nginx footer** (recorded in the latest master note and DEPLOYMENT.md).

@@ -35,3 +35,20 @@ Competitor prices in Canada, review volumes, RénoAssistance verification rules 
 - **FLEXS comparison:** current repository code includes guided intake, side-by-side quotes, private contact entitlement, relationship-verified reviews, Quebec public directory and visible credit costs. It does not prove equivalent multi-factor contractor screening or live push delivery. Do not use verified-contractor wording based only on a public RBQ listing; O6 owner/legal review remains required.
 - **Conversion model:** free homeowner posting and assisted matching (HomeStars/RénoAssistance) differ from FLEXS credit unlocks; this is a pricing/business decision, not a technical defect to change without Matt. HomeStars' photo step is a useful benchmark; FLEXS private attachments remain subject to production malware/quota/retention gates.
 - **Performance limits:** no fresh side-by-side Web Vitals/Lighthouse numbers were available in this session. Historical FLEXS mobile CLS/image-size results remain documented elsewhere and are not represented as a current competitor speed comparison.
+
+## 2026-12-13 — HomeStars Canada public re-verification and product comparison
+Official public pages checked on 13 December 2026:
+- Homeowners can post a job for free, add photos for more accurate quotes, receive interest from matched local professionals, compare quotes/profiles/work history/reviews, and decide when contact details are shared: [HomeStars — How it works](https://www.homestars.com/how-it-works).
+- Professionals can create a free profile and express interest in leads without charge; the fee is triggered when the homeowner shortlists the professional and shares contact details: [HomeStars — Find leads in your area](https://www.homestars.com/pro/register). The Canadian App Store listing says the fee is shown before the pro responds and is a one-time introduction fee, not a guaranteed job: [HomeStars for Pros](https://apps.apple.com/ca/app/homestars-for-pros/id958027555).
+- HomeStars publicly describes onboarding checks for company details, identity, regulated-trade credentials and some skills assessments: [HomeStars — Quality check](https://www.homestars.com/quality-check). These are HomeStars' own statements, not an independent audit.
+
+### Comparison with FLEXS
+FLEXS already has guided Quebec-focused intake, side-by-side quotes, professional profiles, relationship-verified reviews, a credit wallet, request agreements and moderation/reporting. The key commercial difference is fee timing: FLEXS charges credits to unlock a lead; HomeStars charges when the homeowner shortlists and shares contact details. HomeStars' photo step is a useful intake benchmark. Its trust/onboarding narrative is more explicit than a bare public-register listing, but FLEXS must not claim equivalent ID/licence verification without evidence and O6 legal approval.
+
+### Useful, non-copycat opportunities
+1. Keep the existing FLEXS credit model unchanged unless Matt makes a pricing decision. Improve the unlock screen so the credit cost, exactly what contact/lead information becomes available, and the no-guaranteed-hire condition are explicit; publish a clear credit dispute/refund rule before scaling.
+2. Consider optional job photos in the guided intake, using the existing private-attachment design only after malware scanning, file-size/quota limits, access control, retention and consent are verified.
+3. Show the source and last-checked date for each professional credential. Distinguish “listed in a public register” from identity, insurance or licence verification; obtain O6 legal review before “verified professional” wording.
+4. Keep A8 opt-in push as the immediate feature gap versus mobile lead alerts, but do not call it live until O10 deployment, owner-managed VAPID configuration and real-device opt-in/delivery/opt-out/revocation are proven.
+
+No HomeStars account was created, no lead or service purchased, and no competitor guarantee, rating or review count was copied.

@@ -1,3 +1,18 @@
+## Latest verification — 2026-12-13 evening HNE (ChatGPT; read-only)
+- Main `12f9c405`: Marketplace #48864564636/job 150264381970 SUCCESS 24/24.
+- Scheduled public check #49059091122/job 150906167151 SUCCESS 10/10, all three #65 release markers pass. Latest direct HTTP evidence in Drive is 16:36 HNE: homepage, /healthz, /services/plumbing, robots, sitemap and five child sitemaps 200. /sitemap_index.xml remains a soft-404. Current-session direct re-fetch unavailable; no outage inferred.
+- #63 OPEN/DRAFT/UNMERGED head 1f0d4e85; exact-head CI #48683366103 24/24. #67 OPEN/DRAFT/UNMERGED head 873f9745; exact-head CI #48848065278 24/24. Neither merged or deployed.
+- Shared ALKAO project ACTIVE_HEALTHY, PG17.11; 75 live migrations through 20261201030000 vs 77 in main; missing 20261206001000 and 20261206002000. 11 Edge Functions ACTIVE; stripe-webhook v9; push-delivery absent.
+- O10 remains NO-GO: #48813625919/job 150083323550 stopped at HTTP 403 before SQL. No newer backend deploy run is listed; no <=48h recovery proof verified.
+- Current Supabase security/performance scan is shared-project-wide, not FLEXS-only. It reports 3 critical SECURITY DEFINER views, 5 anon-callable and 44 authenticated-callable SECURITY DEFINER functions, 1 public pg_net extension, 40 RLS/no-policy info findings; performance findings include 67 auth-RLS initplan, 17 multiple permissive policies, 85 unindexed foreign keys, 84 unused indexes. No changes applied.
+- HomeStars competitor research refreshed and recorded in `docs/COMPETITOR_HOMESTARS_REVIEW.md`.
+- No code/PR/branch changes, merges, migrations, deploys, workflow dispatches, production writes, secrets, payments, emails, external sends or resets.
+
+## Exact owner follow-up
+O10: privately replace GitHub production `SUPABASE_ACCESS_TOKEN` with a PAT authorized for ALKAO and confirm “O10 ready”; the guarded workflow must validate <=48h recovery before SQL. Then separately authorize the post-deploy proof. O12: VAPID secrets + real HTTPS device delivery/opt-out/revocation. O5 two-phone test; O6 legal review; O7 stores/devices/iOS; O2 first independent sale observation; O11 flex.ca decision; O13 hosting-path governance; O8 optional keys; PR #63 RLS decision; written cutover approval. No agent should bypass these gates.
+
+---
+
 ## Latest verification — 2026-12-11 15:31 UTC (signed Claude, Claude Code cloud)
 
 - **O10 still blocked (fresh, single attempt):** guarded [Deploy FLEXS backend #48813625919](https://github.com/takatakca/flexsca/actions/runs/48813625919) on main `170905c` (no `supabase/` or deploy-script change since `ce88dca`). Steps 1–14 green; step 15 stopped at the first Supabase Management request with HTTP 403 (token accepted, project refused), **before any SQL**. Not retried. Read-only re-check afterwards: ALKAO ACTIVE_HEALTHY, migrations end at `20261201030000`, the two Dec-6 migrations are absent, 11 Edge Functions ACTIVE at the same versions (`stripe-webhook` v9). Nothing changed online.

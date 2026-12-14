@@ -1,3 +1,8 @@
+## Current public serving state — 2026-12-13 16:36 HNE (latest direct evidence)
+The latest direct public check recorded in the Google Drive coordination note confirms GET/HEAD HTTP 200 for `/`, `/healthz`, `/services/plumbing`, `/robots.txt`, `/sitemap.xml` and all five child sitemaps. Homepage and plumbing responses carried HSTS, CSP, nosniff, frame-deny, referrer and permissions headers; `/healthz` is intentionally minimal. Canonical sitemap is `/sitemap.xml`; `/sitemap_index.xml` returns the app's 404 page with HTTP 200 (soft-404). The plumbing page had a canonical URL but no robots meta/X-Robots tag. The scheduled public release check #49059091122 also passed all 10 steps and all three #65 release markers.
+**O13 is no longer an active serving mismatch:** remaining owner decision is governance—confirm Coolify as the sole authoritative path or retain/retire the duplicate FTPS path. Do not alter DNS, host routes, credentials or deployment paths without Matt's decision. In the current ChatGPT session a newer direct fetch could not be made (web fetch internal error and local runtime DNS failure); do not treat those tool failures as evidence of a site outage or claim a fresh HTTP result after 16:36 HNE.
+
+
 ## Direct file check — 2026-12-10 23:17 UTC
 
 At 18:14 HNE on December 10, opening the [entry from the published ZIP](https://flexs.ca/assets/index-BUJIau9F.js) in Chrome returned **404 Not Found** with an nginx footer. At 18:11:22 HNE the [second FTPS log](https://github.com/takatakca/flexsca/actions/runs/48669479079/job/149591379329) reported the same path unchanged on the transfer target. This is a separate failure from the old home page reference. The footer does not identify the host.

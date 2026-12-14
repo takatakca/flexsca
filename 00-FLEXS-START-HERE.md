@@ -1,3 +1,37 @@
+# FLEXS — current live status and handoff
+**Checkpoint: 2026-12-13, evening HNE. Status: NOT 100% LIVE; owner-gated.** Reprise from the existing project record; no reset.
+
+## Verified in this pass
+- Repository: [takatakca/flexsca](https://github.com/takatakca/flexsca), default branch `main`, exact current main SHA `12f9c405128a11e8eec9402093fa878e4265bf35` (read from Git ref).
+- Main Marketplace checks [#48864564636](https://github.com/takatakca/flexsca/actions/runs/48864564636), job `150264381970`: SUCCESS, 24/24 steps.
+- Scheduled public Live check [#49059091122](https://github.com/takatakca/flexsca/actions/runs/49059091122), job `150906167151`: SUCCESS, 10/10 steps; `scripts/live-check.mjs` and all three #65 release markers passed. Run time: 2026-12-13 02:58 UTC.
+- Latest direct public evidence in the Drive handoff (2026-12-13 16:36 HNE): `https://flexs.ca/`, `/healthz`, `/services/plumbing`, `robots.txt`, `sitemap.xml` and all five child sitemaps returned HTTP 200. The canonical `sitemap.xml` is correct. `/sitemap_index.xml` is a soft-404 (HTTP 200 with the app's 404 page); the plumbing page had no robots meta/X-Robots header. A fresh direct fetch from this session was unavailable (web fetch internal error; local runtime DNS resolution failed); this is not evidence of a site outage. Do not claim a newer HTTP check than 16:36 HNE.
+- PR [#63](https://github.com/takatakca/flexsca/pull/63): OPEN, DRAFT, unmerged; head `1f0d4e85699c49cd766ae244a27e687e579d2e93`, 4 files, +144/-0; exact-head Marketplace run [#48683366103](https://github.com/takatakca/flexsca/actions/runs/48683366103), job `149639725139`: SUCCESS, 24/24. Documentation-only RLS/security analysis; owner decision remains open.
+- PR [#67](https://github.com/takatakca/flexsca/pull/67): OPEN, DRAFT, unmerged; head `873f97450434eb4f37504047f6f085f92bae1cc8`, 22 files, +1113/-16; exact-head Marketplace run [#48848065278](https://github.com/takatakca/flexsca/actions/runs/48848065278), job `150205772488`: SUCCESS, 24/24. Web Push code is not deployed; no VAPID key/device delivery proof.
+- Shared Supabase project ALKAO (`ysghtkallwuoodwqgkjm`) is `ACTIVE_HEALTHY`, PostgreSQL 17.11. Live migration history: 75, through `20261201030000`; main contains 77 SQL migrations. Missing live versions: `20261206001000` and `20261206002000`. Eleven Edge Functions are ACTIVE; `stripe-webhook` remains v9; `push-delivery` is absent.
+- Latest guarded backend deployment [#48813625919](https://github.com/takatakca/flexsca/actions/runs/48813625919), job `150083323550`: FAILURE at the first Supabase Management request, HTTP 403, before SQL. No later backend deployment appears in the latest Actions listing. O10 remains NO-GO; no valid <=48h recovery proof is evidenced here.
+- Fresh Supabase security/performance checks are project-wide for the shared ALKAO database, not attributable solely to FLEXS: 3 critical SECURITY DEFINER views; 5 anon-callable and 44 authenticated-callable SECURITY DEFINER functions; 1 `pg_net` extension in `public`; 40 informational RLS-enabled/no-policy findings. Performance advisories: 67 auth-RLS initplan, 17 multiple-permissive-policy, 85 unindexed-FK and 84 unused-index findings. Health check returned no findings. No blanket remediation was applied; PR #63 and owner review remain.
+- Competitor review refreshed: HomeStars Canada. Official public sources and product comparison are appended to `docs/COMPETITOR_HOMESTARS_REVIEW.md`.
+
+## Remaining owner gates — do not bypass
+1. **O10:** Matt privately configures an ALKAO-authorized Supabase Management PAT in GitHub Environment `production` → `SUPABASE_ACCESS_TOKEN`, then confirms “O10 ready”. The guarded workflow must prove a completed/PITR-valid recovery point <=48 h before any SQL. Do not request, read or paste secrets.
+2. **O10 post-deploy:** only after O10 readiness and explicit authorization, run the guarded deployment once; verify both missing migrations, webhook/source parity, advisors and the approved reports/agreements proof. No direct SQL or manual production workaround.
+3. **O12/A8:** after O10, owner-managed VAPID private key in ALKAO Edge Function secrets and public build key; real HTTPS opt-in, delivery, opt-out and revocation test. PR #67 stays draft/unmerged until separately approved. Native push is O7.
+4. **O5:** Twilio/MIMT credentials and two real phones; third-party phone must be refused.
+5. **O6:** owner/legal review of French and English legal pages and professional terms.
+6. **O7:** Apple/Google developer accounts, real Android device test, Mac/iOS build and store proof.
+7. **O2:** observe/reconcile the first independent customer credit purchase; no operator purchase.
+8. **O11:** owner decision on parked `flex.ca` domain.
+9. **O13:** governance decision on one authoritative hosting/deployment path (Coolify vs duplicate FTPS); public release mismatch is no longer the active incident. Do not remove credentials/routes or change DNS without owner decision.
+10. **O8:** optional AI/TAKATAK/Turnstile keys only if those features are enabled.
+11. **PR #63:** owner yes/no on the proposed `rls_auto_enable()` privilege change; no revoke applied.
+12. Written production cutover approval remains outstanding.
+
+## Safety and scope
+No application code, branch or PR was edited; no merge, migration, deployment, workflow dispatch, production write, secret read/write, backup/restore, payment/purchase, email/external send, reset, sign-out or account change occurred. This is a read-only audit plus requested documentation synchronization. **FLEXS is not certified 100% LIVE.** Next action is O10 owner readiness, not another deploy attempt.
+
+---
+
 2026-12-11 | ChatGPT CONTINUE 12:48 EST | main + draft #67 | A8 branch synchronized; O10 blocked | Direct Supabase read: ALKAO healthy, Pro, 75 migrations through 20261201030000, 11 active functions, stripe-webhook v9, push-delivery absent. Main a09fa47 CI #48828411713 SUCCESS. Synced main into existing draft #67 with non-forced merge commit b07bd072 and preservation correction 873f974; verified exactly 22 A8 diff files, zero behind main at verification, mergeable=true, draft retained. New CI pending confirmation. Drive coordination note updated https://docs.google.com/document/d/1pEZnbegIuRYbXdh0DFDxSiWZ6FLOZtKhqQS_nxxHXnw. | Verify exact-head CI then await O10 ready, guarded backup check/deploy and O12 real device; no retry, production mutation, merge into main, email, reset, purchase or logout.
 
 2026-12-11 16:35 UTC | ChatGPT CONTINUE | main | BLOCKED O10; Drive synchronized | Read latest Claude GitHub/Drive handoff, independently verified Actions #48813630733 job 150083340740 SUCCESS and #48813625919 job 150083323550 FAILURE step 15 (Claude logs HTTP 403 before SQL; ALKAO unchanged). Unique retry consumed; no rerun. Claude verified 196 main tests and 204 trial-merge tests for draft #67, no deploy. Drive earlier existing-doc direct reads returned 404 despite search text available; created and read back new coordination note https://docs.google.com/document/d/1pEZnbegIuRYbXdh0DFDxSiWZ6FLOZtKhqQS_nxxHXnw in existing project folder. | Owner next: privately replace ALKAO-authorized PAT in GitHub production SUPABASE_ACCESS_TOKEN and confirm O10 ready, then one guarded deploy proving <=48h recovery point before SQL, POST_DEPLOY_PROOF_RUNBOOK, reports/agreements only with explicit write permission, O12 VAPID/device, O5/O6/O7/O2/O11/O13 and #63/cutover decisions. No email, reset, purchase, logout, merge, deployment or production mutation this session.
