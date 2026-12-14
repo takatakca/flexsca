@@ -62,10 +62,6 @@ export default function UnlockPaywall({
         </p>
       </div>
 
-      <p className="max-w-sm text-xs text-muted-foreground">
-        Contact access uses credits. A customer request does not guarantee a job.
-      </p>
-
       <div className="flex items-center gap-6">
         <div className="text-center">
           <p className="text-2xl font-bold text-foreground">{cost}</p>
@@ -79,6 +75,10 @@ export default function UnlockPaywall({
           <p className="text-xs text-muted-foreground">Your balance</p>
         </div>
       </div>
+
+      <p className="max-w-sm text-xs text-muted-foreground">
+        Contact access uses credits. A customer request does not guarantee a job.
+      </p>
 
       <Button
         size="lg"
