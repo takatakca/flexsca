@@ -48,7 +48,7 @@ class DeploymentGates(unittest.TestCase):
     def test_backups_must_be_completed_recent_and_timezone_aware(self):
         now=datetime(2026,10,7,tzinfo=timezone.utc)
         self.assertIn('Completed',r.check_backup({'backups':[{'status':'COMPLETED','inserted_at':'2026-10-06T00:00:00Z'}]},now))
-        for status,time in [('FAILED','2026-10-06T00:00:00Z'),('COMPLETED','2020-01-01T00:00:00Z'),('COMPLETED','2026-10-06'),('COMPLETED','2026-10-09T00:00:00Z')]:
+        for status,time in [('FAILED','2026-10-06T00:00:00Z'),('COMPLETED','2020-01-01T00:00:00Z'),('COMPLETED','2026-10-06'),('COMPLETED','2026-10-09T00:00:00Z'),('COMPLETED',1796519086),('COMPLETED',None),('COMPLETED',[])]:
             with self.assertRaises(r.ReadinessError):r.check_backup({'backups':[{'status':status,'inserted_at':time}]},now)
     def test_pitr_flag_without_a_recent_recovery_point_is_insufficient(self):
         now=datetime(2026,10,7,tzinfo=timezone.utc)
