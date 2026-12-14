@@ -36,6 +36,7 @@
 ### Owner / deployment gates
 - The only recent backend deployment attempt #48813625919 failed HTTP 403 at the Supabase Management API before SQL. It was not retried.
 - O10 remains blocked: the owner requires Free-only, while takatakca is currently Pro and ALKAO is shared with other products. No complete authenticated no-cost recovery actually restored and verified within 48 hours on a PostgreSQL 17.11-compatible target is evidenced. No paid PITR, plan change, project transfer, shared-data export, guard weakening or deployment was attempted.
+- Latest 100 Actions runs: Live site check #49198826349 is the latest public smoke and succeeded; backend deploy #48813625919 is the only backend deploy run and failed HTTP 403 before SQL; no Deploy FLEXS website run appears in that window. This is a passing browser smoke, not a fresh deployment attestation.
 - O13 remains blocked: authoritative hosting/deployment control plane (Coolify vs FTPS/MochaHost), canonical origin, trigger and rollback authority are not owner-confirmed. The reported Coolify 503 is not used as proof that the website is LIVE or DOWN.
 
 ## AFTER — exact status and next action
