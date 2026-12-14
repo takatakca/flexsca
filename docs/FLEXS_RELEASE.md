@@ -1,3 +1,7 @@
+> **Current O10 override (2026-12-13):** This document is historical, not release authorization. Read [POST_DEPLOY_PROOF_RUNBOOK.md](POST_DEPLOY_PROOF_RUNBOOK.md) and [O10_FREE_ONLY_RECOVERY_DECISION.md](O10_FREE_ONLY_RECOVERY_DECISION.md) first. The current owner instruction is Supabase Free only, but live ALKAO is in a pre-existing shared Pro organization. Do not rely on Pro backups/PITR as a Free proof, do not change the shared plan, and do not execute the historical release steps until Matt approves a complete zero-cost recovery path and one release.
+
+---
+
 # FLEXS marketplace release
 
 FLEXS is an independent product at **flexs.ca**, designed to connect to TAKATAK V1. The TAKATAK repository at `8adfa23ca50f52f6a49e0eaec68e933c68dd1c78` defines `/services/lead-generation` as the service destination and `/api/integrations/ads/flexs/events` as the attribution contract. This change implements a marketplace release; it does not establish complete Bark feature parity.

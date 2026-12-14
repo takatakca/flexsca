@@ -1,3 +1,11 @@
+## Current O10 status — Free-only recovery decision (2026-12-13 HNE)
+
+**NO-GO 100% LIVE.** The owner requirement is Supabase Free only, but live read-only state shows the shared `takatakca` organization is Pro and ALKAO contains other products. No plan change or downgrade is authorized. The production guard accepts only Management API physical/PITR or completed backup evidence <=48 h; it does not accept a manual Free-tier logical dump. A single CLI dump is not complete recovery (Auth/Storage/extensions, data and roles need separate treatment; Storage object bytes are outside the DB dump). See [O10_FREE_ONLY_RECOVERY_DECISION.md](O10_FREE_ONLY_RECOVERY_DECISION.md).
+
+Read-only baseline: ALKAO ACTIVE_HEALTHY, PG 17.11.0.003, 75/77 migrations, 11/11 functions ACTIVE, stripe-webhook v9, push-delivery absent; last backend run #48813625919 HTTP 403 before SQL. PR #70 24/24 and PR #71 synthetic 5/5 + Marketplace 24/24; both remain drafts, not production proof. Latest scheduled public smoke check #49198826349 SUCCESS. No merge, production backup, SQL, migration, deployment, secret access or paid service.
+
+---
+
 ## FLEXS — FINAL AFTER CHECKPOINT — 2026-12-13 21:20 HNE — ChatGPT
 
 **Conclusion: NO-GO 100% LIVE.** Reprise and implementation completed to the safe, non-production boundary. No reset.

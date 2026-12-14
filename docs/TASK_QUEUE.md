@@ -1,3 +1,15 @@
+## O10 — Free-only recovery blocker (2026-12-13 HNE; supersedes older Pro-backup guidance)
+
+- The current owner requirement is Supabase Free only. Live organization `takatakca` is already Pro and ALKAO is shared with other products; this pre-existing state is not Free-compliant. No plan change, downgrade, transfer, new project or paid PITR is authorized.
+- The current `check_backup()` guard accepts only Management API physical/PITR evidence or a `COMPLETED` backup record within 48 hours. It does not accept manual logical dumps. Free-tier CLI dumps are incomplete by default: managed Auth/Storage/extension schemas, data and custom roles require separate handling; Storage object bytes are separate.
+- Therefore the older instruction “once the PAT works, the daily Pro backup clears O10” is not valid under the strict Free-only requirement. Do not rely on Pro backups or bypass the guard.
+- Matt must decide the FLEXS isolation boundary from shared ALKAO and approve an existing private no-cost runner/storage plus a complete authenticated, restore-tested recovery method. Only then can a separate fail-closed gate change be considered.
+- Current read-only baseline: ALKAO ACTIVE_HEALTHY, PostgreSQL 17.11.0.003, 75/77 migrations (missing 20261206001000 and 20261206002000), 11 functions ACTIVE, stripe-webhook v9, push-delivery absent; last backend attempt #48813625919 returned HTTP 403 before SQL.
+- #70 CI 24/24; #71 synthetic 5/5 plus Marketplace 24/24 on PostgreSQL 16.16. Neither is a production backup/restore proof. Five PRs remain OPEN/DRAFT/UNMERGED.
+- Full decision dossier: [O10_FREE_ONLY_RECOVERY_DECISION.md](O10_FREE_ONLY_RECOVERY_DECISION.md). No merge, dispatch, migration or deployment.
+
+---
+
 ## FLEXS task queue — final checkpoint 2026-12-13 21:20 HNE
 
 - PR #70: exact 11-function O10 readiness guard, fail-closed metadata and deploy-loop parity tests; CI #49196835921 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +2/-3 vs main; owner approval and O10 prerequisites before merge/release.

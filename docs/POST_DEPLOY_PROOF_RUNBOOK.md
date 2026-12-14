@@ -1,6 +1,12 @@
 # Post-deploy proof runbook — O10 release gate (current, 2026-12-13 HNE)
 
-**NO-GO; no execution authorized.** This section supersedes historical execution instructions below. A green PR, an HTTP 200, an ACTIVE function or a synthetic restore is not a production release. Do not merge, dispatch, apply SQL, alter secrets, hosts or send any notification without the required explicit approval. No operator purchase, paid service, email or external send. Do not touch inntime.ca or Délices d'Aden.
+**NO-GO; no execution authorized.**
+
+## Free-only recovery constraint — blocking override (2026-12-13 HNE)
+
+The current owner instruction is **Supabase Free only; no paid plan or PITR add-on**. Live read-only state shows the shared `takatakca` organization is already Pro and ALKAO is shared with other products. This pre-existing state is not Free-compliant. No plan change, downgrade, transfer or new project is authorized. Do not rely on Pro daily backups or paid PITR as a Free-compatible recovery point.
+
+The current `check_backup()` gate accepts only Management API physical/PITR evidence or a completed backup record within 48 hours; it does not accept a manual logical-dump manifest or restore attestation. Supabase's Free guidance is manual CLI export/off-site backup, and the default `db dump` omits managed Auth/Storage/extension schemas, data and custom roles unless handled separately. Storage object bytes are separate. See [O10_FREE_ONLY_RECOVERY_DECISION.md](O10_FREE_ONLY_RECOVERY_DECISION.md). Keep O10 NO-GO until Matt approves a complete, authenticated, zero-cost recovery path and any separately reviewed fail-closed gate change. This section supersedes historical execution instructions below. A green PR, an HTTP 200, an ACTIVE function or a synthetic restore is not a production release. Do not merge, dispatch, apply SQL, alter secrets, hosts or send any notification without the required explicit approval. No operator purchase, paid service, email or external send. Do not touch inntime.ca or Délices d'Aden.
 
 ## A. Release scope and automatic triggers
 
@@ -24,8 +30,8 @@ The previous "at most one open PR" rule is obsolete: keep all five drafts and ap
 | --- | --- | --- |
 | Target and scope | Matt's written confirmation of FLEXS scope on shared ALKAO; other products unaffected; exact reviewed PR and SHA | Pending approval |
 | Credentials | Owner privately binds an ALKAO-authorized PAT as production/SUPABASE_ACCESS_TOKEN and checks SUPABASE_DB_PASSWORD exists; do not request, copy, reveal, rotate or revoke any values/other scopes | Unproved; last run #48813625919 HTTP 403 before SQL |
-| Recovery | Owner records a real recoverable point <=48 h, project and UTC timestamp, allowed recovery scope and verified isolated restore; private reference only | Unproved |
-| Budget | Existing shared Pro plan is not changed; no new paid services; privately confirm capacity and retention on existing infrastructure | Pending |
+| Recovery | Real recoverable point <=48 h and verified isolated restore through an owner-approved zero-cost Free-compatible path; private reference only. Synthetic PR #71 is not production proof. | Unproved; current guard does not accept a manual Free-tier dump |
+| Budget | Strict Free-only owner requirement. Live organization is pre-existing Pro and ALKAO is shared; this is not Free-compliant. No paid PITR, plan change, downgrade, transfer or new project without Matt's decision. Approve a zero-cost FLEXS isolation/recovery path. | BLOCKED — owner decision |
 | Deployment authority | Matt confirms serving origin and what happens on BOTH automatic workflows and any Coolify hook, single authorized release and stop/rollback owner | O13 / approval pending |
 | Candidate | #70 exact head 86751ac3, Marketplace #49201668052 24/24; recheck current main and candidate, conflict state and CI before release | Draft CI proven, release not authorized |
 

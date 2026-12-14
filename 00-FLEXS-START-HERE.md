@@ -1,3 +1,20 @@
+## CONTINUE O10 — FREE-ONLY RECOVERY DECISION — 2026-12-13 HNE
+
+**NO-GO 100% LIVE.** The strict owner instruction is Supabase Free only. Live read-only state confirms the shared `takatakca` organization is already Pro and ALKAO is shared with other products. No plan change, downgrade, transfer, new project or paid PITR is authorized. The current production guard accepts only Management API physical/PITR or completed backup evidence <=48 h; it does not accept a manual Free-tier logical dump. A single CLI dump omits important managed schemas/data/roles by default, and Storage object bytes are separate. The full reconciliation is in [docs/O10_FREE_ONLY_RECOVERY_DECISION.md](docs/O10_FREE_ONLY_RECOVERY_DECISION.md).
+
+### Latest verified work
+- PR #70 exact head `86751ac3`: CI #49201668052 SUCCESS 24/24, including Deno 11/11.
+- PR #71 exact head `0244e316`: synthetic recovery #49203171265 SUCCESS 5/5 and Marketplace #49203171168 SUCCESS 24/24. Synthetic PostgreSQL 16.16 only; not ALKAO PostgreSQL 17.11 or production recovery.
+- Main before this documentation update `25c104394a89eccf2884b9a93e0f55b3430d2e1e`; Marketplace #49204370417 SUCCESS.
+- Latest scheduled public smoke check #49198826349 SUCCESS; all public smoke assertions and bundle markers passed. This does not prove a real payment, full Auth, backend migrations or independent sale.
+- Live ALKAO: ACTIVE_HEALTHY, PostgreSQL 17.11.0.003, 75/77 migrations (pending 20261206001000 and 20261206002000), 11/11 Edge Functions ACTIVE, stripe-webhook v9, push-delivery absent. Last backend attempt #48813625919 HTTP 403 before SQL; no later backend deployment run found.
+- Five PRs #63/#67/#69/#70/#71 remain OPEN/DRAFT/UNMERGED. #67/#70 overlap on four backend/workflow files; do not merge wholesale. No merge or rebase attempted.
+- Direct GET from this agent's network was unavailable; do not infer a public outage. Public smoke evidence is the scheduled CI run above.
+- Direct Québec competitor RénoAssistance: up to 3 quotes, free/no-obligation customer journey, 360° checks and follow-up; contractor FAQ says no membership/annual fees and a percentage only after a won project. FLEXS remains self-service/credit unlock; PR #69 adds a credit/no-guaranteed-job disclosure. Trust opportunity: source, scope and checked-at date for credential data; O6 legal approval still required.
+
+### Remaining — owner decision before O10
+Matt must confirm the FLEXS isolation boundary from shared ALKAO and approve an existing private no-cost runner/storage plus a complete authenticated, restore-tested Free-compatible recovery path. Only after that may an ALKAO-authorized PAT be configured privately in GitHub Environment `production`, the DB-password secret presence be confirmed, and one exact release SHA/trigger/rollback owner be approved. Do not request or expose secret values in chat. Do not rely on the existing Pro backup, enable PITR, export real data, alter the guard, merge, dispatch or deploy.
+
 ## CONTINUE O10 — AFTER — 2026-12-13 HNE — ChatGPT successeur
 
 **NO-GO 100 % LIVE.** Reprise exacte du checkpoint 22:09 HNE, main initial 1bb76f210d983f281696bd00c3d8e641d1f4a162. Notes START-HERE, WORKLOG, AGENTS, HANDOFF, TASK_QUEUE, runbook, checklist et Drive relues; cinq PR ouvertes #63/#67/#69/#70/#71. BEFORE et DURING consignés dans GitHub et Drive. Aucun reset.

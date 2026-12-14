@@ -1,0 +1,85 @@
+# O10 — Free-only recovery decision and release compatibility
+
+**Updated:** 2026-12-13 HNE (America/Toronto)  
+**Status:** NO-GO / read-only reconciliation.  
+**Scope:** Documentation only. No secret access, production backup/export, production restore, SQL write, plan change, merge, workflow dispatch or deployment.
+
+## Executive decision
+
+The current owner instruction is strict: **Supabase Free only; never purchase or rely on a paid plan or add-on.** The live Supabase connector confirms that organization `takatakca` is currently on the `pro` plan and that project ALKAO (`ysghtkallwuoodwqgkjm`) is shared with other products. This is a pre-existing state; no plan or project change was made. A shared Pro organization is not compliant with a strict Free-only requirement.
+
+Do not treat Pro daily backups or PITR as a Free-compatible recovery path. Do not enable paid PITR, downgrade the shared organization, transfer ALKAO, create a replacement project, or export shared data without Matt's explicit scope and cost decision. O10 remains blocked.
+
+## Read-only evidence
+
+- Organization: `takatakca`, plan `pro` (pre-existing, shared).
+- Project: ALKAO, `ACTIVE_HEALTHY`, `ca-central-1`, PostgreSQL `17.11.0.003`.
+- Live migration history: **75** applied through `20261201030000`; repository contains **77**. The pending release migrations are `20261206001000_credit_and_notification_receipts.sql` and `20261206002000_reconcile_credit_reversal.sql`.
+- Edge Functions: **11/11 ACTIVE**; `stripe-webhook` remains v9; `push-delivery` is absent.
+- Last backend deployment attempt: [#48813625919](https://github.com/takatakca/flexsca/actions/runs/48813625919), HTTP 403 at the first Supabase Management API request, before SQL. No later backend deployment run was found. No authorized ALKAO PAT or real <=48-hour recovery proof is verified.
+- Draft PRs #63/#67/#69/#70/#71 remain OPEN/DRAFT/UNMERGED. #70 CI #49201668052 passed 24/24 (including Deno 11/11). #71 synthetic recovery #49203171265 passed 5/5 and Marketplace #49203171168 passed 24/24. #71 ran PostgreSQL 16.16 synthetic clusters, not ALKAO PostgreSQL 17.11. No merge or rebase was attempted.
+- Public website scheduled check [#49198826349](https://github.com/takatakca/flexsca/actions/runs/49198826349) passed its live smoke assertions and release-bundle markers. This does not prove real customer authentication, payment, the backend migrations or an independent purchase.
+- Direct GET attempts from this agent's network were unavailable; no outage is inferred.
+- Main before this documentation update: `25c104394a89eccf2884b9a93e0f55b3430d2e1e`; its Marketplace check #49204370417 completed SUCCESS.
+- Supabase advisors are shared-project-wide, not FLEXS-only: 3 critical SECURITY DEFINER views, 5 anon-callable and 44 authenticated-callable SECURITY DEFINER functions, 40 RLS/no-policy informational findings, 1 public extension finding; performance findings include 67 auth-RLS initplan, 17 multiple-permissive policies, 85 unindexed foreign keys and 84 unused indexes. No blanket fixes were applied.
+
+## The three-way incompatibility
+
+1. **Owner requirement:** Supabase Free only; no paid plan or add-on.
+2. **Current infrastructure:** the shared ALKAO organization is already Pro. This is not a Free environment, and it cannot safely be downgraded or transferred as a unilateral FLEXS-only action.
+3. **Current production guard:** `scripts/backend-readiness.py::check_backup()` accepts only:
+   - a recent physical recovery timestamp when `pitr_enabled is true`, within 48 hours; or
+   - an item in `backups[]` with `status == "COMPLETED"` and `inserted_at` within 48 hours.
+
+   It has no accepted contract for a manual logical dump, a checksum manifest or an isolated-restore attestation. `scripts/deploy-backend.sh` calls this guard before `supabase link` and `supabase db push`. Therefore a Free-tier manual dump cannot currently pass O10. Do not weaken or bypass the guard.
+
+## Supabase backup facts that affect a Free-only design
+
+The current Supabase documentation (updated 12 November 2026) states:
+
+- Pro, Team and Enterprise projects receive daily automatic backups; Free projects are directed to export data with Supabase CLI `db dump` and maintain off-site backups.
+- PITR is an add-on for Pro/Team/Enterprise, so it is not an acceptable Free-only solution.
+- Supabase-managed daily backups do not include custom-role passwords or the bytes of Storage API objects; the database contains Storage metadata, not the stored objects.
+- The default Supabase CLI `db dump` excludes managed `auth`, `storage` and extension-created schemas and contains neither data nor custom roles by default. `--data-only` and `--role-only` are separate exports. A new-project restore can also inherit broader target default privileges than the dump unless these are explicitly controlled.
+
+Official references:
+- https://supabase.com/docs/guides/platform/backups
+- https://supabase.com/docs/reference/cli/supabase-db-dump
+
+Consequently, one `supabase db dump` file is not a complete recovery set for ALKAO. Auth dependencies, Storage metadata and object bytes, roles/ACLs, extensions, cron configuration and Edge Function source/configuration need explicit, authorized treatment. ALKAO is shared, so the permitted project/data scope must be decided before any export. No customer or other-product data may be copied into this public repository, public CI artifacts or Drive notes.
+
+## Synthetic rehearsal boundary
+
+PR #71 demonstrates generic PostgreSQL logical dump/restore mechanics using two isolated PostgreSQL 16.16 clusters and synthetic data. Its checks cover schema/data, roles provisioned separately, ACLs, RLS, foreign keys, triggers, sequences, synthetic attachment digest and rejection cases. It does **not** prove:
+
+- an ALKAO backup or a real recovery point <=48 hours;
+- compatibility with ALKAO PostgreSQL 17.11.0.003;
+- restoration of Supabase-managed Auth or Storage objects;
+- restoration of Edge Function secrets, project configuration, cron jobs or external integrations;
+- acceptance by the production `check_backup()` gate.
+
+Do not present PR #71 as production recovery evidence.
+
+## Zero-cost path required — planning only, not executed
+
+If Matt confirms the strict Free-only requirement, the safe path needs an owner-approved FLEXS isolation and recovery design using **existing private, no-cost infrastructure only**:
+
+1. Define whether FLEXS can be separated from shared ALKAO without copying or changing other products. No project transfer, downgrade, new project or data export without approval.
+2. Identify the existing private runner and storage location. Do not use public GitHub artifacts or Drive notes for real database dumps.
+3. Define the complete recovery set: permitted database schema and data; roles and ACLs; required Auth dependencies; Storage metadata and object bytes; extensions; cron/scheduled jobs; Edge Function source and non-secret configuration inventory. Secret values remain separately managed and must never be placed in artifacts or chat.
+4. Encrypt and authenticate each recovery artifact. A SHA-256 digest alone proves integrity only relative to the digest; it does not authenticate who produced the backup. The manifest should bind project reference, approved scope, PostgreSQL version, UTC backup timestamp, exact migration versions, artifact digests, restore timestamp and verification results to a trusted provenance mechanism.
+5. Restore to an isolated PostgreSQL 17.11-compatible target with outbound email, SMS, payment, webhook, cron and other external side effects disabled. Verify row counts, constraints, RLS, ACLs, sequences, triggers, functions, extensions, Auth dependencies, Storage objects and application-critical checks.
+6. Require a genuine recovery point no older than 48 hours. The synthetic PR test is not a substitute.
+7. Only after the proof design is reviewed should a separate fail-closed change to the production gate be proposed. It must reject stale, incomplete, wrong-project, wrong-scope, unsigned or un-restored artifacts. No guard change is authorized in this task.
+
+## Matt's owner decisions
+
+1. Confirm that Free-only is absolute and decide the FLEXS isolation boundary from shared ALKAO.
+2. Identify/approve an existing private, no-cost runner and storage location; no new paid service.
+3. Approve the exact manual recovery scope and trusted proof method. No production dump or restore until this is explicit.
+4. Only after the recovery path is accepted, privately configure an ALKAO-authorized Management API PAT in GitHub Environment `production` / `SUPABASE_ACCESS_TOKEN` and confirm that `SUPABASE_DB_PASSWORD` is present. Do not paste or read secret values in chat. The previous attempt returned 403 before SQL.
+5. Approve one exact release SHA, the backend/website/Coolify trigger path, the stop condition and the rollback owner. A merge is not release authorization.
+
+## No actions performed
+
+No subscription change, downgrade, transfer, new project, paid PITR, PAT or DB-password access, production backup/export, production restore, SQL mutation, migration, deployment, merge, workflow dispatch, payment, email, SMS, external send, reset, sign-out or action on `inntime.ca`. This is a decision dossier and a NO-GO handoff, not a release approval.

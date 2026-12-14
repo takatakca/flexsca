@@ -1,3 +1,9 @@
+## Successor handoff — O10 Free-only recovery blocker (2026-12-13 HNE)
+
+Read [O10_FREE_ONLY_RECOVERY_DECISION.md](O10_FREE_ONLY_RECOVERY_DECISION.md) before any further O10 work. The prior “configure PAT then run” step is incomplete under the user's strict Free-only requirement: the live `takatakca` organization is pre-existing Pro and ALKAO is shared; the current guard only accepts Management API physical/PITR or completed backup evidence <=48 h, not a manual Free-tier logical dump. No plan change, downgrade, transfer, paid PITR, real backup, production restore or gate bypass is authorized.
+
+Matt must first decide the Free-only FLEXS isolation boundary and approve an existing private no-cost runner/storage plus a complete authenticated, restore-tested recovery method. Only after that may the authorized PAT be configured privately and one release SHA/trigger/rollback owner be approved. Never ask for or paste secret values in chat. Current baseline: 75/77 migrations, 11 functions ACTIVE, webhook v9; last backend attempt #48813625919 HTTP 403 before SQL. #70 and #71 remain draft; synthetic #71 is PostgreSQL 16.16 only.
+
 ## FLEXS — FINAL AFTER CHECKPOINT — 2026-12-13 21:20 HNE — ChatGPT
 
 **Conclusion: NO-GO 100% LIVE.** Reprise and implementation completed to the safe, non-production boundary. No reset.
