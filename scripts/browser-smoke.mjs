@@ -677,6 +677,13 @@ try {
   // Public pages had keyboard/visual smoke coverage but were not included in the axe-core scan.
   // Scan representative public route templates at phone and desktop widths; this is not a substitute
   // for real TalkBack/VoiceOver, text-scaling, zoom, reduced-motion, or manual keyboard acceptance.
+  // This sweep must be genuinely signed out: preserve the synthetic authenticated fixture used above,
+  // remove it for every public route, then restore it only after public coverage is complete.
+  const publicAuthStorageKey = 'sb-ysghtkallwuoodwqgkjm-auth-token';
+  const signedInFixture = await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey);
+  assert.ok(signedInFixture, 'Signed-in fixture must exist before public signed-out scan');
+  await page.evaluate(key => localStorage.removeItem(key), publicAuthStorageKey);
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, 'Public scan must start signed out');
   const publicAccessibility = new Set();
   const publicRoutes = [
     '/', '/pro', '/services', '/services/house-cleaning', '/post-job/house-cleaning',
@@ -690,6 +697,8 @@ try {
       await page.goto('http://127.0.0.1:4173' + route);
       await page.waitForLoadState('networkidle').catch(() => {});
       await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, `${route} public scan unexpectedly restored an auth session`);
+      assert.equal(new URL(page.url()).pathname, route, `${route} public scan redirected unexpectedly`);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at ${width}px`);
       assert.ok((await page.locator('body').innerText()).trim().length > 40, `${route} is almost empty at ${width}px`);
@@ -707,6 +716,8 @@ try {
     await page.goto('http://127.0.0.1:4173' + route);
     await page.waitForLoadState('networkidle').catch(() => {});
     await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, `${route} French public scan unexpectedly restored an auth session`);
+    assert.equal(new URL(page.url()).pathname, route, `${route} French public scan redirected unexpectedly`);
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr-CA', `${route} is not in French`);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at 390px in French`);
@@ -717,8 +728,11 @@ try {
     }
   }
   await page.evaluate(() => localStorage.removeItem('flexs.lang'));
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, 'Public scan must finish signed out');
+  await page.evaluate(({key,value}) => localStorage.setItem(key,value), {key:publicAuthStorageKey,value:signedInFixture});
+  assert.ok(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), 'Signed-in fixture must be restored after public scan');
   assert.deepEqual([...publicAccessibility], [], 'Accessibility failures on public screens');
-  console.log(`PASS ${publicRoutes.length} public route templates fit a phone and desktop and pass serious/critical WCAG A/AA axe checks; six French phone routes pass`);
+  console.log(`PASS ${publicRoutes.length} signed-out public route templates fit a phone and desktop and pass serious/critical WCAG A/AA axe checks; six French phone routes pass`);
   await page.setViewportSize({width:390,height:844});
   await page.goto('http://127.0.0.1:4173/app/settings');
   await page.getByRole('button').filter({hasText:'Account details'}).click();
