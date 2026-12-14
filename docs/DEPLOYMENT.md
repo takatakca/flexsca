@@ -2,7 +2,17 @@
 
 ---
 
-## Current public serving state — 2026-12-13 16:36 HNE (latest direct evidence)
+## Mobile and website deployment verification — 2026-12-14 00:45 HNE
+
+- Current main HEAD at this audit: `86e578d52b2ddf133498ce594874c69bb61c1fe0`; exact-head Marketplace run [#49221167946](https://github.com/takatakca/flexsca/actions/runs/49221167946) completed SUCCESS 24/24. This commit is documentation-only, not a new application release.
+- Latest recorded website upload: [Deploy FLEXS website #48669479079](https://github.com/takatakca/flexsca/actions/runs/48669479079), 2026-12-10, SUCCESS. The FTPS upload step and basic public HTTP 200 checks passed; artifact [#16466527588](https://github.com/takatakca/flexsca/actions/runs/48669479079) was produced.
+- Latest recorded public browser verification: [Live site check #49198826349](https://github.com/takatakca/flexsca/actions/runs/49198826349), 2026-12-14 02:30 UTC, SUCCESS 10/10. Its log confirms `assets/index-BUJIau9F.js` and the three #65 release markers. It does **not** expose the exact served source SHA or prove which origin/image served it.
+- GitHub compare from the FTPS run SHA `0d0bc3c898b1301e0fcc3029f5ca84dd56976a48` to the last live-smoke SHA `d6e9c34790ff166194b8ff23c15ed8579f1cdee3` is 91 commits / 13 changed paths, all documentation-only. No application source change is identified in that range. The live smoke remains historical evidence, not a fresh HTTP check at this audit time.
+- The latest observer-side direct GET attempts recorded at 00:38 HNE failed DNS resolution (curl exit 6 / HTTP 000); no HTTP response or server status was obtained. This is not evidence of a public outage.
+- O13 remains **OWNER BLOCKED**: Coolify vs FTPS/MochaHost authority, actual origin, running revision/image digest, unique deployment trigger and rollback authority are not independently established. Keep DNS, hosting, credentials and both deployment paths unchanged until Matt selects the authoritative path.
+- Website deployment workflow excludes Markdown/docs, Supabase, Android and iOS paths; the Android build workflow is manual-only; no iOS workflow exists. No mobile store submission or deployment was performed in this pass.
+
+## Last direct HTTP evidence — 2026-12-13 16:36 HNE (historical, not current status)
 The latest direct public check recorded in the Google Drive coordination note confirms GET/HEAD HTTP 200 for `/`, `/healthz`, `/services/plumbing`, `/robots.txt`, `/sitemap.xml` and all five child sitemaps. Homepage and plumbing responses carried HSTS, CSP, nosniff, frame-deny, referrer and permissions headers; `/healthz` is intentionally minimal. Canonical sitemap is `/sitemap.xml`; `/sitemap_index.xml` returns the app's 404 page with HTTP 200 (soft-404). The plumbing page had a canonical URL but no robots meta/X-Robots tag. The scheduled public release check #49059091122 also passed all 10 steps and all three #65 release markers.
 **O13 is no longer an active serving mismatch:** remaining owner decision is governance—confirm Coolify as the sole authoritative path or retain/retire the duplicate FTPS path. Do not alter DNS, host routes, credentials or deployment paths without Matt's decision. In the current ChatGPT session a newer direct fetch could not be made (web fetch internal error and local runtime DNS failure); do not treat those tool failures as evidence of a site outage or claim a fresh HTTP result after 16:36 HNE.
 
