@@ -674,6 +674,49 @@ try {
   await page.evaluate(()=>localStorage.removeItem('flexs.lang'));
   await page.setViewportSize({width:390,height:844});
   console.log(`PASS signed-in screens fit a phone and a desktop window in French (${untranslated.size} texts left as written)`);
+  // Public pages had keyboard/visual smoke coverage but were not included in the axe-core scan.
+  // Scan representative public route templates at phone and desktop widths; this is not a substitute
+  // for real TalkBack/VoiceOver, text-scaling, zoom, reduced-motion, or manual keyboard acceptance.
+  const publicAccessibility = new Set();
+  const publicRoutes = [
+    '/', '/pro', '/services', '/services/house-cleaning', '/post-job/house-cleaning',
+    '/directory', '/about', '/press', '/affiliates', '/cookies', '/terms', '/privacy',
+    '/support', '/guides', '/guides/hire-a-plumber', '/help', '/help/contact-support',
+    '/auth/login', '/auth/forgot-password', '/open-in-app',
+  ];
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height: width > 500 ? 900 : 844});
+    for (const route of publicRoutes) {
+      await page.goto('http://127.0.0.1:4173' + route);
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(300);
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at ${width}px`);
+      assert.ok((await page.locator('body').innerText()).trim().length > 40, `${route} is almost empty at ${width}px`);
+      if (process.env.SWEEP_DIR) await page.screenshot({path:`${process.env.SWEEP_DIR}/public-${width}${route.replace(/\\//g,'_')}.png`,fullPage:true});
+      await page.evaluate(axeSource);
+      for (const failure of await page.evaluate(async () => (await window.axe.run(document, {runOnly:['wcag2a','wcag2aa']})).violations.filter(v => v.impact === 'critical' || v.impact === 'serious').map(v => `${v.id}: ${v.nodes[0].html.slice(0,140)}`))) {
+        publicAccessibility.add(`${route} @${width} ${failure}`);
+      }
+    }
+  }
+  // French public smoke is intentionally phone-first; screen-reader and native-device checks remain owner/device work.
+  await page.evaluate(() => localStorage.setItem('flexs.lang','fr'));
+  for (const route of ['/', '/services/house-cleaning', '/post-job/house-cleaning', '/help/contact-support', '/auth/login', '/privacy']) {
+    await page.setViewportSize({width:390,height:844});
+    await page.goto('http://127.0.0.1:4173' + route);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr-CA', `${route} is not in French`);
+    await page.evaluate(axeSource);
+    for (const failure of await page.evaluate(async () => (await window.axe.run(document, {runOnly:['wcag2a','wcag2aa']})).violations.filter(v => v.impact === 'critical' || v.impact === 'serious').map(v => `${v.id}: ${v.nodes[0].html.slice(0,140)}`))) {
+      publicAccessibility.add(`${route} @390 fr-CA ${failure}`);
+    }
+  }
+  await page.evaluate(() => localStorage.removeItem('flexs.lang'));
+  assert.deepEqual([...publicAccessibility], [], 'Accessibility failures on public screens');
+  console.log(`PASS ${publicRoutes.length} public route templates fit a phone and desktop and pass serious/critical WCAG A/AA axe checks; six French phone routes pass`);
+  await page.setViewportSize({width:390,height:844});
   await page.goto('http://127.0.0.1:4173/app/settings');
   await page.getByRole('button').filter({hasText:'Account details'}).click();
   await page.waitForURL('**/app/settings/account');
