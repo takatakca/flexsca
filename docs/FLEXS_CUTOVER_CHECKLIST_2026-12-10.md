@@ -66,6 +66,16 @@ Chaque étape a un test d'arrêt. En cas d'échec : stop, retour arrière (secti
 - Autres projets (pas commencés) : isexy.ca et rentauto.ca (« TAKATAK User Official Dashboard V1 »), ahmverdun.ca (« TAKATAK STAGING »), promohavana.ca (projet `rdyjpaisqnguqvcpgskj`, invisible pour moi), takatak.ca (reste sur Supabase cloud, seulement la base).
 - Mettre à jour `00-FLEXS-START-HERE.md`, `WORKLOG.md`, `docs/DEPLOYMENT.md` (origine unique) et la note Drive.
 
+## Mise à jour du 2026-12-15 23 h 40 EST (4e passe, lecture seule, signée Claude)
+
+**Rien n'a été exécuté. Aucune décision écrite de Matt trouvée** (GitHub `main` 37d1cce, Drive). État vérifié en direct à 23 h 24 EST et décisions à prendre : voir `docs/COOLIFY_DECISIONS_POUR_MATT_2026-12-16.md`. Ajouts aux prérequis et à l'ordre d'exécution :
+
+- **Ordre des migrations :** appliquer `20261206001000` et `20261206002000` sur l'instance avant d'installer le `stripe-webhook` de `main` (il appelle `reconcile_credit_reversal`, absente en production).
+- **Source de retour arrière :** le projet cloud n'est jamais écrit pendant la bascule ; il reste la source de retour arrière jusqu'à un OK de suppression écrit. Rappel : le retour arrière n'est pas sans perte dès que l'instance reçoit des écritures (voir « Retour arrière proposé »).
+- **Auth :** l'instance a sa propre Auth (frontière distincte du cloud, où la billetterie partage la sienne). `delete-account` supprime par l'Auth admin : ne l'installer que sur l'instance, jamais avec les clés du cloud.
+- **PG 15.8 contre 17.x :** dump avec un client PG 17 ; retirer `\restrict`, `\unrestrict`, `transaction_timeout` et `MAINTAIN` dans les GRANT ; `pg_trgm` dans le schéma `extensions` ; recopier toute la base (la copie existante est périmée).
+- **D1 mise à jour :** (b) devient la seule voie sans jeton cloud si « Free only » reste absolu et que O10 ne peut pas être satisfait ; ma recommandation (a) reste valable si O10 peut l'être. Comparaison complète dans la fiche de décision. La décision revient à Matt.
+
 ## Mise à jour du 2026-12-11 01:05 EST (3e passe, lecture seule, signée Claude)
 
 **Rien n'a été exécuté. Aucune décision écrite de Matt n'a été trouvée dans GitHub (main d6527fb) ni dans le Drive (aucune note nouvelle depuis le 10 décembre 11 h 31 EST).** Aucun courriel envoyé, par ordre de Matt.
