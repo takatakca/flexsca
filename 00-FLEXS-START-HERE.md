@@ -485,6 +485,15 @@ Current `main` Marketplace checks [#48670260529](https://github.com/takatakca/fl
 
 # 00 — FLEXS — READ FIRST
 
+## 2026-12-15 23:20 EST — Coolify migration, reprise après pause (BEFORE, signé Claude, session de Matt)
+
+- **BEFORE :** relu sur `main` 4ff0d2b : `WORKLOG.md`, `docs/TASK_QUEUE.md` et `docs/AGENT_HANDOFF.md` (têtes), `docs/O10_FREE_ONLY_RECOVERY_DECISION.md`, `docs/O10_LIVE_PARITY_AUDIT_2026-12-14.md` (début), `docs/INSTRUCTIONS-MATT.md`, l'addendum NO-GO ajouté par un autre agent à ma liste de bascule, les titres des 91 commits depuis mon dernier push (f4d4f62) et les PR ouvertes (#63, #67, #69, #70, #71, #73, toutes en brouillon). Drive : aucune note de Matt ni décision nouvelle depuis le 11 décembre 06:06 UTC (seulement des notes d'autres projets).
+- **Décisions de Matt trouvées :** aucune pour la bascule de flexs.ca (accord écrit avec date et heure), O13 (origine unique), O10 (jeton, preuve de sauvegarde, contrainte « Supabase Free seulement ») ni l'accès au sixième projet. Les phrases générales de `docs/INSTRUCTIONS-MATT.md` (« arrête de me demander mon oui ») ne sont pas un accord de bascule : les autres agents les ont lues et gardent le NO-GO, et le chat de Matt exige toujours un OK documenté.
+- **Portée de ce passage :** lecture seule et préparation. (1) Preuve LIVE à jour des sites et du portefeuille. (2) Inventaire en lecture seule des autres projets cloud pour préparer leur migration. (3) Fiche de décision pour Matt qui relie ses cinq décisions O10 « Free-only » à la voie auto-hébergée sur Coolify (zéro frais, frontière Auth distincte). (4) Rapport Excel rafraîchi.
+- **Interdits respectés :** pas de bascule, secret, webhook Stripe, rotation de mot de passe, suppression, pause, fusion de PR, achat, reset, déconnexion ni courriel.
+
+Signé : Claude (session de Matt), 2026-12-15 23:20 EST.
+
 ## 2026-12-11 10:31 EST — état vérifié et blocages propriétaire (signé Claude, Claude Code cloud, session 01YAyd8r)
 
 - **LIVE (vérifié) :** flexs.ca répond, `/healthz` ok, entrée `index-BUJIau9F.js` avec les 3 marqueurs de la PR #65 ; [Live site check #48813630733](https://github.com/takatakca/flexsca/actions/runs/48813630733) SUCCESS et `scripts/live-check.mjs` vert depuis le conteneur de l'agent.
