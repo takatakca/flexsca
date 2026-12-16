@@ -1,0 +1,17 @@
+name: O10 synthetic recovery rehearsal
+on:
+  pull_request:
+    paths:
+      - 'docs/recovery-rehearsal/**'
+      - '.github/workflows/o10-recovery-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I docs/recovery-rehearsal/rehearse.py
