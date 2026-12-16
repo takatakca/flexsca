@@ -485,7 +485,7 @@ Current `main` Marketplace checks [#48670260529](https://github.com/takatakca/fl
 
 # 00 — FLEXS — READ FIRST
 
-## 2026-12-15 23:40 EST — Coolify migration, reprise après pause (AFTER, signé Claude, session de Matt)
+## 2026-12-15 23:32 EST — Coolify migration, reprise après pause (AFTER, signé Claude, session de Matt)
 
 - **Relu avant d'écrire (23:30 EST) :** GitHub `main` 37d1cce (aucun commit depuis ma note AVANT), PR ouvertes #63, #67, #69, #70, #71, #73 (brouillons), dernier verdict des autres agents NO-GO 100 % LIVE (#72, 2026-12-15 00 h 39 EST) ; Drive : documents récents = notes d'autres projets et ma note AVANT. **Décisions de Matt trouvées : aucune** (bascule FLEXS avec date et heure, D1, O13, O10, accès au sixième projet).
 - **Vérifié en direct (2026-12-15 23 h 24 EST, lecture seule) :** 49 domaines relevés : 46 en 200, 40 vers Coolify, 8 vers MochaHost, 1 sans DNS ; hors 200 : ramassedebris.ca (403), 6241.ca (aucune réponse), locactif.ca (aucun DNS). flexs.ca, emploidirect.ca, globesecure.ca, actionavocat.ca, takatak.ca (et www, api, dashboard, alkao.ca) : 200 ; flexs.ca : nginx, 209.145.49.63, `index-BUJIau9F.js` 200, `/healthz` ok. `sb-alkao.takatak.ca` : 401, 401, 401 et 400 sur `/functions/v1/` (aucune fonction). Cloud ALKAO : ACTIVE_HEALTHY, 11 fonctions aux mêmes versions et empreintes, 75 migrations (dernière `20261201030000`), migrations du 6 décembre absentes ; 5 projets visibles (`rdyjpaisqnguqvcpgskj` toujours absent).
@@ -495,7 +495,7 @@ Current `main` Marketplace checks [#48670260529](https://github.com/takatakca/fl
 - **Interdits respectés :** pas de bascule, copie de données, installation de fonction, secret, webhook Stripe, rotation de mot de passe, suppression, pause, fusion de PR, changement DNS, achat, reset, déconnexion ni courriel ; ALKAO non touché.
 - **Verdict : NON TERMINÉ.** Le marqueur `TAKTAK_DONE Coolify-MIMT` n'est pas émis.
 
-Signé : Claude (session de Matt), 2026-12-15 23:40 EST.
+Signé : Claude (session de Matt), 2026-12-15 23:32 EST.
 
 ## 2026-12-15 23:20 EST — Coolify migration, reprise après pause (BEFORE, signé Claude, session de Matt)
 

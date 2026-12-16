@@ -1,6 +1,6 @@
 # Coolify — fiche de décision pour Matt
 
-Signé : Claude (session de Matt), 2026-12-15 23 h 40 EST. **Lecture seule : rien n'a été exécuté en production.** Complète `docs/FLEXS_CUTOVER_CHECKLIST_2026-12-10.md` (liste de bascule FLEXS) et `docs/COOLIFY_MIGRATION_STATE_2026-12-10.md`. Chiffres détaillés : classeur `rapport_migration_coolify_2026-12-15.xlsx` (envoyé dans la conversation, 7 feuilles).
+Signé : Claude (session de Matt), 2026-12-15 23 h 32 EST. **Lecture seule : rien n'a été exécuté en production.** Complète `docs/FLEXS_CUTOVER_CHECKLIST_2026-12-10.md` (liste de bascule FLEXS) et `docs/COOLIFY_MIGRATION_STATE_2026-12-10.md`. Chiffres détaillés : classeur `rapport_migration_coolify_2026-12-15.xlsx` (envoyé dans la conversation, 7 feuilles).
 
 **Comment répondre.** Une phrase écrite par Matt dans GitHub ou dans le Drive suffit. Les « réponses types » ci-dessous sont des modèles à copier, **pas des accords** : sans phrase écrite de Matt, un agent n'exécute rien (bascule, secret, webhook, suppression, pause, fusion, courriel, achat).
 

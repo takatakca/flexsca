@@ -66,7 +66,7 @@ Chaque étape a un test d'arrêt. En cas d'échec : stop, retour arrière (secti
 - Autres projets (pas commencés) : isexy.ca et rentauto.ca (« TAKATAK User Official Dashboard V1 »), ahmverdun.ca (« TAKATAK STAGING »), promohavana.ca (projet `rdyjpaisqnguqvcpgskj`, invisible pour moi), takatak.ca (reste sur Supabase cloud, seulement la base).
 - Mettre à jour `00-FLEXS-START-HERE.md`, `WORKLOG.md`, `docs/DEPLOYMENT.md` (origine unique) et la note Drive.
 
-## Mise à jour du 2026-12-15 23 h 40 EST (4e passe, lecture seule, signée Claude)
+## Mise à jour du 2026-12-15 23 h 32 EST (4e passe, lecture seule, signée Claude)
 
 **Rien n'a été exécuté. Aucune décision écrite de Matt trouvée** (GitHub `main` 37d1cce, Drive). État vérifié en direct à 23 h 24 EST et décisions à prendre : voir `docs/COOLIFY_DECISIONS_POUR_MATT_2026-12-16.md`. Ajouts aux prérequis et à l'ordre d'exécution :
 
