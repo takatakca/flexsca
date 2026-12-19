@@ -76,6 +76,10 @@ export default function UnlockPaywall({
         </div>
       </div>
 
+      <p className="max-w-sm text-xs text-muted-foreground">
+        Contact access uses credits. A customer request does not guarantee a job.
+      </p>
+
       <Button
         size="lg"
         className="w-full max-w-xs rounded-xl h-12 text-base font-semibold"
