@@ -1,3 +1,13 @@
+## Fresh continuation — 2026-12-14 09:12 HNE
+
+- Main b1ba189298a9500c6809c30c51cc88046bfc0d9b exact-head Marketplace #49304805323 COMPLETED/SUCCESS. CI is not deployment.
+- Public Live site check #49198826349 attempt 3 / job 151668347157 SUCCESS; 20 public routes and three release markers. No exact origin/image digest or real transaction proof.
+- ALKAO ACTIVE_HEALTHY PG17.11.0.003, 75/77 migrations; missing 20261206001000 and 20261206002000; 11 functions ACTIVE; stripe-webhook v9; push-delivery absent. Deployed webhook source/schema drift confirmed: reverse_credit_purchase exists; reconcile_credit_reversal is absent; main handler expects the latter.
+- O10: Free-only isolation conflicts with shared Pro ALKAO; complete authenticated no-cost <=48h PG17.11 restore proof and exact release approval absent. Last backend attempt #48813625919 HTTP 403 before SQL; do not retry. O13: owner must select Coolify vs FTPS/MochaHost origin and rollback authority.
+- PR #67/#73 remain OPEN/DRAFT/UNMERGED/non-mergeable; #73 has no exact-head CI. Do not duplicate mobile/O7 work.
+- **Next exact action:** Matt approves Free-only FLEXS isolation, existing private zero-cost runner/storage and a complete authenticated PG17.11-compatible restore tested within 48 hours. Only afterward configure authorized PAT privately and approve one exact release SHA/trigger/window/stop/rollback. Then resolve O13. O2/O5/O6/O7/O8/O11/O12/#63/cutover remain.
+- No merge/deploy/SQL/migration/secret/DNS change, purchase, email, external send, reset/logout or account change. FLEXS is NOT 100% LIVE.
+
 ## Fresh continuation — 2026-12-14 00:47 HNE
 
 - Exact main CI #49218546713 SUCCESS 24/24 on `8501a2277ac0402c61c6b603da6ff29097423b4a`; documentation-only claim commit `86e578d52b2ddf133498ce594874c69bb61c1fe0` also passed #49221167946 24/24.
