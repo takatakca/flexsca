@@ -15,7 +15,7 @@ GRANT UPDATE(push_new_leads,push_messages,push_reminders)
 CREATE OR REPLACE FUNCTION public.set_push_notification_preferences(
   p_kind text, p_enabled boolean
 ) RETURNS void
-LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $
+LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $$
 DECLARE v_user uuid := auth.uid();
 BEGIN
   IF v_user IS NULL OR p_enabled IS NULL OR p_kind IS NULL OR
@@ -38,7 +38,7 @@ BEGIN
       ON CONFLICT(user_id) DO UPDATE SET push_reminders=EXCLUDED.push_reminders;
   END CASE;
 END;
-$;
+$$;
 REVOKE ALL ON FUNCTION public.set_push_notification_preferences(text,boolean) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.set_push_notification_preferences(text,boolean) TO authenticated;
 
