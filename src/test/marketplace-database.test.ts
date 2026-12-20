@@ -974,6 +974,31 @@ describe("consented Web Push delivery", () => {
     await expect(db.query("UPDATE public.push_settings SET function_url='https://invalid.example/functions/v1/push-delivery'")).rejects.toThrow();
   });
 
+  it("keeps a withdrawn push preference off when a stale tab saves another event", async () => {
+    await asRole("authenticated", other);
+    const save = (kind: string, enabled: boolean | null) => db.query(
+      "SELECT public.set_push_notification_preferences($1,$2)", [kind, enabled],
+    );
+    await save("new_leads", true);
+    await save("new_leads", false);
+    // The stale tab saves only its messages change. It cannot send the old lead preference.
+    await save("messages", true);
+    await save("reminders", true);
+    await expect(save("unsupported", true)).rejects.toThrow("Invalid push preference");
+    await expect(save("messages", null)).rejects.toThrow("Invalid push preference");
+
+    const { rows } = await db.query(
+      "SELECT push_new_leads,push_messages,push_reminders FROM public.notification_preferences WHERE user_id=$1",
+      [other],
+    );
+    expect(rows).toEqual([{ push_new_leads: false, push_messages: true, push_reminders: true }]);
+
+    await asRole("authenticated", buyer);
+    expect(await scalar("SELECT push_new_leads FROM public.notification_preferences WHERE user_id='" + buyer + "'")).toBe(true);
+    await asRole("anon");
+    await expect(save("new_leads", true)).rejects.toThrow();
+  });
+
   it("keeps browser subscriptions private and account-owned", async () => {
     await asRole("authenticated", other);
     expect(Number(await scalar("SELECT count(*) FROM public.push_subscriptions"))).toBe(0);

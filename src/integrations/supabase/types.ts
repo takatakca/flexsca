@@ -1548,7 +1548,7 @@ export type Database = {
       set_support_ticket_status: { Args: { p_ticket_id:string; p_status:string }; Returns:undefined }
 
       set_notification_preferences: { Args: { p_messages: boolean; p_reminders: boolean }; Returns: undefined }
-      set_push_notification_preferences: { Args: { p_new_leads: boolean; p_messages: boolean; p_reminders: boolean }; Returns: undefined }
+      set_push_notification_preferences: { Args: { p_enabled: boolean; p_kind: string }; Returns: undefined }
       register_push_subscription: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string }; Returns: string }
       revoke_push_subscription: { Args: { p_endpoint: string }; Returns: boolean }
       provider_sales_summary: { Args: { p_since?: string | null }; Returns: Json }

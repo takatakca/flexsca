@@ -115,14 +115,13 @@ export default function WebPushPreferences({ userId }: { userId: string }) {
 
   const savePreference = async (key: keyof Preferences, value: boolean) => {
     if (!hasSubscriptions || busy) return;
-    const next = { ...preferences, [key]: value };
     setBusy(true);
     try {
       const { error } = await supabase.rpc("set_push_notification_preferences", {
-        p_new_leads: next.new_leads, p_messages: next.messages, p_reminders: next.reminders,
+        p_kind: key, p_enabled: value,
       });
       if (error) throw error;
-      setPreferences(next);
+      setPreferences(current => ({ ...current, [key]: value }));
       toast.success(french ? "Préférences Web Push enregistrées." : "Web Push preferences saved.");
     } catch {
       toast.error(french ? "Impossible d'enregistrer les préférences." : "Unable to save Web Push preferences.");

@@ -13,23 +13,34 @@ GRANT UPDATE(push_new_leads,push_messages,push_reminders)
   ON public.notification_preferences TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.set_push_notification_preferences(
-  p_new_leads boolean, p_messages boolean, p_reminders boolean
+  p_kind text, p_enabled boolean
 ) RETURNS void
-LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $
+DECLARE v_user uuid := auth.uid();
 BEGIN
-  IF auth.uid() IS NULL OR p_new_leads IS NULL OR p_messages IS NULL OR p_reminders IS NULL THEN
-    RAISE EXCEPTION 'Invalid push preferences';
+  IF v_user IS NULL OR p_enabled IS NULL OR p_kind IS NULL OR
+    p_kind NOT IN ('new_leads','messages','reminders') THEN
+    RAISE EXCEPTION 'Invalid push preference';
   END IF;
-  INSERT INTO public.notification_preferences(user_id,push_new_leads,push_messages,push_reminders)
-  VALUES(auth.uid(),p_new_leads,p_messages,p_reminders)
-  ON CONFLICT(user_id) DO UPDATE SET
-    push_new_leads=EXCLUDED.push_new_leads,
-    push_messages=EXCLUDED.push_messages,
-    push_reminders=EXCLUDED.push_reminders;
+
+  CASE p_kind
+    WHEN 'new_leads' THEN
+      INSERT INTO public.notification_preferences(user_id,push_new_leads)
+      VALUES(v_user,p_enabled)
+      ON CONFLICT(user_id) DO UPDATE SET push_new_leads=EXCLUDED.push_new_leads;
+    WHEN 'messages' THEN
+      INSERT INTO public.notification_preferences(user_id,push_messages)
+      VALUES(v_user,p_enabled)
+      ON CONFLICT(user_id) DO UPDATE SET push_messages=EXCLUDED.push_messages;
+    WHEN 'reminders' THEN
+      INSERT INTO public.notification_preferences(user_id,push_reminders)
+      VALUES(v_user,p_enabled)
+      ON CONFLICT(user_id) DO UPDATE SET push_reminders=EXCLUDED.push_reminders;
+  END CASE;
 END;
-$$;
-REVOKE ALL ON FUNCTION public.set_push_notification_preferences(boolean,boolean,boolean) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.set_push_notification_preferences(boolean,boolean,boolean) TO authenticated;
+$;
+REVOKE ALL ON FUNCTION public.set_push_notification_preferences(text,boolean) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.set_push_notification_preferences(text,boolean) TO authenticated;
 
 CREATE TABLE public.push_subscriptions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
