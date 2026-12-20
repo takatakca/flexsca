@@ -1,13 +1,77 @@
+## Fresh continuation — 2026-12-14 09:12 HNE
+
+- Main b1ba189298a9500c6809c30c51cc88046bfc0d9b exact-head Marketplace #49304805323 COMPLETED/SUCCESS. CI is not deployment.
+- Public Live site check #49198826349 attempt 3 / job 151668347157 SUCCESS; 20 public routes and three release markers. No exact origin/image digest or real transaction proof.
+- ALKAO ACTIVE_HEALTHY PG17.11.0.003, 75/77 migrations; missing 20261206001000 and 20261206002000; 11 functions ACTIVE; stripe-webhook v9; push-delivery absent. Deployed webhook source/schema drift confirmed: reverse_credit_purchase exists; reconcile_credit_reversal is absent; main handler expects the latter.
+- O10: Free-only isolation conflicts with shared Pro ALKAO; complete authenticated no-cost <=48h PG17.11 restore proof and exact release approval absent. Last backend attempt #48813625919 HTTP 403 before SQL; do not retry. O13: owner must select Coolify vs FTPS/MochaHost origin and rollback authority.
+- PR #67/#73 remain OPEN/DRAFT/UNMERGED/non-mergeable; #73 has no exact-head CI. Do not duplicate mobile/O7 work.
+- **Next exact action:** Matt approves Free-only FLEXS isolation, existing private zero-cost runner/storage and a complete authenticated PG17.11-compatible restore tested within 48 hours. Only afterward configure authorized PAT privately and approve one exact release SHA/trigger/window/stop/rollback. Then resolve O13. O2/O5/O6/O7/O8/O11/O12/#63/cutover remain.
+- No merge/deploy/SQL/migration/secret/DNS change, purchase, email, external send, reset/logout or account change. FLEXS is NOT 100% LIVE.
+
+## Fresh continuation — 2026-12-14 00:47 HNE
+
+- Exact main CI #49218546713 SUCCESS 24/24 on `8501a2277ac0402c61c6b603da6ff29097423b4a`; documentation-only claim commit `86e578d52b2ddf133498ce594874c69bb61c1fe0` also passed #49221167946 24/24.
+- Last public Live site check #49198826349 SUCCESS 10/10; bundle `index-BUJIau9F.js` and three release markers confirmed in job log. No newer live-check run; direct GET currently inaccessible at observer layer.
+- PR #63/#67/#69/#70/#71 remain OPEN/DRAFT/UNMERGED. #70 CI #49212805488 SUCCESS 24/24. #71 CI #49218861408 SUCCESS 24/24; synthetic rehearsal #49218861460 SUCCESS on PG16.16 only, not production recovery.
+- O10: strict Free-only conflicts with shared Pro ALKAO; latest metadata 75/77 migrations (missing 20261206001000 and 20261206002000), 11 ACTIVE functions, webhook v9, push-delivery absent; backend #48813625919 HTTP 403 before SQL; no real authenticated <=48h PG17.11 restore proof.
+- O13: serving/deployment authority Coolify vs FTPS/MochaHost, origin, trigger/hook, digest and rollback remain owner decisions.
+- **Next:** Matt's O10 isolation/recovery and O13 hosting decisions, then private authorized credentials and separate exact SHA/trigger/stop/rollback approval. O2/O5/O6/O7/O8/O11/O12/#63/cutover remain. Do not repeat synthetic work, duplicate PRs, merge, dispatch or deploy before gates.
+
+## Fresh continuation — 2026-12-13 23:58 HNE
+
+- Main HEAD `3dff7cf5f871a39102e918b793d481a7d3a5bd6d`; exact-head Marketplace #49214140543 SUCCESS 24/24. CI success is not deployment.
+- PR #70 head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; exact-head CI #49212805488 SUCCESS 24/24; still OPEN/DRAFT/UNMERGED. #63/#67/#69/#71 remain drafts; no duplicate PR.
+- Since live-smoke SHA `d6e9c34790ff166194b8ff23c15ed8579f1cdee3`, 39 commits/13 changed paths are documentation-only. Fresh public fetch returned flexs.ca + www, /healthz `ok`, Plumbing, forgot-password, robots and sitemap index (5 children); no HTTP status or served SHA was exposed. Historical Live site check #49198826349 remains 10/10.
+- Supabase: organization takatakca Pro with five projects; ALKAO ACTIVE_HEALTHY PG17.11.0.003. Exact inventory 77 local unique / 75 remote unique; only pending versions are 20261206001000 and 20261206002000. 11/11 Edge Functions ACTIVE, verify_jwt=false; stripe-webhook v9; push-delivery absent.
+- Last/only backend deployment run in latest 100 runs: #48813625919, HTTP 403 before SQL. No authenticated complete restore proof <=48h; no backup/restore action.
+- **NO-GO 100% LIVE.** O10 owner decision: Free-only isolation from shared Pro organization, existing private no-cost runner/storage, complete authenticated restore verified <=48h on PG17.11-compatible target; only afterward private authorized PAT and exact SHA/trigger/rollback approval. O13 hosting authority remains unresolved. Other owner gates: O2/O5/O6/O7/O8/O11/O12/#63/cutover.
+- No code/PR/merge/deploy/SQL/migration/secret/workflow/DNS change, email, purchase/payment, reset or external send. Existing competitor review reused; no duplicate research.
+
+## Fresh continuation — 2026-12-13 23:40 HNE
+
+- Main HEAD `ed2c1a0b29e5f463835d21a4866368a69ff5fc5d`; exact-head Marketplace #49213106462 SUCCESS 24/24.
+- PR #70 head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; exact-head CI #49212805488 SUCCESS 24/24; OPEN/DRAFT/UNMERGED. Candidate includes exact 77-file migration gate, baseline, exact two pending O10 migrations, 77/77 post-deploy parity, malformed backup timestamp rejection and exact 11-function inventory. Do not merge before separate owner approval.
+- Public check #49198826349 SUCCESS 10/10; live bundle `index-BUJIau9F.js`, three release markers PASS, plumbing and forgot-password journeys pass, 20 Laval plumbing businesses returned. This is frontend smoke evidence, not complete business acceptance.
+- Fresh Supabase read: ALKAO ACTIVE_HEALTHY PG17.11, 75/77 migrations, 11/11 ACTIVE with verify_jwt=false, webhook v9, push-delivery absent; organization Pro/shared. Free-only isolation and authenticated restore proof <=48h remain absent.
+- Québec competitor comparison: SoumissionRenovation, RénoAssistance and HomeStars. FLEXS review migration proves confirmed-email customer ownership plus accepted quote, one review per request and no provider self-review; it does not prove completed work. O6 review needed for precise FR/EN labels.
+- SEO false positive corrected: referenced `/sitemap.xml` works; unreferenced aliases 404; no robots meta means default index/follow. No code fix.
+- Owner blockers unchanged: O10 isolation/recovery/PAT/release; O13 hosting authority; O2/O5/O6/O7/O8/O11/O12/#63/cutover.
+
+---
+
+## Fresh continuation — 2026-12-13 23:23 HNE
+
+- Current main `f3c167f2f822b4c6cbfc4556624981d94cf558a2`: Marketplace #49211955200 SUCCESS 24/24. This is a green CI check on exact current main, not production deployment.
+- PR #69 exact head CI #49196302116 SUCCESS 24/24; point-of-action disclosure is ready but remains OPEN/DRAFT/UNMERGED.
+- O10 exact-release preflight: PR #70 draft head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c` now implements exact 77 canonical/unique migration files, baseline `20261201030000`, exact pending set `{20261206001000,20261206002000}`, 77/77 post-deploy parity and safe rejection of non-string backup timestamps. Exact-head CI #49212805488 SUCCESS 24/24. Candidate only: OPEN/DRAFT/UNMERGED; separate owner approval required before merge/release. The Free-only backup/recovery gate is unchanged.
+- Fresh public audit: homepage/Plumbing EN/FR, /healthz body ok, robots.txt points to valid /sitemap.xml with 5 child maps (pages 186; directory shards 40,000/40,000/40,000/35,634). Output cap 5,000 per directory shard; no full crawl/dedupe. /sitemap_index.xml is an unreferenced alias, and no robots meta defaults to index/follow; previous SEO blocker was a false positive. O13 still gates hosting/DNS/SEO changes.
+- Bark Canada competitor update: $2.70 standard per-credit list rate (package-dependent), 3-month expiry for post-2025-11-01 purchases, unused non-refundable, optional auto top-up; first Starter Pack return is conditional and one-time. FLEXS has cost before unlock, individual wallet credit refunds and no expiry rule found in reviewed Help/Pro Terms. Keep FLEXS model/#69; confirm actual expiry/refund rule with Matt/O6 before commercial changes.
+- Owner blockers remain O10 Free-only isolation/recovery/PAT/release and O13 hosting authority; other gates O2/O5/O6/O7/O8/O11/O12/#63/cutover unchanged.
+
+---
+
+## O10 — Free-only recovery blocker (2026-12-13 HNE; supersedes older Pro-backup guidance)
+
+- The current owner requirement is Supabase Free only. Live organization `takatakca` is already Pro and ALKAO is shared with other products; this pre-existing state is not Free-compliant. No plan change, downgrade, transfer, new project or paid PITR is authorized.
+- The current `check_backup()` guard accepts only Management API physical/PITR evidence or a `COMPLETED` backup record within 48 hours. It does not accept manual logical dumps. Free-tier CLI dumps are incomplete by default: managed Auth/Storage/extension schemas, data and custom roles require separate handling; Storage object bytes are separate.
+- Therefore the older instruction “once the PAT works, the daily Pro backup clears O10” is not valid under the strict Free-only requirement. Do not rely on Pro backups or bypass the guard.
+- Matt must decide the FLEXS isolation boundary from shared ALKAO and approve an existing private no-cost runner/storage plus a complete authenticated, restore-tested recovery method. Only then can a separate fail-closed gate change be considered.
+- Current read-only baseline: ALKAO ACTIVE_HEALTHY, PostgreSQL 17.11.0.003, 75/77 migrations (missing 20261206001000 and 20261206002000), 11 functions ACTIVE, stripe-webhook v9, push-delivery absent; last backend attempt #48813625919 returned HTTP 403 before SQL.
+- #70 CI 24/24; #71 synthetic 5/5 plus Marketplace 24/24 on PostgreSQL 16.16. Neither is a production backup/restore proof. Five PRs remain OPEN/DRAFT/UNMERGED.
+- Full decision dossier: [O10_FREE_ONLY_RECOVERY_DECISION.md](O10_FREE_ONLY_RECOVERY_DECISION.md). No merge, dispatch, migration or deployment.
+
+---
+
 ## FLEXS task queue — final checkpoint 2026-12-13 21:20 HNE
 
-- PR #70: exact 11-function O10 readiness guard, fail-closed metadata and deploy-loop parity tests; CI #49196835921 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +2/-3 vs main; owner approval and O10 prerequisites before merge/release.
+- PR #70: exact 11-function O10 readiness guard plus exact 77-migration release inventory and fail-closed backup timestamp parsing; head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`; CI #49212805488 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; no production effect; separate owner approval and O10 prerequisites before merge/release.
 - PR #69: credit/no-guaranteed-job disclosure at final unlock, FR translation regression assertion; CI #49196302116 SUCCESS 24/24; OPEN/DRAFT/UNMERGED; +3/-5 vs main.
 - PR #63: OPEN/DRAFT/UNMERGED; +5/-178; owner decision on proposed `rls_auto_enable()` privilege change.
 - PR #67: OPEN/DRAFT/UNMERGED; +24/-19; O12 Web Push. Do not merge/cherry-pick wholesale; requires O10, VAPID and real-device proof.
 - O10 owner gate: ALKAO-authorized PAT privately in GitHub production environment; O10 READY; completed/PITR recovery point <=48 h; explicit written approval for one guarded release.
 - O10 post-deploy: prove 77/77 migrations, webhook source/version parity, 11 functions and approved post-deploy evidence.
 - Other owner gates: O12 VAPID/device; O5 two phones/Twilio; O6 legal FR/EN; O7 devices/stores/iOS; O2 first independent sale; O11 flex.ca; O13 Coolify vs FTPS; O8 optional keys; PR #63 decision; written cutover approval.
-- Public SEO remaining: sitemap_index soft-404 and missing robots meta on plumbing page; only repair after O13 publish-path decision.
+- Public SEO recheck: robots.txt points to valid /sitemap.xml (five children); /sitemap_index.xml is an unreferenced alias; missing explicit robots meta on Plumbing defaults to index/follow. No repair needed on this evidence. O13 still gates any hosting/DNS/SEO-output change.
 - No email, purchase/payment, disconnect, secret/account change, workflow dispatch, production write, merge, deployment or inntime.ca action.
 
 ---

@@ -1,6 +1,6 @@
-# FLEXS competitive review 2 — HomeStars (Canada) and RénoAssistance (Québec)
+# FLEXS competitive review 2 — HomeStars (Canada), RénoAssistance and SoumissionRenovation (Québec)
 
-**Date:** 2026-12-09; verified again 2026-12-10. **Signed:** Claude (Sonnet 5.5, cloud session), update: ChatGPT finalization audit. **Scope:** public pages only, no paid-account teardown. Complements COMPETITOR_BARK_REVIEW.md (Bark, 2026-12-06; official pricing page reopened 2026-12-10). Nothing here is a decision; items marked owner need Matt.
+**Date:** 2026-12-09; refreshed 2026-12-13. **Signed:** Claude (Sonnet 5.5, cloud session), update: ChatGPT finalization audit. **Scope:** public pages only, no paid-account teardown. Complements COMPETITOR_BARK_REVIEW.md (Bark, 2026-12-06; official pricing page reopened 2026-12-10). Nothing here is a decision; items marked owner need Matt.
 
 ## What the competitors publicly say
 
@@ -73,3 +73,16 @@ Sources:
 - https://www.homestars.com/how-it-works
 - https://www.homestars.com/pro/register
 - https://www.homestars.com/quality-check
+
+
+## 2026-12-13 — Québec direct competitor re-verification: SoumissionRenovation.ca
+
+Official public pages checked:
+- [Comment ça fonctionne](https://soumissionrenovation.ca/fr/comment-ca-fonctionne): free homeowner intake and comparison flow; the page says it connects the customer with up to three local certified contractors. It describes company registration, permits, background checks through SOQUIJ and online reputation screening.
+- [Confiance et sécurité](https://soumissionrenovation.ca/fr/fr/confiance-securite): describes legal-business checks, SOQUIJ background screening, customer ratings, complaint/litigation follow-up, the ability to suspend/remove contractors and a Québec work guarantee up to $20,000 subject to its terms. The same page's qualification section refers to up to four quotes, so the competitor's own public pages are inconsistent on the quote count; do not rely on a single number.
+- [Terms of use](https://soumissionrenovation.ca/fr/terme-d-utilisateur-du-site-web): says the platform does not guarantee that a suitable contractor will be found and disclaims guaranteeing that contractor information is accurate, current or error-free; customers are advised to verify details before signing.
+
+### FLEXS comparison and safe improvement
+The FLEXS migration `20261007051000_verified_customer_reviews.sql` requires a confirmed-email account, ownership of the request and an accepted professional quote; it enforces one review per request and blocks the provider from reviewing their own lead. It does **not** establish that the work was completed or certify work quality. This is a sound relationship-verification boundary, but public FR/EN copy should distinguish “confirmed customer with accepted quote” from “completed work” or “verified workmanship”. Obtain O6 legal review before changing badges or claims.
+
+Do not copy SoumissionRenovation's conditional work guarantee or imply equivalent contractor screening without evidence. Preserve FLEXS's credit-unlock model and PR #69 disclosure; no pricing, Stripe, wallet or product-flow change was made. Competitor claims are self-published, not independently audited.

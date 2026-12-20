@@ -26,6 +26,7 @@ describe("French version", () => {
     beforeAll(async () => { window.localStorage.setItem("flexs.lang", "fr"); await initLanguage(); });
     it("translates known text and leaves names, towns and numbers alone", () => {
       expect(translate("Search")).toBe("Rechercher");
+      expect(translate("Contact access uses credits. A customer request does not guarantee a job.")).toBe("L'accès aux coordonnées utilise des crédits. Une demande de client ne garantit pas un contrat.");
       expect(translate("  Search ")).toBe("  Rechercher ");
       expect(translate("Plomberie Tremblay inc.")).toBe("Plomberie Tremblay inc.");
       expect(translate("Montréal")).toBe("Montréal");

@@ -61,3 +61,14 @@ PR #62 is merged as `e28338c`. FLEXS now offers generic, opt-in browser alerts w
 Do not ship a fake "push enabled" switch or call a foreground browser alert native push. The full competitive improvement remains the complete opt-in PWA/native push path above, tracked as A8/O12; backend deployment, VAPID configuration and device verification are still required. All independent FLEXS features remain available while those gates are resolved.
 
 — Signed: Taktak
+
+
+## Fresh Canada credit-policy comparison — 2026-12-13 23:23 HNE
+
+Bark's Canada help centre says the lead credit cost is shown before contact, its standard list rate is $2.70/credit (package-dependent), credits purchased on/after 1 November 2025 expire after three months, unused credits are non-refundable, and Auto top-up is optional. Sources: [Bark credit price/expiry](https://help.bark.com/hc/en-ca/articles/13346288068892-What-is-a-credit-and-how-much-does-it-cost) and [Bark Canada pricing](https://www.bark.com/en/ca/sellers/pricing/).
+
+Bark's professional terms say credits are non-refundable except defined returns; a correct contact that does not respond or does not result in a job does not normally qualify. The first Starter Pack “Get Hired” return is a one-time credit return if all pack credits have been redeemed, no Customer Contract was entered, and three days have passed since the last redemption. It is not a general cash refund or universal job guarantee. [Bark Canada terms](https://www.bark.com/en/ca/terms/) and [Get Hired Guarantee](https://help.bark.com/hc/en-us/articles/27485031195676-Get-Hired-Guarantee).
+
+FLEXS currently shows lead cost before unlock; Help/Pro Terms describe individual wallet-credit returns after review and finality once delivered credits are purchased. No expiry rule was found in the reviewed FLEXS Help/Pro Terms; do not infer that credits expire or never expire. PR #69 (head `dd6d8712211a41413f0bef558c6ced345c80f0ba`) adds a clear no-guaranteed-job statement immediately before unlock, with FR translation; CI #49196302116 passed 24/24, but the PR remains draft.
+
+**Recommendation:** keep the FLEXS credit model and #69 disclosure. Matt/O6 should confirm the actual expiry/refund rules and approve clear FR/EN wording before purchase-page changes. Do not copy Bark's price, three-month expiry, auto top-up or guarantee without separate commercial/legal approval.
