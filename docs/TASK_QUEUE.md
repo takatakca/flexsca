@@ -1,3 +1,12 @@
+## Fresh continuation — 2026-12-14 00:47 HNE
+
+- Exact main CI #49218546713 SUCCESS 24/24 on `8501a2277ac0402c61c6b603da6ff29097423b4a`; documentation-only claim commit `86e578d52b2ddf133498ce594874c69bb61c1fe0` also passed #49221167946 24/24.
+- Last public Live site check #49198826349 SUCCESS 10/10; bundle `index-BUJIau9F.js` and three release markers confirmed in job log. No newer live-check run; direct GET currently inaccessible at observer layer.
+- PR #63/#67/#69/#70/#71 remain OPEN/DRAFT/UNMERGED. #70 CI #49212805488 SUCCESS 24/24. #71 CI #49218861408 SUCCESS 24/24; synthetic rehearsal #49218861460 SUCCESS on PG16.16 only, not production recovery.
+- O10: strict Free-only conflicts with shared Pro ALKAO; latest metadata 75/77 migrations (missing 20261206001000 and 20261206002000), 11 ACTIVE functions, webhook v9, push-delivery absent; backend #48813625919 HTTP 403 before SQL; no real authenticated <=48h PG17.11 restore proof.
+- O13: serving/deployment authority Coolify vs FTPS/MochaHost, origin, trigger/hook, digest and rollback remain owner decisions.
+- **Next:** Matt's O10 isolation/recovery and O13 hosting decisions, then private authorized credentials and separate exact SHA/trigger/stop/rollback approval. O2/O5/O6/O7/O8/O11/O12/#63/cutover remain. Do not repeat synthetic work, duplicate PRs, merge, dispatch or deploy before gates.
+
 ## Fresh continuation — 2026-12-13 23:58 HNE
 
 - Main HEAD `3dff7cf5f871a39102e918b793d481a7d3a5bd6d`; exact-head Marketplace #49214140543 SUCCESS 24/24. CI success is not deployment.

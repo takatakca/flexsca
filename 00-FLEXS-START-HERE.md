@@ -1,3 +1,30 @@
+## CONTINUE FLEXS — AFTER — 2026-12-14 00:47 HNE — ChatGPT successor
+
+**Conclusion: NO-GO — FLEXS is not certified 100% LIVE.** This pass completed source reconciliation, read-only CI/public verification and documentation only. No application code or production state was changed.
+
+### BEFORE / source reconciliation and no duplication
+- Re-read current `00-FLEXS-START-HERE.md`, `AGENTS.md`, the latest sections of `docs/AGENT_HANDOFF.md`, `docs/TASK_QUEUE.md`, top of `WORKLOG.md`, `docs/INSTRUCTIONS-MATT.md`, `docs/DECISIONS.md`, `docs/GO_LIVE_CHECKLIST.md`, `docs/FLEXS_CUTOVER_CHECKLIST_2026-12-10.md`, `docs/O10_FREE_ONLY_RECOVERY_DECISION.md`, `docs/POST_DEPLOY_PROOF_RUNBOOK.md), existing competitor reviews, GitHub issue #72 and the current Drive coordination/checkpoint notes.
+- Main at start of this pass: `8501a2277ac0402c61c6b603da6ff29097423b4a`; exact Marketplace #49218546713 SUCCESS 24/24. A single documentation-only WORKLOG claim commit `86e578d52b2ddf133498ce594874c69bb61c1fe0` then passed exact-head Marketplace #49221167946 SUCCESS (24/24). No duplicate branch/PR or application task was started.
+- Existing PRs #63, #67, #69, #70 and #71 remain OPEN/DRAFT/UNMERGED. #70 head `96eb4e8bfd85f72fddbcfa37c476d8c37346db8c`, exact CI #49212805488 SUCCESS 24/24. #71 head `a21fdf7bcdc9339247aa8e7fc9080831decd4905`, Marketplace #49218861408 SUCCESS 24/24 and synthetic rehearsal #49218861460 SUCCESS. The rehearsal uses PostgreSQL 16.16 synthetic data; it is not an ALKAO/PG17.11 recovery proof. No merge, rebase, dispatch or duplicate PR.
+- Last public live check in the latest 100 Actions runs remains #49198826349 SUCCESS 10/10. Its decoded job log says “All live checks passed on https://flexs.ca”, entry bundle `assets/index-BUJIau9F.js`, and release markers `home-service-option-`, `remote_service_accepted`, `lead-location-heading`. No newer Live site check exists in that run listing. Fresh web GETs of `https://flexs.ca/` and `/healthz` were inaccessible at the reader layer; the earlier local curl exit 6/HTTP 000 is not a server response. Do not infer an outage or claim fresh HTTP status/current served SHA.
+- GitHub compare from last live-smoke SHA `d6e9c34790ff166194b8ff23c15ed8579f1cdee3` to `8501a2277ac0402c61c6b603da6ff29097423b4a` is 42 commits / 13 paths, all documentation. The later claim/finalization commits are also documentation-only. No application source changed since the public smoke.
+- Read-only backend workflow run #48813625919 is still the only recent backend deployment attempt: job failed at “Deploy and verify only the independent FLEXS backend”; its log explicitly reports Supabase HTTP 403 before SQL. It was not retried. Latest direct Supabase metadata recorded in the 00:30 HNE checkpoint: organization `takatakca` Pro/shared; ALKAO ACTIVE_HEALTHY, PostgreSQL 17.11.0.003; 75 unique remote migrations through `20261201030000`, with `20261206001000` and `20261206002000` absent (77 expected); 11/11 Edge Functions ACTIVE, `verify_jwt=false`, `stripe-webhook` v9, `push-delivery` absent. No source-parity, real customer transaction or authenticated restore proof is inferred.
+- Existing Bark, HomeStars and RénoAssistance competitor reviews are retained. No repeated research or pricing/credit-model change.
+
+### DURING / workflow and public verification
+- Current workflow filters were read directly: documentation-only Markdown/Docs paths are ignored by website deployment; backend deployment is restricted to Supabase/scripts/backend-workflow paths; the live-check push filter is limited to its workflow and public-release verifier. The notes-only commits did not trigger a website/backend deployment or a fresh live check. Marketplace CI did run.
+- No O10/O13/release approval was found in the current project notes or issue #72. All production gates remain closed.
+
+### AFTER / exact blockers and next action
+1. **O10 — hard backend blocker:** Matt must approve the Free-only FLEXS isolation boundary away from shared ALKAO, identify an existing private zero-cost runner/storage, and approve a complete authenticated recovery method that is actually restored and verified within 48 hours on a PostgreSQL 17.11-compatible target. Scope must cover permitted DB data/schema, roles/ACL, Auth dependencies, Storage metadata and object bytes, extensions, functions/configuration/cron, with outbound effects disabled. A PG16 synthetic test or SHA manifest is not proof. Only after that may an ALKAO-authorized PAT be configured privately, DB-secret presence checked without reading values, and one exact release SHA/trigger/window/stop condition/rollback owner approved. Do not downgrade/transfer the shared organization, buy PITR, export shared data, weaken the guard or retry HTTP 403.
+2. **O13 — hosting authority:** Matt must select the authoritative serving/deployment control plane (Coolify vs FTPS/MochaHost) and establish origin, trigger/hook, served digest and rollback authority before DNS/hosting changes.
+3. Remaining independent owner gates: O2 first independent customer sale (read-only observation); O5 Twilio/two-phone validation; O6 FR/EN legal review; O7 real Android/iOS device and store acceptance; O8 optional integration keys; O11 flex.ca decision; O12 VAPID plus real HTTPS opt-in/delivery/opt-out/revocation; PR #63 RLS decision; written cutover approval. Keep existing PRs draft pending their distinct approvals/conflict review.
+4. **Next exact action:** obtain O10 and O13 owner decisions/evidence. No further synthetic rehearsal, duplicate audit, merge, dispatch or production operation is justified before those gates.
+
+No email/SMS/external send, purchase/payment, reset/sign-out, secret access/change, SQL/migration, production backup/export/restore, merge/rebase, workflow dispatch, deployment, DNS/hosting change or action on inntime.ca / Délices d'Aden. Signature: ChatGPT operational checkpoint, not owner approval.
+
+---
+
 ## CONTINUE FLEXS — AFTER — 2026-12-14 00:17 HNE — ChatGPT successor
 
 **Conclusion: NO-GO — FLEXS is not certified 100% LIVE.** Read-only continuation plus documentation notes only. No code change or production action.
