@@ -685,6 +685,11 @@ try {
   await page.evaluate(key => localStorage.removeItem(key), publicAuthStorageKey);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, 'Public scan must start signed out');
   const publicAccessibility = new Set();
+  const assertPublicRouteRendered = async (route, scan) => {
+    assert.equal(new URL(page.url()).pathname, route, `${route} ${scan} redirected unexpectedly`);
+    const fallback = page.getByRole('heading', {level:1, name:/^(Page not found|Page introuvable)$/});
+    assert.equal(await fallback.count(), 0, `${route} ${scan} rendered the page-not-found fallback`);
+  };
   const publicRoutes = [
     '/', '/pro', '/services', '/services/house-cleaning', '/post-job/house-cleaning',
     '/directory', '/about', '/press', '/affiliates', '/cookies', '/terms', '/privacy',
@@ -698,7 +703,7 @@ try {
       await page.waitForLoadState('networkidle').catch(() => {});
       await page.waitForTimeout(300);
       assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, `${route} public scan unexpectedly restored an auth session`);
-      assert.equal(new URL(page.url()).pathname, route, `${route} public scan redirected unexpectedly`);
+      await assertPublicRouteRendered(route, 'public scan');
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at ${width}px`);
       assert.ok((await page.locator('body').innerText()).trim().length > 40, `${route} is almost empty at ${width}px`);
@@ -717,7 +722,7 @@ try {
     await page.waitForLoadState('networkidle').catch(() => {});
     await page.waitForTimeout(300);
     assert.equal(await page.evaluate(key => localStorage.getItem(key), publicAuthStorageKey), null, `${route} French public scan unexpectedly restored an auth session`);
-    assert.equal(new URL(page.url()).pathname, route, `${route} French public scan redirected unexpectedly`);
+    await assertPublicRouteRendered(route, 'French public scan');
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr-CA', `${route} is not in French`);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(extra <= 0, `${route} overflows sideways by ${extra}px at 390px in French`);
