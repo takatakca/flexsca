@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { browserAlertPermission, browserAlertsEnabled, disableBrowserAlerts, requestBrowserAlerts, type BrowserAlertPermission } from '@/lib/browser-notifications';
+import WebPushPreferences from '@/components/WebPushPreferences';
 
 export default function NotificationPreferences() {
   const {user}=useAuth();
@@ -63,7 +64,7 @@ export default function NotificationPreferences() {
     } catch {toast.error('Unable to save your preferences. Please try again.');}
     finally {setSaving(false);}
   };
-  return <section className="px-4 py-4 space-y-4"><h2 className="text-sm font-semibold">In-app notifications</h2><p className="text-sm text-muted-foreground">Choose which new updates appear in FLEXS, and whether they are also sent to you by email. Existing notifications remain available. Due reminders are delivered within a few minutes, even when the app is closed; SMS and device push are not enabled.</p>
+  return <section className="px-4 py-4 space-y-4"><h2 className="text-sm font-semibold">In-app notifications</h2><p className="text-sm text-muted-foreground">Choose which new updates appear in FLEXS, and whether they are also sent to you by email. Existing notifications remain available. Due reminders are delivered within a few minutes, even when the app is closed. SMS is not enabled; Web Push is managed separately below.</p>
     {isLoading ? <p role="status">Loading preferences…</p> : error ? <div role="alert"><p>{error.message}</p><Button variant="outline" onClick={()=>void refetch()}>Retry preferences</Button></div> : data && <>
       <label className="flex justify-between gap-4 items-center text-sm">Messages and quote decisions<Switch aria-label="Message notifications" disabled={saving} checked={data.messages} onCheckedChange={value=>void save('messages',value)} /></label>
       <label className="flex justify-between gap-4 items-center text-sm">Due follow-up reminders<Switch aria-label="Reminder notifications" disabled={saving} checked={data.reminders} onCheckedChange={value=>void save('reminders',value)} /></label>
@@ -77,5 +78,6 @@ export default function NotificationPreferences() {
         : browserEnabled ? <Button type="button" variant="outline" disabled={browserSaving} onClick={turnOffBrowserAlerts}>Turn off browser alerts</Button>
         : <Button type="button" variant="outline" disabled={browserSaving || !user} onClick={()=>void enableBrowserAlerts()}>{browserSaving ? 'Enabling…' : 'Enable browser alerts'}</Button>}
     </div>
+    {user?.id && <WebPushPreferences userId={user.id} />}
   </section>;
 }
