@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Authorized deployment entry point. Backend only; preserves server secrets/data.
 set -euo pipefail
+# O12 draft contains an additional migration; never let the O10 deployment path apply it.
+# A separately reviewed release entry point is required before O12 can be deployed.
+if [[ -f "$(dirname "$0")/../supabase/migrations/20261210010000_web_push_notifications.sql" ]]; then
+  echo 'NO-GO: O12 Web Push migration is present. Separate O10/O12 release approval and deployment path required.' >&2
+  exit 1
+fi
 cd "$(dirname "$0")/.."
 if [[ -z "${SUPABASE_ACCESS_TOKEN:-}" || -z "${SUPABASE_DB_PASSWORD:-}" ]]; then
   echo 'Deployment cannot start: secure SUPABASE_ACCESS_TOKEN and SUPABASE_DB_PASSWORD bindings are required.' >&2
