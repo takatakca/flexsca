@@ -1,10 +1,18 @@
 name: Deploy FLEXS website
-# Builds the website on every push to main and keeps the build as a downloadable file.
+# Builds the website when a main push affects deployment inputs and keeps a downloadable artifact.
 # When the three hosting secrets are set, it also uploads the build to the Apache host (MochaHost / cPanel).
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'supabase/**', 'android/**', 'ios/**']
+    # Keep browser validation and deploy-workflow-only edits off the hosting path.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'supabase/**'
+      - 'android/**'
+      - 'ios/**'
+      - 'scripts/browser-smoke.mjs'
+      - '.github/workflows/deploy-website.yml'
   workflow_dispatch:
 concurrency:
   group: deploy-website
