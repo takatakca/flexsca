@@ -9,6 +9,14 @@ spec=importlib.util.spec_from_file_location('readiness',Path(__file__).with_name
 r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
 
 class DeploymentGates(unittest.TestCase):
+    def test_every_function_in_the_deploy_loop_is_verified(self):
+        script=Path(__file__).with_name("deploy-backend.sh").read_text()
+        deployed=script.split("for flexs_function in ",1)[1].split("; do",1)[0].split()
+        self.assertEqual(set(deployed), set(r.FUNCTIONS))
+        for name in deployed:
+            rows=[{'slug':slug,'status':'ACTIVE','verify_jwt':False} for slug in deployed if slug != name]
+            with self.assertRaises(r.ReadinessError):r.check_functions(rows)
+
     def test_history_requires_the_exact_o10_release_set(self):
         versions = [
             *[f'2026010100{i:04d}' for i in range(74)],
@@ -37,7 +45,7 @@ class DeploymentGates(unittest.TestCase):
             (rows, versions + ['20261007'], False),  # malformed local version
             (rows, [], False),  # empty local inventory
             (rows, [v for v in versions if v not in release], False),  # O10 migration files missing
-            (rows, versions + ['20260102000000'], False),  # unexpected 78th local migration
+            (rows, versions + ['20260102000000'], False),  # unexpected 79th local migration
         ]
         for bad_rows, bad_versions, deployed in rejected:
             with self.subTest(rows=bad_rows, versions=bad_versions, deployed=deployed):
@@ -95,7 +103,7 @@ class DeploymentGates(unittest.TestCase):
                 self.assertEqual(args[:2], ['--node-modules-dir=none', '--no-lock'])
                 self.assertEqual(args[2:], expected)
                 self.assertEqual(len(args[2:]),len(set(args[2:])))
-                self.assertNotIn('supabase/functions/push-delivery/index.ts',args)
+                self.assertIn('supabase/functions/push-delivery/index.ts',args)
 
     def test_management_errors_do_not_leak_tokens_or_response_bodies(self):
         with patch.object(r.subprocess,'run',return_value=type('Result',(),{'returncode':22,'stdout':'private body','stderr':'private token'})()):
@@ -112,5 +120,12 @@ class DeploymentGates(unittest.TestCase):
             self.assertEqual(r.api('token','secrets'),[{'name':'A'}])
         with patch.object(r.subprocess,'run',return_value=answer('[]\n201')):
             self.assertEqual(r.api('token','database/query','select 1'),[])
+
+    def test_web_push_is_deployable_but_vapid_material_stays_optional(self):
+        self.assertIn('push-delivery',r.FUNCTIONS)
+        self.assertIn('20261210010000',r.RELEASE_MIGRATIONS)
+        self.assertTrue({'VAPID_PUBLIC_KEY','VAPID_PRIVATE_KEY','VAPID_SUBJECT'}.issubset(r.OPTIONAL_SECRETS))
+        rows=[{'slug':name,'status':'ACTIVE','verify_jwt':False} for name in r.FUNCTIONS]
+        self.assertIn('ACTIVE',r.check_functions(rows))
 
 if __name__=='__main__':unittest.main()
