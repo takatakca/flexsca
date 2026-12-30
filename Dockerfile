@@ -10,6 +10,8 @@ ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_PUBLISHABLE_KEY
 ARG VITE_SUPABASE_PROJECT_ID
 ARG VITE_WEB_PUSH_PUBLIC_KEY
+# Commit being built, written to /version.json. Coolify passes it when "Include Source Commit in Build" is on.
+ARG SOURCE_COMMIT
 RUN npm run build
 # Gives each public page its own title and description in its first HTML (for link previews and
 # crawlers that do not run scripts). Skipped without failing the build if anything is missing.
