@@ -80,6 +80,17 @@ try {
   else console.log('OK   public pages are sent with their own title, in English and in French');
 } catch (error) { fail('first html', String(error.message).split('\n')[0].slice(0, 160)); }
 
+// 3c. Which commit is being served. With EXPECTED_SHA set, anything else is a failure.
+const expected = process.env.EXPECTED_SHA?.trim().toLowerCase();
+try {
+  const served = (await (await context.request.get(`${base}/version.json?check=${Date.now()}`)).json()).commit;
+  if (expected && served !== expected) fail('version', `the site serves ${served}, expected ${expected}`);
+  else console.log(`OK   served commit: ${served}`);
+} catch {
+  if (expected) fail('version', 'no readable /version.json: the served commit cannot be proven');
+  else console.log('NOTE served commit: not published by this build');
+}
+
 // 4. The directory finds businesses, and the request wizard opens.
 const page = await context.newPage();
 try {

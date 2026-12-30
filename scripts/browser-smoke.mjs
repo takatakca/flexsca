@@ -614,6 +614,9 @@ try {
   assert.deepEqual((await page.evaluate(()=>window.__flexsUntranslated?.()||[])).filter(text=>text.length>30),[]);
   await page.goto('http://127.0.0.1:4173/guides/no-such-guide?lang=en');
   await page.getByRole('heading',{level:1,name:'This guide is unavailable',exact:true}).waitFor();
+  await page.goto('http://127.0.0.1:4173/help/post-request?lang=en');
+  await page.locator('script[type="application/ld+json"]').first().waitFor({ state: 'attached' });
+  assert.ok((await page.locator('script[type="application/ld+json"]').allTextContents()).some(text=>JSON.parse(text)['@type']==='FAQPage'));
   console.log('PASS guides: list of fourteen, an article with its sources and structured data, complete in French');
   await page.setViewportSize({width:390,height:844});
   await page.goto('http://127.0.0.1:4173/app/dashboard');

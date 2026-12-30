@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { cspMeta } from "./scripts/csp-meta.mjs";
+import { versionFile } from "./scripts/build-version.mjs";
 
 /** Asks the browser for the main text font at once, so headlines do not re-wrap when it arrives late. */
 function preloadMainFont(): Plugin {
@@ -25,7 +26,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), cspMeta(), preloadMainFont(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), cspMeta(), preloadMainFont(), versionFile(), mode === "development" && componentTagger()].filter(Boolean),
   build: {
     rollupOptions: {
       output: {

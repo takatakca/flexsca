@@ -1,4 +1,5 @@
 import { useSeo } from "@/lib/seo";
+import { translate } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, Mail, MessageSquareText, Search, Sparkles, Users, Wrench } from "lucide-react";
@@ -97,7 +98,9 @@ export default function HelpCenter() {
   const matches = term ? articles.filter(article => `${article.title} ${article.body}`.toLowerCase().includes(term)) : [];
   useEffect(() => { document.title = `${selected?.title ?? group?.title ?? "Help centre"} | FLEXS`; }, [selected, group]);
   // The article itself is the description (cut to length in useSeo, after translation).
-  useSeo({ path: selected || group ? `/help/${slug}` : "/help", description: selected?.body ?? "Answers about requests, quotes, credits, reviews and your account on FLEXS, and how to reach support." });
+  useSeo({ path: selected || group ? `/help/${slug}` : "/help", description: selected?.body ?? "Answers about requests, quotes, credits, reviews and your account on FLEXS, and how to reach support.",
+    // An article page shows its question and answer, so it may say so to search engines.
+    data: selected ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: translate(selected.title), acceptedAnswer: { "@type": "Answer", text: [selected.body, ...(selected.sections ?? []).flat()].map(part => translate(part)).join(" ") } }] } : null });
 
   const results = term && (
     <section className="mx-auto max-w-3xl px-gutter pt-10" aria-live="polite">
